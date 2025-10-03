@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cancer Awareness — Lung • Breast • Colorectal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'ui-sans-serif'] },
+          colors: {
+            pinky: {
+              50:'#fff1f3',100:'#ffe4e8',200:'#fecdd6',300:'#fba4b8',
+              400:'#f4729e',500:'#ec407a',600:'#db2f69',700:'#b91d5a',800:'#951848',900:'#7a143c'
+            },
+            tealx: {
+              50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',
+              400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'
+            },
+            ink:{900:'#0b0f14',800:'#111827',700:'#1f2937'}
+          },
+          boxShadow: { soft: '0 14px 44px -18px rgba(236, 64, 122, .35)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .focus-ring:focus-visible { outline: 3px solid rgba(6,182,212,.5); outline-offset: 2px; border-radius: .75rem; }
+    .no-select { -webkit-tap-highlight-color: transparent; user-select: none; }
+    @media print {
+      #actionsBar, header { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      section { break-inside: avoid; }
+      a { color: #000 !important; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-ink-900 via-ink-800 to-ink-900 text-white min-h-screen">
+  <!-- Decorative orbs -->
+  <div aria-hidden="true" class="pointer-events-none fixed -top-28 -left-24 w-96 h-96 bg-pinky-500/10 rounded-full blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -bottom-28 -right-24 w-[28rem] h-[28rem] bg-tealx-500/10 rounded-full blur-3xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-ink-900/80 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Pink ribbon + teal arc emblem -->
+        <svg viewBox="0 0 64 64" class="w-9 h-9">
+          <defs>
+            <linearGradient id="rgrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ec407a"/>
+              <stop offset="100%" stop-color="#fba4b8"/>
+            </linearGradient>
+            <linearGradient id="tgrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 6c7 0 12 6 12 12 0 11-12 24-12 24S20 29 20 18c0-6 5-12 12-12z" fill="url(#rgrad)"/>
+          <path d="M26 42l-6 10c-1 2 1 4 3 3l9-5M38 42l6 10c1 2-1 4-3 3l-9-5" stroke="#f8bbd0" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M10 54a22 22 0 1 1 44 0" stroke="url(#tgrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="font-extrabold tracking-tight text-white text-lg">Cancer Awareness — Lung • Breast • Colorectal</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="printBtn" class="no-select focus-ring bg-white text-ink-900 font-semibold px-3 py-2 rounded-lg hover:bg-pinky-50 active:scale-[.98] transition">Print</button>
+        <button id="shareBtn" class="no-select focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Share</button>
+        <button id="menuBtn" class="md:hidden focus-ring p-2 rounded-lg hover:bg-white/10" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/10">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-white/10">Overview</a>
+        <a href="#types" class="px-3 py-2 rounded-lg hover:bg-white/10">Types of Cancer</a>
+        <a href="#causes" class="px-3 py-2 rounded-lg hover:bg-white/10">Causes</a>
+        <a href="#prevention" class="px-3 py-2 rounded-lg hover:bg-white/10">Prevention</a>
+        <a href="#reminder" class="px-3 py-2 rounded-lg hover:bg-white/10">Screening Reminder</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="about" class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal show">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Awareness. Screening. Hope.</h1>
+        <p class="mt-4 text-white/90">
+          Early detection saves lives. Learn about common cancers, understand risks, and take prevention steps that make a real difference. Together, knowledge and action bring hope.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#prevention" class="no-select focus-ring inline-flex items-center gap-2 bg-pinky-500 hover:bg-pinky-400 text-white font-semibold px-5 py-3 rounded-xl shadow-soft active:scale-[.98] transition">
+            Explore Prevention
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M12.293 5.293a1 1 0 011.414 0L18 9.586a2 2 0 010 2.828l-4.293 4.293a1 1 0 01-1.414-1.414L14.586 12H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z"/></svg>
+          </a>
+          <span class="text-xs text-white/70">Educational only — follow local medical advice.</span>
+        </div>
+      </div>
+
+      <!-- Illustration: Ribbon + Survivor (SVG) -->
+      <div class="reveal">
+        <div class="relative w-full h-80 md:h-[26rem] rounded-3xl bg-gradient-to-tr from-pinky-700/40 to-tealx-700/40 border border-white/10 shadow-soft overflow-hidden">
+          <!-- Grid -->
+          <svg class="absolute inset-0 opacity-15" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="white" stroke-width=".5"/></pattern></defs>
+            <rect width="100%" height="100%" fill="url(#grid)"/>
+          </svg>
+          <!-- Composition -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 360 260" class="w-[92%] h-auto">
+              <defs>
+                <linearGradient id="rib" x1="0" x2="1"><stop offset="0%" stop-color="#ec407a"/><stop offset="100%" stop-color="#fba4b8"/></linearGradient>
+                <linearGradient id="sur" x1="0" x2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient>
+              </defs>
+              <!-- Ribbon -->
+              <path d="M180 42c14 0 24 12 24 24 0 24-24 52-24 52s-24-28-24-52c0-12 10-24 24-24z" fill="url(#rib)" opacity=".95"/>
+              <path d="M168 118l-16 28c-2 3 1 6 4 5l16-8M192 118l16 28c2 3-1 6-4 5l-16-8" stroke="#ffd1de" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <!-- Survivor figure -->
+              <circle cx="260" cy="92" r="14" fill="#bff4fb"/>
+              <path d="M260 110c18 0 28 14 28 30v28h-56v-28c0-16 10-30 28-30z" fill="url(#sur)" opacity=".9"/>
+              <path d="M130 200h100" stroke="#bff4fb" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 text-sm text-white/85">
+            Survivors inspire progress. Screening and vaccines prevent many cancers.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of Cancer -->
+  <section id="types" class="max-w-6xl mx-auto px-4 pb-8">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Types of Cancer</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-pinky-400/25 text-pinky-100">🫁</span>
+          <h3 class="font-bold text-xl">Lung Cancer</h3>
+        </header>
+        <p class="text-white/90">Often linked to smoking and air pollutants. Screening is available for some higher‑risk adults.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-pinky-400/25 text-pinky-100">🎀</span>
+          <h3 class="font-bold text-xl">Breast Cancer</h3>
+        </header>
+        <p class="text-white/90">Common in women; rare in men. Mammography finds changes early when treatment works best.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-tealx-400/25 text-tealx-100">🧠</span>
+          <h3 class="font-bold text-xl">Colorectal Cancer</h3>
+        </header>
+        <p class="text-white/90">Slow‑growing polyps can be found and removed with screening to prevent cancer.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Causes -->
+  <section id="causes" class="max-w-6xl mx-auto px-4 pb-8">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Causes</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🚬</span>
+          <h3 class="font-bold text-xl">Smoking</h3>
+        </header>
+        <p class="text-white/90">Tobacco smoke contains carcinogens that increase risk for lung and several other cancers.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🍔</span>
+          <h3 class="font-bold text-xl">Diet & inactivity</h3>
+        </header>
+        <p class="text-white/90">Low intake of plants and fiber, excess processed meats, and inactivity raise risk.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🦠</span>
+          <h3 class="font-bold text-xl">Infections (HPV)</h3>
+        </header>
+        <p class="text-white/90">Human papillomavirus can cause cervical and other cancers. Vaccination helps prevent infection.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Prevention -->
+  <section id="prevention" class="max-w-6xl mx-auto px-4 pb-10">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Prevention</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-tealx-400/25 text-tealx-100">🧪</span>
+          <h3 class="font-bold text-xl">Screenings</h3>
+        </header>
+        <p class="text-white/90">Mammograms, colonoscopy/stool tests, and low‑dose CT (for some) detect changes early.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-tealx-400/25 text-tealx-100">💉</span>
+          <h3 class="font-bold text-xl">HPV vaccine</h3>
+        </header>
+        <p class="text-white/90">Protects against high‑risk HPV types. Ask about recommended ages and schedules.</p>
+      </article>
+      <article class="reveal rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-tealx-400/25 text-tealx-100">🌿</span>
+          <h3 class="font-bold text-xl">Healthy habits</h3>
+        </header>
+        <p class="text-white/90">Don’t smoke, stay active, choose plant‑forward meals, limit alcohol, and maintain a healthy weight.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Screening Reminder (Calendar download) -->
+  <section id="reminder" class="max-w-6xl mx-auto px-4 pb-12">
+    <div class="reveal show rounded-2xl bg-white/10 border border-white/10 p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h2 class="text-2xl font-extrabold">Screening Reminder</h2>
+        <div class="text-white/70 text-sm">Create a calendar event for your next screening</div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Title</label>
+          <input id="eventTitle" type="text" placeholder="e.g., Mammogram" class="w-full bg-ink-900/40 text-white placeholder-white/60 border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400" />
+        </div>
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Date</label>
+          <input id="eventDate" type="date" class="w-full bg-ink-900/40 text-white border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400" />
+        </div>
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Time</label>
+          <input id="eventTime" type="time" class="w-full bg-ink-900/40 text-white border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400" />
+        </div>
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Duration</label>
+          <select id="eventDuration" class="w-full bg-ink-900/40 text-white border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400">
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+            <option value="90">90 minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Location (optional)</label>
+          <input id="eventLocation" type="text" placeholder="e.g., Community Clinic" class="w-full bg-ink-900/40 text-white placeholder-white/60 border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400" />
+        </div>
+        <div class="rounded-xl bg-ink-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Notes (optional)</label>
+          <input id="eventNotes" type="text" placeholder="Bring prior reports, insurance card" class="w-full bg-ink-900/40 text-white placeholder-white/60 border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealx-400" />
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center gap-3">
+        <button id="downloadICS" class="no-select focus-ring bg-tealx-500 hover:bg-tealx-400 text-white font-semibold px-4 py-2 rounded-lg active:scale-[.98] transition">Download .ics</button>
+        <button id="printReminder" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Print</button>
+        <span class="text-sm text-white/70">Tip: Add annual reminders for regular screening.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-white/80">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p>Information-focused and hopeful — talk with your clinician about the best plan for you.</p>
+        <div class="flex items-center gap-2">
+          <button id="backToTop" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Back to top</button>
+          <button id="copySectionLink" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Copy section link</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating actions -->
+  <div id="actionsBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+    <div class="flex items-center gap-2 bg-ink-900/85 border border-white/10 rounded-2xl px-3 py-2 shadow-soft">
+      <a href="#prevention" class="focus-ring bg-pinky-500 hover:bg-pinky-400 text-white font-semibold px-3 py-2 rounded-lg transition">Prevention</a>
+      <a href="#reminder" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">Reminder</a>
+      <button id="printBtn2" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">Print</button>
+      <button id="shareBtn2" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">Share</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    document.getElementById('menuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    // Print
+    const printAll = () => window.print();
+    document.getElementById('printBtn')?.addEventListener('click', printAll);
+    document.getElementById('printBtn2')?.addEventListener('click', printAll);
+    document.getElementById('printReminder')?.addEventListener('click', printAll);
+
+    // Share (copy URL)
+    function copyUrl(msg='Link copied to clipboard') {
+      const url = location.href;
+      navigator.clipboard.writeText(url).then(() => toast(msg)).catch(() => alert('Link: ' + url));
+    }
+    document.getElementById('shareBtn')?.addEventListener('click', () => copyUrl());
+    document.getElementById('shareBtn2')?.addEventListener('click', () => copyUrl());
+
+    // Back to top
+    document.getElementById('backToTop')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Copy section link (closest to top)
+    document.getElementById('copySectionLink')?.addEventListener('click', async () => {
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      let topSection = sections[0]?.id || 'about';
+      let min = Infinity;
+      sections.forEach(s => {
+        const rect = s.getBoundingClientRect();
+        const distance = Math.abs(rect.top);
+        if (distance < min) { min = distance; topSection = s.id; }
+      });
+      const url = location.origin + location.pathname + '#' + topSection;
+      try { await navigator.clipboard.writeText(url); toast('Section link copied'); }
+      catch { alert('Link: ' + url); }
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ICS download
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function toICSDate(date) {
+      // YYYYMMDDTHHMMSSZ (treat as local; no TZ conversion)
+      return date.getFullYear() +
+        pad(date.getMonth()+1) +
+        pad(date.getDate()) + 'T' +
+        pad(date.getHours()) +
+        pad(date.getMinutes()) + '00';
+    }
+    document.getElementById('downloadICS')?.addEventListener('click', () => {
+      const title = (document.getElementById('eventTitle').value || 'Cancer Screening').trim();
+      const dateStr = document.getElementById('eventDate').value;
+      const timeStr = document.getElementById('eventTime').value;
+      const durationMin = parseInt(document.getElementById('eventDuration').value || '60', 10);
+      const locationTxt = document.getElementById('eventLocation').value || '';
+      const notes = document.getElementById('eventNotes').value || 'Remember ID, insurance, and prior reports if applicable.';
+
+      if (!dateStr || !timeStr) {
+        toast('Please select a date and time');
+        return;
+      }
+      const [y,m,d] = dateStr.split('-').map(Number);
+      const [hh,mm] = timeStr.split(':').map(Number);
+      const start = new Date(y, m-1, d, hh, mm, 0);
+      const end = new Date(start.getTime() + durationMin*60000);
+
+      const dtStamp = toICSDate(new Date());
+      const dtStart = toICSDate(start);
+      const dtEnd = toICSDate(end);
+      const uid = 'screening-' + Date.now() + '@canvacode';
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Canva Code//Cancer Screening Reminder//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'DTSTAMP:' + dtStamp,
+        'UID:' + uid,
+        'SUMMARY:' + title.replace(/[\r\n]/g,' '),
+        'DTSTART:' + dtStart,
+        'DTEND:' + dtEnd,
+        locationTxt ? 'LOCATION:' + locationTxt.replace(/[\r\n]/g,' ') : '',
+        'DESCRIPTION:' + notes.replace(/[\r\n]/g,' '),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean).join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (title.toLowerCase().replace(/\s+/g,'_') || 'screening') + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('Calendar file downloaded');
+    });
+
+    // Toast
+    function toast(message) {
+      let t = document.getElementById('toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-white text-ink-900 px-4 py-2 rounded-xl shadow-soft';
+        document.body.appendChild(t);
+      }
+      t.textContent = message;
+      t.style.opacity = '0';
+      t.style.transition = 'opacity .2s ease, transform .2s ease';
+      t.style.transform = 'translate(-50%, 6px)';
+      requestAnimationFrame(() => {
+        t.style.opacity = '1';
+        t.style.transform = 'translate(-50%, 0)';
+      });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translate(-50%, 6px)';
+      }, 1800);
+    }
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8c746816280be',t:'MTc1NzYxMDYyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

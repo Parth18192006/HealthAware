@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LiveWell Community — Diabetes Prevention</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#14b8a6;
+      --green:#22c55e;
+      --orange:#fb923c;
+      --ink:#0b1020;
+      --sky:#06b6d4;
+      --berry:#ef4444;
+      --night:#070b13;
+    }
+    body{ background: radial-gradient(1200px 600px at 70% -10%, rgba(20,184,166,.18), transparent 60%), linear-gradient(180deg, #0a1222, #0b1328); color:#fff; }
+    .font-display{ font-family: "Baloo 2", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+    .font-sans{ font-family: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+    .glass{ background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06)); border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); }
+    .ring-soft{ box-shadow: 0 0 0 2px rgba(255,255,255,.06), 0 20px 60px rgba(0,0,0,.45); }
+    .section{
+      background:
+        radial-gradient(1000px 300px at 20% 0%, rgba(6,182,212,.10), transparent 65%),
+        radial-gradient(900px 300px at 80% 10%, rgba(34,197,94,.08), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+    }
+    .badge{ border:1px solid rgba(255,255,255,.2); }
+    .cta-pulse{ animation: ctapulse 2.2s ease-in-out infinite; }
+    @keyframes ctapulse{
+      0%{ transform: translateY(0); }
+      50%{ transform: translateY(-2px); }
+      100%{ transform: translateY(0); }
+    }
+    .tab-active{ background: linear-gradient(180deg, rgba(20,184,166,.35), rgba(20,184,166,.18)); border-color: rgba(20,184,166,.6); color:#d2f7f2; }
+    .tab{ transition: all .25s ease; }
+    .card-hover{ transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .modal-mask{ background: rgba(6,12,22,.65); backdrop-filter: blur(4px); }
+    .focusable:focus-visible{ outline:3px solid var(--teal); outline-offset:3px; border-radius:.75rem; }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0b1324]/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Community mark -->
+        <div class="w-10 h-10 rounded-xl grid place-items-center bg-gradient-to-br from-teal-500 to-green-500">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="7" cy="12" r="3.2" fill="white" opacity=".9"/>
+            <circle cx="17" cy="8" r="2.8" fill="white" opacity=".9"/>
+            <circle cx="16" cy="16" r="3.0" fill="white" opacity=".9"/>
+          </svg>
+        </div>
+        <p class="font-display text-2xl leading-none">LiveWell Community</p>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:text-teal-300 transition focusable">What is Type 2?</a>
+        <a href="#causes" class="hover:text-teal-300 transition focusable">Causes</a>
+        <a href="#symptoms" class="hover:text-teal-300 transition focusable">Symptoms</a>
+        <a href="#prevention" class="hover:text-teal-300 transition focusable">Prevention</a>
+        <a href="#recipes" class="hover:text-teal-300 transition focusable">Recipes</a>
+        <a href="#join" class="ml-2 bg-teal-500 hover:bg-teal-400 text-black px-4 py-2 rounded-lg font-bold transition focusable">Join Challenge</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/15 focusable" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10 bg-[#0b1324]/90">
+      <div class="max-w-6xl mx-auto px-5 py-3 flex flex-col gap-2">
+        <a href="#about" class="py-2 hover:text-teal-300">What is Type 2?</a>
+        <a href="#causes" class="py-2 hover:text-teal-300">Causes</a>
+        <a href="#symptoms" class="py-2 hover:text-teal-300">Symptoms</a>
+        <a href="#prevention" class="py-2 hover:text-teal-300">Prevention</a>
+        <a href="#recipes" class="py-2 hover:text-teal-300">Recipes</a>
+        <a href="#join" class="py-2 text-teal-300">Join Challenge</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <!-- decorative illustrations -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-10 -right-6 opacity-30">
+        <!-- Glucose monitor illustration -->
+        <svg width="220" height="220" viewBox="0 0 120 160" aria-hidden="true">
+          <rect x="12" y="10" width="96" height="120" rx="16" fill="#0ea5a8" opacity=".5"/>
+          <rect x="22" y="22" width="76" height="60" rx="8" fill="#0c1a2e"/>
+          <circle cx="60" cy="60" r="22" fill="#10b981"/>
+          <rect x="42" y="92" width="36" height="10" rx="5" fill="#0c1a2e"/>
+          <rect x="52" y="108" width="16" height="12" rx="6" fill="#0c1a2e"/>
+        </svg>
+      </div>
+      <div class="absolute -bottom-10 -left-6 opacity-30">
+        <!-- Fruit bowl illustration -->
+        <svg width="260" height="160" viewBox="0 0 240 140" aria-hidden="true">
+          <ellipse cx="120" cy="110" rx="90" ry="18" fill="#0c1a2e"/>
+          <path d="M30 90h180c0 25-40 40-90 40s-90-15-90-40z" fill="#14b8a6" opacity=".55"/>
+          <circle cx="75" cy="70" r="16" fill="#22c55e"/>
+          <circle cx="110" cy="62" r="14" fill="#fb923c"/>
+          <circle cx="150" cy="68" r="18" fill="#ef4444"/>
+          <path d="M110 46c6-8 12-8 18 0" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-12 md:pb-20 relative z-10">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-3 py-1 bg-white/10 mb-5">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+        <p class="text-xs">Lifestyle-first diabetes prevention</p>
+      </div>
+      <h1 class="font-display text-5xl md:text-7xl leading-tight">
+        Small Habits. Big Health Wins.
+      </h1>
+      <p class="font-sans text-white/85 text-lg md:text-xl max-w-3xl mt-4">
+        We’re a supportive community taking practical steps—eating well, moving daily, and staying mindful—to prevent Type 2 diabetes together.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#prevention" class="focusable bg-teal-500 hover:bg-teal-400 text-black font-extrabold px-6 py-3 rounded-xl transition cta-pulse">Start with Prevention</a>
+        <a href="#recipes" class="focusable bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-6 py-3 rounded-xl transition">Explore Recipes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS TYPE 2 -->
+  <section id="about" class="section">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <div class="mb-8">
+        <h2 class="font-display text-4xl md:text-5xl text-teal-300">What is Type 2 Diabetes?</h2>
+        <p class="font-sans text-white/80 mt-3 max-w-3xl">Type 2 diabetes happens when your body doesn’t use insulin well, leading to higher blood sugar levels. The good news: for many people, it can be delayed or prevented with steady lifestyle changes.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-400/40 grid place-items-center mb-3">
+            <!-- Drop + heart -->
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2c4 6-2 8-2 12a4 4 0 108 0c0-4-6-6-6-12z" fill="#2dd4bf" opacity=".9"/>
+            </svg>
+          </div>
+          <h3 class="font-sans font-extrabold text-xl mb-2">Blood sugar basics</h3>
+          <p class="text-white/80">Glucose fuels your body. Insulin helps move it from blood to cells.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-400/40 grid place-items-center mb-3">
+            <!-- Pancreas-ish icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 14c4-6 10-4 16-6-2 6-6 10-12 10S4 16 4 14z" fill="#fb923c"/>
+            </svg>
+          </div>
+          <h3 class="font-sans font-extrabold text-xl mb-2">Insulin resistance</h3>
+          <p class="text-white/80">Cells stop responding well to insulin, so sugar builds up in the blood.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-green-500/20 border border-green-400/40 grid place-items-center mb-3">
+            <!-- Shield -->
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4z" fill="#22c55e"/>
+            </svg>
+          </div>
+          <h3 class="font-sans font-extrabold text-xl mb-2">Prevention is powerful</h3>
+          <p class="text-white/80">Daily choices around food, movement, and weight can cut risk significantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSES -->
+  <section id="causes">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <div class="mb-8 flex items-end justify-between">
+        <div>
+          <h2 class="font-display text-4xl md:text-5xl text-teal-300">Causes</h2>
+          <p class="text-white/80 mt-3 max-w-3xl">Type 2 risk rises from a mix of lifestyle and genetics. Focus on what you can change—step by step.</p>
+        </div>
+        <div class="hidden md:flex items-center gap-2 text-white/60">
+          <!-- dumbbell -->
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h3v6H3V9zm15 0h3v6h-3V9zM8 10h8v4H8v-4z" fill="#a7f3d0"/></svg>
+          <!-- plate -->
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fde68a"/><circle cx="12" cy="12" r="5" fill="#0c1425"/></svg>
+          <!-- droplet -->
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 7-3 9-3 13a6 6 0 0012 0c0-4-6-6-9-13z" fill="#fca5a5"/></svg>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass ring-soft rounded-2xl p-6">
+          <h3 class="font-sans font-extrabold text-2xl mb-3">Lifestyle factors</h3>
+          <ul class="space-y-3 text-white/85">
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-teal-400 mt-2"></span><span>Low physical activity and long sitting time</span></li>
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-teal-400 mt-2"></span><span>Frequent ultra-processed, sugary foods</span></li>
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-teal-400 mt-2"></span><span>Insufficient sleep and high stress</span></li>
+          </ul>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <h3 class="font-sans font-extrabold text-2xl mb-3">Other influences</h3>
+          <ul class="space-y-3 text-white/85">
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-orange-400 mt-2"></span><span>Family history and age</span></li>
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-orange-400 mt-2"></span><span>Gestational diabetes history</span></li>
+            <li class="flex gap-3"><span class="w-2.5 h-2.5 rounded-full bg-orange-400 mt-2"></span><span>Certain medications and medical conditions</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section id="symptoms" class="section">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <h2 class="font-display text-4xl md:text-5xl text-teal-300 mb-3">Common Symptoms</h2>
+      <p class="text-white/80 max-w-3xl mb-8">Some people notice no symptoms early on. Watch for these and speak to a healthcare professional if they show up.</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-teal-500/20 border border-teal-400/40">
+              <!-- water drop -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3c5 7-3 9-3 13a6 6 0 0012 0c0-4-6-6-9-13z" fill="#2dd4bf"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Frequent thirst</h3>
+          </div>
+          <p class="text-white/80">Feeling unusually thirsty or needing to urinate more often.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/40">
+              <!-- spark -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z" fill="#fb923c"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Tiredness</h3>
+          </div>
+          <p class="text-white/80">Low energy, brain fog, or slow recovery after meals.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-green-500/20 border border-green-400/40">
+              <!-- eye -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z" fill="#22c55e"/><circle cx="12" cy="12" r="3" fill="#0c1425"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Blurry vision</h3>
+          </div>
+          <p class="text-white/80">Changes in vision or slow-healing cuts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVENTION -->
+  <section id="prevention">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <div class="mb-8">
+        <h2 class="font-display text-4xl md:text-5xl text-teal-300">Prevention</h2>
+        <p class="text-white/80 mt-3 max-w-3xl">Build three steady habits—better food choices, daily movement, and weight awareness. Consistency beats perfection.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Diet -->
+        <article class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-green-500/20 border border-green-400/40">
+              <!-- apple -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5c2-2 4-2 5-1-1 1-2 2-2 3 2 0 4 2 4 5 0 4-3 7-7 7S5 16 5 12c0-3 2-5 4-5 0-1 1-2 3-2z" fill="#22c55e"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Smart diet</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Fill half the plate with veggies; choose whole grains.</li>
+            <li>Lean proteins: beans, fish, tofu, poultry.</li>
+            <li>Swap sugary drinks for water or unsweetened tea.</li>
+          </ul>
+        </article>
+        <!-- Exercise -->
+        <article class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-teal-500/20 border border-teal-400/40">
+              <!-- running shoe -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 16h16l-2 3H6l-2-3zm3-6l5 3 4-2 3 3-3 2H7l-2-3 2-3z" fill="#14b8a6"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Move daily</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Target 150 minutes a week of moderate activity.</li>
+            <li>Add two strength sessions for muscle support.</li>
+            <li>Break up sitting with short walks or stretches.</li>
+          </ul>
+        </article>
+        <!-- Weight control -->
+        <article class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/40">
+              <!-- scale -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="#fb923c"/><path d="M12 8a4 4 0 00-4 4" stroke="#0c1425" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Weight awareness</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Small, steady changes beat quick fixes.</li>
+            <li>Track progress weekly—celebrate non-scale wins.</li>
+            <li>Sleep 7–9 hours; manage stress kindly.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPE GALLERY -->
+  <section id="recipes" class="section">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-4xl md:text-5xl text-teal-300">Diabetes‑Friendly Recipes</h2>
+          <p class="text-white/80 mt-3 max-w-3xl">Balanced, tasty, and simple. Filter by meal and open a card for quick steps.</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="glass rounded-2xl ring-soft p-4 md:p-5 mb-6">
+        <div class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+          <div class="flex flex-wrap gap-2">
+            <button data-tab="All" class="tab tab-active focusable rounded-full px-4 py-2 text-sm bg-white/10 border border-white/20">All</button>
+            <button data-tab="Breakfast" class="tab focusable rounded-full px-4 py-2 text-sm bg-white/10 border border-white/20 hover:bg-white/15">Breakfast</button>
+            <button data-tab="Lunch" class="tab focusable rounded-full px-4 py-2 text-sm bg-white/10 border border-white/20 hover:bg-white/15">Lunch</button>
+            <button data-tab="Dinner" class="tab focusable rounded-full px-4 py-2 text-sm bg-white/10 border border-white/20 hover:bg-white/15">Dinner</button>
+            <button data-tab="Snack" class="tab focusable rounded-full px-4 py-2 text-sm bg-white/10 border border-white/20 hover:bg-white/15">Snacks</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <input id="search" type="text" placeholder="Search ingredients..."
+                     class="w-64 max-w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400/70 placeholder-white/60"/>
+              <span class="absolute right-3 top-2.5 opacity-70">
+                <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="#d1fae5" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="#d1fae5" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <button id="resetBtn" class="focusable rounded-xl px-3 py-2 bg-white/10 border border-white/20 hover:bg-white/15 text-sm">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="recipeGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY CTA -->
+  <section id="join" class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+      <div class="rounded-2xl p-8 md:p-10 glass ring-soft">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h3 class="font-display text-3xl md:text-4xl">Join the 4‑Week LiveWell Challenge</h3>
+            <p class="text-white/85 mt-2 max-w-2xl">Get moving together, try new recipes, and share wins. Tap the button to log your pledge—no sign-up needed.</p>
+          </div>
+          <div class="flex gap-3">
+            <button id="pledgeBtn" class="focusable bg-teal-500 hover:bg-teal-400 text-black font-extrabold px-6 py-3 rounded-xl transition">I’m in</button>
+            <button id="shareBtn" class="focusable bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-6 py-3 rounded-xl transition">Copy pledge</button>
+          </div>
+        </div>
+        <p id="pledgeMsg" class="hidden mt-4 text-black font-extrabold bg-teal-300 rounded-lg px-3 py-2">Pledge saved! Share it with a friend and start today.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/70 text-sm">©️ <span id="year"></span> LiveWell Community — Healthy habits, happy life.</p>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#about" class="hover:text-teal-300">About</a>
+        <a href="#prevention" class="hover:text-teal-300">Prevention</a>
+        <a href="#recipes" class="hover:text-teal-300">Recipes</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="hidden fixed inset-0 z-50 modal-mask grid place-items-center px-4">
+    <div class="w-full max-w-xl rounded-2xl glass ring-soft p-6 relative">
+      <button id="closeModal" class="absolute top-3 right-3 bg-white/10 hover:bg-white/15 border border-white/20 rounded-lg p-2 focusable" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="flex items-center gap-3 mb-3">
+        <div id="modalIcon" class="w-10 h-10 rounded-lg grid place-items-center"></div>
+        <h3 id="modalTitle" class="font-display text-2xl"></h3>
+      </div>
+      <p id="modalDesc" class="text-white/85 mb-4"></p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+          <h4 class="font-sans font-extrabold mb-2">Quick steps</h4>
+          <ol id="modalSteps" class="list-decimal list-inside space-y-1 text-white/85"></ol>
+        </div>
+        <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+          <h4 class="font-sans font-extrabold mb-2">Nutrition (per serve)</h4>
+          <ul id="modalNutri" class="space-y-1 text-white/85"></ul>
+          <div class="mt-3">
+            <span id="modalTag" class="inline-block text-xs px-3 py-1 rounded-full badge bg-white/10"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-white/70 text-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 16h16l-2 3H6l-2-3zm3-6l5 3 4-2 3 3-3 2H7l-2-3 2-3z" fill="#2dd4bf"/></svg>
+          <span id="modalCat"></span>
+        </div>
+        <button id="copyRecipe" class="focusable bg-teal-500 hover:bg-teal-400 text-black font-bold px-4 py-2 rounded-lg">Copy steps</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Recipe data (small, friendly sample)
+    const iconFood = (color) => `
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="8" cy="12" r="4" fill="${color}"/>
+        <rect x="12" y="9" width="8" height="6" rx="3" fill="${color}" opacity=".85"/>
+      </svg>`;
+    const iconBowl = (color) => `
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 10h16c0 5-4 8-8 8s-8-3-8-8z" fill="${color}"/>
+        <path d="M6 18h12" stroke="#ffffffaa" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`;
+    const iconLeaf = (color) => `
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 14c8-10 12-4 16-10 0 10-6 14-12 14S4 16 4 14z" fill="${color}"/>
+      </svg>`;
+
+    const recipes = [
+      {
+        id:'r1', title:'Veggie Omelet Wrap', cat:'Breakfast', tag:'Low‑carb', icon: iconFood('#22c55e'),
+        desc:'Fluffy omelet packed with spinach, peppers, and a sprinkle of feta.',
+        steps:['Whisk eggs with pepper','Sauté spinach and peppers','Cook omelet thin','Roll with feta in a wholegrain wrap'],
+        nutrition:{cal:'280 kcal', carb:'22g carbs', protein:'20g protein', fat:'12g fat'},
+        keywords:['egg','spinach','pepper','feta','wrap']
+      },
+      {
+        id:'r2', title:'Greek Yogurt Parfait', cat:'Breakfast', tag:'High‑protein', icon: iconBowl('#2dd4bf'),
+        desc:'Creamy yogurt with berries, nuts, and a hint of cinnamon.',
+        steps:['Layer yogurt and berries','Top with chopped nuts','Dust with cinnamon'],
+        nutrition:{cal:'240 kcal', carb:'20g carbs', protein:'18g protein', fat:'9g fat'},
+        keywords:['yogurt','berries','nuts','parfait']
+      },
+      {
+        id:'r3', title:'Quinoa Power Bowl', cat:'Lunch', tag:'Fiber‑rich', icon: iconBowl('#fb923c'),
+        desc:'Quinoa, roasted veg, chickpeas, and lemon-tahini drizzle.',
+        steps:['Cook quinoa','Roast mixed vegetables','Add chickpeas','Drizzle tahini + lemon'],
+        nutrition:{cal:'430 kcal', carb:'45g carbs', protein:'18g protein', fat:'16g fat'},
+        keywords:['quinoa','chickpeas','tahini','veggies']
+      },
+      {
+        id:'r4', title:'Salmon & Greens', cat:'Dinner', tag:'Omega‑3', icon: iconLeaf('#22c55e'),
+        desc:'Pan-seared salmon with garlicky greens and lemon.',
+        steps:['Season salmon','Sear 3–4 min/side','Sauté greens with garlic','Finish with lemon'],
+        nutrition:{cal:'420 kcal', carb:'8g carbs', protein:'35g protein', fat:'26g fat'},
+        keywords:['salmon','spinach','greens','lemon']
+      },
+      {
+        id:'r5', title:'Turkey Lettuce Tacos', cat:'Dinner', tag:'Low‑carb', icon: iconFood('#2dd4bf'),
+        desc:'Spiced turkey in crisp lettuce cups with salsa.',
+        steps:['Brown turkey with spices','Spoon into lettuce','Top with salsa + herbs'],
+        nutrition:{cal:'360 kcal', carb:'15g carbs', protein:'32g protein', fat:'18g fat'},
+        keywords:['turkey','lettuce','tacos','salsa']
+      },
+      {
+        id:'r6', title:'Crunchy Apple Peanut Bites', cat:'Snack', tag:'Balanced', icon: iconFood('#fb923c'),
+        desc:'Apple slices with peanut butter and chia crunch.',
+        steps:['Slice apple','Spread thin PB','Sprinkle chia + cinnamon'],
+        nutrition:{cal:'220 kcal', carb:'24g carbs', protein:'6g protein', fat:'10g fat'},
+        keywords:['apple','peanut','snack','chia']
+      }
+    ];
+
+    const grid = document.getElementById('recipeGrid');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const search = document.getElementById('search');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let activeTab = 'All';
+    let q = '';
+
+    function cardTemplate(item){
+      return `
+        <article class="glass ring-soft rounded-2xl p-5 card card-hover flex flex-col justify-between" data-id="${item.id}">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/20">
+                ${item.icon}
+              </div>
+              <h3 class="font-sans font-extrabold text-lg">${item.title}</h3>
+            </div>
+            <p class="text-white/80 text-sm">${item.desc}</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/20">${item.tag}</span>
+            <div class="flex items-center gap-2 text-xs text-white/70">
+              <span class="px-2 py-1 rounded-full bg-teal-500/20 border border-teal-400/40">${item.cat}</span>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-white/70 text-xs">${item.nutrition.carb} • ${item.nutrition.protein}</div>
+            <button data-open="${item.id}" class="focusable bg-teal-500 hover:bg-teal-400 text-black font-bold px-4 py-2 rounded-lg">View</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function applyFilters(){
+      const list = recipes.filter(r=>{
+        const matchTab = activeTab==='All' || r.cat===activeTab || (activeTab==='Snack' && r.cat==='Snack');
+        const hay = (r.title + ' ' + r.desc + ' ' + r.keywords.join(' ')).toLowerCase();
+        const matchQ = q==='' || hay.includes(q.toLowerCase());
+        return matchTab && matchQ;
+      });
+      // Render
+      grid.innerHTML = list.map(cardTemplate).join('');
+      attachOpenHandlers();
+    }
+
+    // Tabs
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        activeTab = t.dataset.tab;
+        tabs.forEach(x=> x.classList.remove('tab-active'));
+        t.classList.add('tab-active');
+        applyFilters();
+      });
+    });
+
+    // Search
+    search.addEventListener('input', (e)=>{ q = e.target.value.trim(); applyFilters(); });
+    resetBtn.addEventListener('click', ()=>{
+      activeTab = 'All'; q = ''; search.value='';
+      tabs.forEach(x=> x.classList.remove('tab-active'));
+      tabs.find(x=>x.dataset.tab==='All')?.classList.add('tab-active');
+      applyFilters();
+    });
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSteps = document.getElementById('modalSteps');
+    const modalNutri = document.getElementById('modalNutri');
+    const modalTag = document.getElementById('modalTag');
+    const modalCat = document.getElementById('modalCat');
+    const modalIcon = document.getElementById('modalIcon');
+    const copyRecipe = document.getElementById('copyRecipe');
+
+    function attachOpenHandlers(){
+      document.querySelectorAll('[data-open]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-open');
+          const r = recipes.find(x=>x.id===id);
+          if(!r) return;
+          modalTitle.textContent = r.title;
+          modalDesc.textContent = r.desc;
+          modalSteps.innerHTML = r.steps.map(s=> `<li>${s}</li>`).join('');
+          modalNutri.innerHTML = `
+            <li>Energy: ${r.nutrition.cal}</li>
+            <li>Carbs: ${r.nutrition.carb}</li>
+            <li>Protein: ${r.nutrition.protein}</li>
+            <li>Fat: ${r.nutrition.fat}</li>`;
+          modalTag.textContent = r.tag;
+          modalCat.textContent = r.cat;
+          modalIcon.innerHTML = `<div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/20">${r.icon}</div>`;
+          modal.classList.remove('hidden');
+        });
+      });
+    }
+
+    closeModal.addEventListener('click', ()=> modal.classList.add('hidden'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.add('hidden'); });
+
+    copyRecipe.addEventListener('click', ()=>{
+      const steps = Array.from(modalSteps.querySelectorAll('li')).map(li=> li.textContent);
+      const txt = `${modalTitle.textContent} — quick steps:\n- ${steps.join('\n- ')}`;
+      navigator.clipboard.writeText(txt).then(()=>{
+        copyRecipe.textContent = 'Copied!';
+        setTimeout(()=> copyRecipe.textContent = 'Copy steps', 1500);
+      });
+    });
+
+    // Pledge
+    const pledgeBtn = document.getElementById('pledgeBtn');
+    const pledgeMsg = document.getElementById('pledgeMsg');
+    const shareBtn = document.getElementById('shareBtn');
+    pledgeBtn.addEventListener('click', ()=>{
+      localStorage.setItem('livewell_pledge','true');
+      pledgeMsg.classList.remove('hidden');
+      pledgeBtn.textContent = 'Pledged ✔';
+      pledgeBtn.classList.add('ring-2','ring-teal-300');
+      pledgeMsg.animate([{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:220, easing:'ease-out'});
+    });
+    shareBtn.addEventListener('click', ()=>{
+      const text = 'I just joined the LiveWell 4‑Week Challenge to prevent Type 2 diabetes. Join me! #LiveWell';
+      navigator.clipboard.writeText(text).then(()=>{
+        shareBtn.textContent = 'Copied!';
+        setTimeout(()=> shareBtn.textContent = 'Copy pledge', 1400);
+      });
+    });
+
+    // Init
+    applyFilters();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8c892013485ee',t:'MTc1NzYxMDY3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

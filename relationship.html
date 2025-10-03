@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Stress - Building Healthier Connections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); }
+        .heart-gradient { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .heart-pulse { 
+            animation: heartPulse 2s ease-in-out infinite; 
+        }
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .connection-wave {
+            animation: connectionWave 3s ease-in-out infinite;
+        }
+        @keyframes connectionWave {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <div class="fade-in">
+                <div class="heart-pulse text-6xl mb-4">💕</div>
+                <h1 class="text-5xl font-bold mb-4">Relationship Stress</h1>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Understanding relationship challenges and building stronger, healthier connections</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8 py-4">
+                <a href="#what-is" class="nav-link text-gray-700 hover:text-pink-600 font-medium transition-colors">What Is Relationship Stress?</a>
+                <a href="#how-it-affects" class="nav-link text-gray-700 hover:text-pink-600 font-medium transition-colors">How It Affects You</a>
+                <a href="#building-healthy" class="nav-link text-gray-700 hover:text-pink-600 font-medium transition-colors">Building Healthy Relationships</a>
+                <a href="#tools" class="nav-link text-gray-700 hover:text-pink-600 font-medium transition-colors">Relationship Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- What Is Relationship Stress Section -->
+    <section id="what-is" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Is Relationship Stress?</h2>
+                <div class="w-24 h-1 bg-pink-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-pink-100 p-8 rounded-2xl">
+                        <div class="text-6xl mb-4 text-center connection-wave">🤝</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Connection Challenges</h3>
+                        <p class="text-gray-600 text-center">Relationship stress occurs when conflicts, misunderstandings, or unmet needs create tension between people.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">💔 Emotional Strain</h4>
+                        <p class="text-gray-600">Ongoing tension that affects your emotional well-being and happiness.</p>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🗣️ Communication Breakdown</h4>
+                        <p class="text-gray-600">When partners struggle to express needs, listen effectively, or resolve conflicts.</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">⚖️ Unbalanced Dynamics</h4>
+                        <p class="text-gray-600">When relationships lack equality, respect, or mutual support.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-blue-50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Common Sources of Relationship Stress</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl mb-2">💰</div>
+                        <h4 class="font-semibold text-gray-800">Financial Issues</h4>
+                        <p class="text-gray-600 text-sm">Money disagreements and financial pressure</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">👨‍👩‍👧‍👦</div>
+                        <h4 class="font-semibold text-gray-800">Family Dynamics</h4>
+                        <p class="text-gray-600 text-sm">In-laws, parenting, and family obligations</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">💼</div>
+                        <h4 class="font-semibold text-gray-800">Work-Life Balance</h4>
+                        <p class="text-gray-600 text-sm">Career demands affecting relationship time</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🎯</div>
+                        <h4 class="font-semibold text-gray-800">Different Goals</h4>
+                        <p class="text-gray-600 text-sm">Misaligned life priorities and expectations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Affects You Section -->
+    <section id="how-it-affects" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How Relationship Stress Affects You</h2>
+                <div class="w-24 h-1 bg-pink-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Relationship stress impacts your mental, physical, and social well-being.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🧠</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Emotional Impact</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Anxiety and worry</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Depression and sadness</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Anger and resentment</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Low self-esteem</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Feeling isolated or lonely</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">💪</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Physical Symptoms</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Headaches and tension</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Sleep disturbances</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Digestive issues</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Weakened immune system</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Chronic fatigue</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">👥</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Social Effects</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Withdrawal from friends</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Work performance decline</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Parenting challenges</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Loss of social support</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Reduced life satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-yellow-50 p-8 rounded-2xl border border-yellow-200">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Warning Signs of Relationship Stress</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">🤐</div>
+                        <p class="text-sm text-gray-700">Avoiding difficult conversations</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">😤</div>
+                        <p class="text-sm text-gray-700">Frequent arguments or criticism</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">📱</div>
+                        <p class="text-sm text-gray-700">Seeking connection elsewhere</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">😔</div>
+                        <p class="text-sm text-gray-700">Feeling emotionally disconnected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Building Healthy Relationships Section -->
+    <section id="building-healthy" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Building Healthy Relationships</h2>
+                <div class="w-24 h-1 bg-pink-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Evidence-based strategies to strengthen your relationships and reduce stress.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="strategy-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border border-blue-200">
+                    <div class="text-3xl mb-4">👂</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Active Listening</h3>
+                    <p class="text-gray-600 text-sm mb-4">Give your full attention, reflect back what you hear, and ask clarifying questions.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Practice:</strong> Put away devices, make eye contact, and summarize what your partner said.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border border-green-200">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Express Needs Clearly</h3>
+                    <p class="text-gray-600 text-sm mb-4">Use "I" statements to communicate your feelings and needs without blame.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Say:</strong> "I feel hurt when..." instead of "You always..."
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border border-purple-200">
+                    <div class="text-3xl mb-4">🤝</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Find Compromises</h3>
+                    <p class="text-gray-600 text-sm mb-4">Look for win-win solutions where both partners' needs are considered.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ask:</strong> "How can we both get what we need here?"
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl border border-yellow-200">
+                    <div class="text-3xl mb-4">⏰</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Quality Time</h3>
+                    <p class="text-gray-600 text-sm mb-4">Schedule regular one-on-one time without distractions to connect.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Weekly date nights, daily check-ins, or shared activities.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl border border-pink-200">
+                    <div class="text-3xl mb-4">🙏</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Show Appreciation</h3>
+                    <p class="text-gray-600 text-sm mb-4">Regularly express gratitude for your partner's efforts and positive qualities.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Practice:</strong> Daily compliments, thank you notes, or verbal appreciation.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border border-indigo-200">
+                    <div class="text-3xl mb-4">🛡️</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Set Boundaries</h3>
+                    <p class="text-gray-600 text-sm mb-4">Establish healthy limits and respect each other's individual needs.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Remember:</strong> It's okay to say no and maintain your personal space.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Relationship Health Assessment -->
+    <section class="py-16 bg-gradient-to-r from-pink-100 to-purple-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Relationship Health Assessment</h2>
+                <p class="text-gray-600 mb-8">Evaluate the current state of your relationship to identify areas for improvement.</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="relationship-questions" class="space-y-6">
+                        <div class="question-item">
+                            <p class="text-lg text-gray-700 mb-4">"How often do you and your partner have meaningful conversations?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="1" data-value="excellent">Daily</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="1" data-value="good">Few times a week</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="1" data-value="fair">Weekly</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="1" data-value="poor">Rarely</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How do you typically handle disagreements?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="2" data-value="excellent">Discuss calmly</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="2" data-value="good">Some tension but resolve</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="2" data-value="fair">Argue but make up</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="2" data-value="poor">Avoid or fight badly</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How supported do you feel by your partner?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="3" data-value="excellent">Very supported</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="3" data-value="good">Mostly supported</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="3" data-value="fair">Sometimes supported</button>
+                                <button class="relationship-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-pink-500 hover:bg-pink-50 transition-colors text-sm" data-question="3" data-value="poor">Rarely supported</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="relationship-result" class="hidden mt-8 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-3">Your Relationship Assessment</h3>
+                        <div id="relationship-result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conflict Resolution Tool -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Conflict Resolution Guide</h2>
+                <p class="text-gray-600 mb-8">Step-by-step guidance for working through relationship conflicts constructively.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="conflict-display" class="text-center">
+                        <div class="text-6xl mb-4">🤝</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Ready to resolve a conflict?</h3>
+                        <p class="text-gray-600 mb-6">This guide will walk you through a structured approach to address relationship issues.</p>
+                        <button id="start-conflict-guide" class="bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                            Start Conflict Resolution
+                        </button>
+                    </div>
+                    
+                    <div id="conflict-steps" class="hidden">
+                        <div id="step-content" class="text-center mb-6">
+                            <div id="step-icon" class="text-4xl mb-4">🛑</div>
+                            <h3 id="step-title" class="text-xl font-semibold text-gray-800 mb-4">Step 1: Take a Break</h3>
+                            <p id="step-description" class="text-gray-600 mb-4">If emotions are high, agree to take a 20-minute break to cool down before discussing the issue.</p>
+                            <div id="step-tips" class="bg-blue-50 p-4 rounded-lg text-sm text-gray-700">
+                                <strong>Tip:</strong> Use this time for deep breathing or a short walk. Avoid rehearsing arguments.
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-center space-x-4">
+                            <button id="prev-step" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-semibold transition-colors disabled:opacity-50" disabled>
+                                Previous
+                            </button>
+                            <button id="next-step" class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                Next Step
+                            </button>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <div class="flex justify-center space-x-2">
+                                <div class="step-indicator w-3 h-3 rounded-full bg-pink-600"></div>
+                                <div class="step-indicator w-3 h-3 rounded-full bg-gray-300"></div>
+                                <div class="step-indicator w-3 h-3 rounded-full bg-gray-300"></div>
+                                <div class="step-indicator w-3 h-3 rounded-full bg-gray-300"></div>
+                                <div class="step-indicator w-3 h-3 rounded-full bg-gray-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication Styles -->
+    <section class="py-16 bg-pink-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Healthy Communication Patterns</h2>
+                <p class="text-gray-600">Replace harmful patterns with constructive communication:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold text-red-600 mb-4 text-center">❌ Avoid These Patterns</h3>
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Criticism</h4>
+                            <p class="text-sm text-gray-600">"You never help with chores!"</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Defensiveness</h4>
+                            <p class="text-sm text-gray-600">"It's not my fault, you..."</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Stonewalling</h4>
+                            <p class="text-sm text-gray-600">Silent treatment or shutting down</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Contempt</h4>
+                            <p class="text-sm text-gray-600">Eye-rolling, sarcasm, name-calling</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">✅ Practice These Instead</h3>
+                    <div class="space-y-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Express Needs</h4>
+                            <p class="text-sm text-gray-600">"I feel overwhelmed. Could we share chores?"</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Take Responsibility</h4>
+                            <p class="text-sm text-gray-600">"You're right, I can do better at..."</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Stay Engaged</h4>
+                            <p class="text-sm text-gray-600">"I need a moment, but let's talk in 10 minutes"</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">Show Respect</h4>
+                            <p class="text-sm text-gray-600">"I understand your perspective..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-semibold mb-4">Stronger Relationships Are Possible</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                Every relationship faces challenges, but with patience, understanding, and the right tools, 
+                you can build deeper connections and reduce stress together.
+            </p>
+            <div class="text-4xl mb-4">💖</div>
+            <p class="text-sm text-gray-400">
+                If relationship issues persist or involve abuse, consider seeking help from a couples therapist or counselor.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Relationship Health Assessment
+        let currentRelationshipQuestion = 1;
+        let relationshipAnswers = {};
+        
+        document.querySelectorAll('.relationship-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const value = this.dataset.value;
+                
+                // Store answer
+                relationshipAnswers[question] = value;
+                
+                // Remove active state from all buttons in this question
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('bg-pink-500', 'text-white', 'border-pink-500');
+                    b.classList.add('border-gray-300');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('bg-pink-500', 'text-white', 'border-pink-500');
+                this.classList.remove('border-gray-300');
+                
+                // Show next question or results
+                setTimeout(() => {
+                    if (currentRelationshipQuestion < 3) {
+                        document.querySelectorAll('.question-item')[currentRelationshipQuestion - 1].classList.add('hidden');
+                        document.querySelectorAll('.question-item')[currentRelationshipQuestion].classList.remove('hidden');
+                        currentRelationshipQuestion++;
+                    } else {
+                        showRelationshipResults();
+                    }
+                }, 500);
+            });
+        });
+
+        function showRelationshipResults() {
+            document.getElementById('relationship-questions').classList.add('hidden');
+            document.getElementById('relationship-result').classList.remove('hidden');
+            
+            const scores = Object.values(relationshipAnswers);
+            const excellentCount = scores.filter(s => s === 'excellent').length;
+            const goodCount = scores.filter(s => s === 'good').length;
+            
+            let resultClass, resultText, recommendations;
+            
+            if (excellentCount >= 2) {
+                resultClass = 'bg-green-50 border-green-200';
+                resultText = 'Strong Relationship Health';
+                recommendations = 'Your relationship shows many positive signs! Continue nurturing these healthy patterns and consider the tips above to maintain your strong connection.';
+            } else if (goodCount >= 2 || excellentCount >= 1) {
+                resultClass = 'bg-yellow-50 border-yellow-200';
+                resultText = 'Moderate Relationship Health';
+                recommendations = 'Your relationship has good foundations with room for growth. Focus on improving communication and spending more quality time together.';
+            } else {
+                resultClass = 'bg-red-50 border-red-200';
+                resultText = 'Relationship Needs Attention';
+                recommendations = 'Your relationship may benefit from focused attention and possibly professional support. Consider couples counseling and implementing the strategies above.';
+            }
+            
+            document.getElementById('relationship-result').className = `mt-8 p-6 rounded-xl border-2 ${resultClass}`;
+            document.getElementById('relationship-result-content').innerHTML = `
+                <h4 class="text-lg font-semibold mb-2">${resultText}</h4>
+                <p class="text-gray-700">${recommendations}</p>
+            `;
+        }
+
+        // Conflict Resolution Guide
+        const conflictSteps = [
+            {
+                icon: '🛑',
+                title: 'Step 1: Take a Break',
+                description: 'If emotions are high, agree to take a 20-minute break to cool down before discussing the issue.',
+                tips: 'Use this time for deep breathing or a short walk. Avoid rehearsing arguments.'
+            },
+            {
+                icon: '👂',
+                title: 'Step 2: Listen First',
+                description: 'Each person gets uninterrupted time to share their perspective and feelings.',
+                tips: 'Focus on understanding, not preparing your rebuttal. Reflect back what you heard.'
+            },
+            {
+                icon: '💭',
+                title: 'Step 3: Identify the Real Issue',
+                description: 'Look beyond the surface argument to understand the underlying needs and concerns.',
+                tips: 'Ask "What do we both really need here?" Often the surface issue isn\'t the real problem.'
+            },
+            {
+                icon: '🤝',
+                title: 'Step 4: Brainstorm Solutions',
+                description: 'Work together to find solutions that address both partners\' needs and concerns.',
+                tips: 'Be creative and open-minded. Consider compromises where both people get something important.'
+            },
+            {
+                icon: '✅',
+                title: 'Step 5: Agree and Follow Up',
+                description: 'Choose a solution to try and set a time to check in on how it\'s working.',
+                tips: 'Be specific about who will do what and when. Schedule a follow-up conversation.'
+            }
+        ];
+
+        let currentStep = 0;
+
+        document.getElementById('start-conflict-guide').addEventListener('click', function() {
+            document.getElementById('conflict-display').classList.add('hidden');
+            document.getElementById('conflict-steps').classList.remove('hidden');
+            loadConflictStep();
+        });
+
+        document.getElementById('next-step').addEventListener('click', function() {
+            if (currentStep < conflictSteps.length - 1) {
+                currentStep++;
+                loadConflictStep();
+            } else {
+                completeConflictGuide();
+            }
+        });
+
+        document.getElementById('prev-step').addEventListener('click', function() {
+            if (currentStep > 0) {
+                currentStep--;
+                loadConflictStep();
+            }
+        });
+
+        function loadConflictStep() {
+            const step = conflictSteps[currentStep];
+            
+            document.getElementById('step-icon').textContent = step.icon;
+            document.getElementById('step-title').textContent = step.title;
+            document.getElementById('step-description').textContent = step.description;
+            document.getElementById('step-tips').innerHTML = `<strong>Tip:</strong> ${step.tips}`;
+            
+            // Update navigation buttons
+            document.getElementById('prev-step').disabled = currentStep === 0;
+            document.getElementById('next-step').textContent = currentStep === conflictSteps.length - 1 ? 'Complete' : 'Next Step';
+            
+            // Update step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                if (index <= currentStep) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-pink-600');
+                } else {
+                    indicator.classList.remove('bg-pink-600');
+                    indicator.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        function completeConflictGuide() {
+            document.getElementById('conflict-steps').classList.add('hidden');
+            document.getElementById('conflict-display').classList.remove('hidden');
+            document.getElementById('conflict-display').innerHTML = `
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Great Job!</h3>
+                <p class="text-gray-600 mb-6">You've completed the conflict resolution process. Remember, healthy relationships require ongoing effort and communication.</p>
+                <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                    Start New Session
+                </button>
+            `;
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe strategy cards for animation
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fa01abc4e3ff9d',t:'MTc1Nzk1OTA0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

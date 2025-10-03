@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Disorders - Understanding & Improving Your Sleep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .night-gradient { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .moon-glow { 
+            animation: moonGlow 3s ease-in-out infinite alternate; 
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+        @keyframes moonGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)); }
+            100% { filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5)); }
+        }
+        .sleep-wave {
+            animation: sleepWave 4s ease-in-out infinite;
+        }
+        @keyframes sleepWave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="night-gradient text-white">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <div class="fade-in">
+                <div class="moon-glow text-6xl mb-4">🌙</div>
+                <h1 class="text-5xl font-bold mb-4">Sleep Disorders</h1>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Understanding sleep problems and finding your path to restful nights</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8 py-4">
+                <a href="#what-are" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition-colors">What Are Sleep Disorders?</a>
+                <a href="#how-it-affects" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition-colors">How It Affects You</a>
+                <a href="#improving-sleep" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition-colors">Improving Sleep</a>
+                <a href="#tools" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition-colors">Sleep Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- What Are Sleep Disorders Section -->
+    <section id="what-are" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Are Sleep Disorders?</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-blue-100 p-8 rounded-2xl">
+                        <div class="text-6xl mb-4 text-center sleep-wave">😴</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Disrupted Sleep Patterns</h3>
+                        <p class="text-gray-600 text-center">Sleep disorders are conditions that prevent you from getting restful sleep on a regular basis.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🧠 Brain & Sleep</h4>
+                        <p class="text-gray-600">Your brain controls sleep cycles, and disorders disrupt these natural rhythms.</p>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">⏰ Circadian Rhythm</h4>
+                        <p class="text-gray-600">Your internal body clock that regulates when you feel sleepy or alert.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🔄 Sleep Stages</h4>
+                        <p class="text-gray-600">Disorders can prevent you from cycling through the essential stages of sleep.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 grid md:grid-cols-4 gap-6">
+                <div class="bg-red-50 p-6 rounded-xl text-center">
+                    <div class="text-3xl mb-3">😵‍💫</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Insomnia</h4>
+                    <p class="text-gray-600 text-sm">Difficulty falling or staying asleep</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-xl text-center">
+                    <div class="text-3xl mb-3">😪</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Sleep Apnea</h4>
+                    <p class="text-gray-600 text-sm">Breathing stops during sleep</p>
+                </div>
+                <div class="bg-yellow-50 p-6 rounded-xl text-center">
+                    <div class="text-3xl mb-3">🦵</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Restless Legs</h4>
+                    <p class="text-gray-600 text-sm">Uncomfortable leg sensations</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-xl text-center">
+                    <div class="text-3xl mb-3">😴</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Narcolepsy</h4>
+                    <p class="text-gray-600 text-sm">Excessive daytime sleepiness</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Affects You Section -->
+    <section id="how-it-affects" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How Sleep Disorders Affect You</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Poor sleep impacts every aspect of your health and daily life.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🧠</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Mental Effects</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Difficulty concentrating</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Memory problems</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Mood swings and irritability</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Increased anxiety</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Depression symptoms</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">💪</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Physical Effects</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Chronic fatigue</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Weakened immune system</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Weight gain</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> High blood pressure</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Increased accident risk</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">👥</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Social Effects</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Relationship strain</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Work performance issues</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Social withdrawal</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Reduced quality of life</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Financial impact</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-yellow-50 p-8 rounded-2xl border border-yellow-200">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Sleep Deprivation Warning Signs</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">😵</div>
+                        <p class="text-sm text-gray-700">Falling asleep during the day</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">🚗</div>
+                        <p class="text-sm text-gray-700">Microsleep while driving</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">☕</div>
+                        <p class="text-sm text-gray-700">Need caffeine to function</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">😤</div>
+                        <p class="text-sm text-gray-700">Increased emotional reactions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Improving Sleep Section -->
+    <section id="improving-sleep" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How to Improve Your Sleep</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Evidence-based strategies to help you get better, more restful sleep.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="strategy-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border border-blue-200">
+                    <div class="text-3xl mb-4">⏰</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Consistent Sleep Schedule</h3>
+                    <p class="text-gray-600 text-sm mb-4">Go to bed and wake up at the same time every day, even on weekends.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Set a bedtime alarm 30 minutes before your target sleep time.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border border-purple-200">
+                    <div class="text-3xl mb-4">🛏️</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Optimize Sleep Environment</h3>
+                    <p class="text-gray-600 text-sm mb-4">Create a cool, dark, quiet bedroom that promotes restful sleep.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ideal:</strong> 65-68°F temperature, blackout curtains, white noise machine.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border border-green-200">
+                    <div class="text-3xl mb-4">🧘</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Bedtime Routine</h3>
+                    <p class="text-gray-600 text-sm mb-4">Develop calming activities that signal to your body it's time to sleep.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Reading, gentle stretching, meditation, or warm bath.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl border border-yellow-200">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Limit Screen Time</h3>
+                    <p class="text-gray-600 text-sm mb-4">Avoid blue light from devices 1-2 hours before bedtime.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Alternative:</strong> Use blue light filters or read a physical book instead.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-2xl border border-red-200">
+                    <div class="text-3xl mb-4">☕</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Watch Caffeine Intake</h3>
+                    <p class="text-gray-600 text-sm mb-4">Avoid caffeine 6-8 hours before bedtime as it can interfere with sleep.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Tip:</strong> Switch to herbal tea or decaf in the afternoon.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border border-indigo-200">
+                    <div class="text-3xl mb-4">🏃</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Regular Exercise</h3>
+                    <p class="text-gray-600 text-sm mb-4">Physical activity improves sleep quality, but avoid vigorous exercise close to bedtime.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Best:</strong> Morning or afternoon workouts, gentle yoga before bed.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sleep Quality Assessment -->
+    <section class="py-16 bg-gradient-to-r from-indigo-100 to-purple-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Sleep Quality Assessment</h2>
+                <p class="text-gray-600 mb-8">Answer these questions to get insights about your sleep patterns.</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="sleep-questions" class="space-y-6">
+                        <div class="question-item">
+                            <p class="text-lg text-gray-700 mb-4">"How long does it usually take you to fall asleep?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="1" data-value="good">Less than 15 minutes</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="1" data-value="fair">15-30 minutes</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="1" data-value="poor">30-60 minutes</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="1" data-value="very-poor">Over 60 minutes</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How often do you wake up during the night?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="2" data-value="good">Rarely</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="2" data-value="fair">1-2 times</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="2" data-value="poor">3-4 times</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="2" data-value="very-poor">5+ times</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How do you feel when you wake up in the morning?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="3" data-value="good">Refreshed & energetic</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="3" data-value="fair">Somewhat rested</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="3" data-value="poor">Tired but functional</button>
+                                <button class="sleep-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-sm" data-question="3" data-value="very-poor">Exhausted</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="sleep-result" class="hidden mt-8 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-3">Your Sleep Assessment</h3>
+                        <div id="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bedtime Routine Timer -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Bedtime Routine Timer</h2>
+                <p class="text-gray-600 mb-8">Follow this guided routine to prepare your mind and body for sleep.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="routine-display" class="text-center">
+                        <div class="text-6xl mb-4">🌙</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Ready to start your bedtime routine?</h3>
+                        <p class="text-gray-600 mb-6">This 15-minute routine will help you wind down for better sleep.</p>
+                        <button id="start-routine" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                            Start Bedtime Routine
+                        </button>
+                    </div>
+                    
+                    <div id="routine-timer" class="hidden text-center">
+                        <div id="routine-icon" class="text-6xl mb-4">🧘</div>
+                        <h3 id="routine-activity" class="text-2xl font-semibold text-gray-800 mb-4">Deep Breathing</h3>
+                        <p id="routine-instruction" class="text-gray-600 mb-6">Take slow, deep breaths. Inhale for 4 counts, exhale for 6 counts.</p>
+                        <div id="timer-display" class="text-4xl font-bold text-blue-600 mb-6">5:00</div>
+                        <div class="flex justify-center space-x-4">
+                            <button id="pause-routine" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                Pause
+                            </button>
+                            <button id="skip-activity" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                Skip
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sleep Hygiene Tips -->
+    <section class="py-16 bg-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Sleep Hygiene Checklist</h2>
+                <p class="text-gray-600">Daily habits that promote better sleep quality:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">☀️</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Morning Light</h3>
+                    <p class="text-sm text-gray-600 text-center">Get 15-30 minutes of sunlight exposure</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🍽️</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Light Dinner</h3>
+                    <p class="text-sm text-gray-600 text-center">Eat your last meal 3 hours before bed</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🛁</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Warm Bath</h3>
+                    <p class="text-sm text-gray-600 text-center">Take a warm bath 1-2 hours before bed</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">📖</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Relaxing Activity</h3>
+                    <p class="text-sm text-gray-600 text-center">Read, meditate, or listen to calm music</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-semibold mb-4">Sweet Dreams Await</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                Quality sleep is not a luxury—it's essential for your health and well-being. With patience and consistency, 
+                you can improve your sleep and transform your life.
+            </p>
+            <div class="text-4xl mb-4">✨</div>
+            <p class="text-sm text-gray-400">
+                If you continue to experience sleep problems despite trying these strategies, consult with a sleep specialist or healthcare provider.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Sleep Quality Assessment
+        let currentQuestion = 1;
+        let sleepAnswers = {};
+        
+        document.querySelectorAll('.sleep-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const value = this.dataset.value;
+                
+                // Store answer
+                sleepAnswers[question] = value;
+                
+                // Remove active state from all buttons in this question
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('bg-blue-500', 'text-white', 'border-blue-500');
+                    b.classList.add('border-gray-300');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('bg-blue-500', 'text-white', 'border-blue-500');
+                this.classList.remove('border-gray-300');
+                
+                // Show next question or results
+                setTimeout(() => {
+                    if (currentQuestion < 3) {
+                        document.querySelectorAll('.question-item')[currentQuestion - 1].classList.add('hidden');
+                        document.querySelectorAll('.question-item')[currentQuestion].classList.remove('hidden');
+                        currentQuestion++;
+                    } else {
+                        showSleepResults();
+                    }
+                }, 500);
+            });
+        });
+
+        function showSleepResults() {
+            document.getElementById('sleep-questions').classList.add('hidden');
+            document.getElementById('sleep-result').classList.remove('hidden');
+            
+            const scores = Object.values(sleepAnswers);
+            const goodCount = scores.filter(s => s === 'good').length;
+            const fairCount = scores.filter(s => s === 'fair').length;
+            
+            let resultClass, resultText, recommendations;
+            
+            if (goodCount >= 2) {
+                resultClass = 'bg-green-50 border-green-200';
+                resultText = 'Good Sleep Quality';
+                recommendations = 'Your sleep patterns seem healthy! Continue maintaining your good sleep habits and consider the tips above to optimize further.';
+            } else if (fairCount >= 2 || goodCount >= 1) {
+                resultClass = 'bg-yellow-50 border-yellow-200';
+                resultText = 'Fair Sleep Quality';
+                recommendations = 'There\'s room for improvement in your sleep quality. Try implementing the sleep hygiene strategies and establishing a consistent bedtime routine.';
+            } else {
+                resultClass = 'bg-red-50 border-red-200';
+                resultText = 'Poor Sleep Quality';
+                recommendations = 'Your sleep quality may be significantly impacting your health. Consider consulting with a healthcare provider and implementing multiple sleep improvement strategies.';
+            }
+            
+            document.getElementById('sleep-result').className = `mt-8 p-6 rounded-xl border-2 ${resultClass}`;
+            document.getElementById('result-content').innerHTML = `
+                <h4 class="text-lg font-semibold mb-2">${resultText}</h4>
+                <p class="text-gray-700">${recommendations}</p>
+            `;
+        }
+
+        // Bedtime Routine Timer
+        const routineActivities = [
+            {
+                icon: '🧘',
+                name: 'Deep Breathing',
+                instruction: 'Take slow, deep breaths. Inhale for 4 counts, exhale for 6 counts.',
+                duration: 5
+            },
+            {
+                icon: '🤸',
+                name: 'Gentle Stretching',
+                instruction: 'Do some light stretches to release tension from your body.',
+                duration: 5
+            },
+            {
+                icon: '📖',
+                name: 'Reading Time',
+                instruction: 'Read something calming or practice gratitude journaling.',
+                duration: 5
+            }
+        ];
+
+        let currentActivity = 0;
+        let timeLeft = 0;
+        let routineTimer = null;
+        let routineActive = false;
+
+        document.getElementById('start-routine').addEventListener('click', function() {
+            startBedtimeRoutine();
+        });
+
+        document.getElementById('pause-routine').addEventListener('click', function() {
+            if (routineActive) {
+                pauseRoutine();
+            } else {
+                resumeRoutine();
+            }
+        });
+
+        document.getElementById('skip-activity').addEventListener('click', function() {
+            nextActivity();
+        });
+
+        function startBedtimeRoutine() {
+            document.getElementById('routine-display').classList.add('hidden');
+            document.getElementById('routine-timer').classList.remove('hidden');
+            currentActivity = 0;
+            loadActivity();
+        }
+
+        function loadActivity() {
+            if (currentActivity >= routineActivities.length) {
+                completeRoutine();
+                return;
+            }
+
+            const activity = routineActivities[currentActivity];
+            document.getElementById('routine-icon').textContent = activity.icon;
+            document.getElementById('routine-activity').textContent = activity.name;
+            document.getElementById('routine-instruction').textContent = activity.instruction;
+            
+            timeLeft = activity.duration * 60; // Convert to seconds
+            updateTimerDisplay();
+            startTimer();
+        }
+
+        function startTimer() {
+            routineActive = true;
+            document.getElementById('pause-routine').textContent = 'Pause';
+            
+            routineTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    nextActivity();
+                }
+            }, 1000);
+        }
+
+        function pauseRoutine() {
+            routineActive = false;
+            clearInterval(routineTimer);
+            document.getElementById('pause-routine').textContent = 'Resume';
+        }
+
+        function resumeRoutine() {
+            startTimer();
+        }
+
+        function nextActivity() {
+            clearInterval(routineTimer);
+            currentActivity++;
+            loadActivity();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function completeRoutine() {
+            document.getElementById('routine-timer').classList.add('hidden');
+            document.getElementById('routine-display').classList.remove('hidden');
+            document.getElementById('routine-display').innerHTML = `
+                <div class="text-6xl mb-4">✨</div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Routine Complete!</h3>
+                <p class="text-gray-600 mb-6">Great job! Your body and mind are now prepared for restful sleep. Sweet dreams!</p>
+                <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                    Start New Routine
+                </button>
+            `;
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe strategy cards for animation
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f9fd5d1214c628',t:'MTc1Nzk1ODg3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

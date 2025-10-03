@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research Lab Nexus — Turning Data into Life-Saving Knowledge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom utilities and animations */
+    @keyframes glowPulse { 
+      0% { box-shadow: 0 0 0 rgba(72,187,120,0.0); } 
+      50% { box-shadow: 0 0 30px rgba(72,187,120,0.35); } 
+      100% { box-shadow: 0 0 0 rgba(72,187,120,0.0); } 
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(100%); } 
+      100% { transform: translateX(-100%); }
+    }
+    .card-hover { transition: transform .2s ease, box-shadow .2s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    .glass { backdrop-filter: blur(8px); background: rgba(13,18,34,.6); }
+    .neon { text-shadow: 0 0 12px rgba(59,130,246,.55), 0 0 24px rgba(59,130,246,.25); }
+    .badge { background: linear-gradient(135deg,#10b981,#34d399); color:#052e2b; }
+    .meter {
+      background: conic-gradient(#34d399 var(--val, 0%), #1f2937 0);
+      border-radius: 999px;
+    }
+    .shadow-deep { box-shadow: 0 15px 45px rgba(0,0,0,.35); }
+    .scroll-snap-x { scroll-snap-type: x mandatory; }
+    .snap-child { scroll-snap-align: start; }
+    .disabled { opacity: .4; pointer-events: none; }
+    .focus-ring:focus { outline: 2px solid #34d399; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0b1226] via-[#0a1632] to-[#091a3f] text-white selection:bg-emerald-300 selection:text-slate-900">
+  <!-- Top App Shell -->
+  <header class="sticky top-0 z-50 bg-[#0b132a]/80 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 to-blue-500 animate-[glowPulse_3s_ease-in-out_infinite] grid place-items-center font-black text-slate-900">
+          RL
+        </div>
+        <div>
+          <div class="text-xl font-extrabold tracking-tight">Research Lab Nexus</div>
+          <div class="text-xs text-emerald-300">Turning Data into Life-Saving Knowledge</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-2">
+        <button data-nav="home" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Home</button>
+        <button data-nav="findings" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Findings</button>
+        <button data-nav="stats" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Statistics</button>
+        <button data-nav="evidence" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Evidence</button>
+        <button data-nav="games" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Games</button>
+        <button data-nav="tools" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Tools</button>
+        <button data-nav="network" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Network</button>
+        <button data-nav="media" class="navbtn px-3 py-2 rounded-lg hover:bg-white/10 focus-ring">Knowledge Hub</button>
+      </nav>
+      <div class="flex items-center gap-3">
+        <!-- Language Switcher -->
+        <select id="lang" class="bg-white/10 border border-white/10 rounded-lg px-2 py-1 text-sm focus-ring">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+        <!-- Points / Badges -->
+        <div class="flex items-center gap-2">
+          <div class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">Points: <span id="points">0</span></div>
+          <div class="px-2 py-1 rounded-lg bg-blue-500/20 text-blue-300 text-xs">Badges: <span id="badgeCount">0</span></div>
+        </div>
+        <button id="themeToggle" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm">Glow</button>
+      </div>
+    </div>
+    <!-- Global Research Ticker -->
+    <div class="overflow-hidden border-t border-white/10">
+      <div id="ticker" class="whitespace-nowrap py-2" style="animation: tickerScroll 35s linear infinite;">
+        <span class="mx-6 text-emerald-300">WHO: Global TB incidence decreasing 2% YoY</span>
+        <span class="mx-6">NEJM RCT shows improved survival in advanced HF therapy</span>
+        <span class="mx-6">Lancet: AI triage reduces ER wait times by 18%</span>
+        <span class="mx-6">Nature: CRISPR base editing advances precision oncology</span>
+        <span class="mx-6">CDC: Updated influenza vaccine effectiveness report</span>
+        <span class="mx-6">PubMed: Systematic review on long COVID rehab outcomes</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 pt-10 pb-6 md:pt-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black leading-tight neon" data-i18n="heroTitle">Turning Data into Life-Saving Knowledge</h1>
+          <p class="mt-4 text-slate-300" data-i18n="heroSub">A futuristic research command center: latest findings, interactive stats, games, and tools—built for evidence-based action.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button data-nav="findings" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-semibold shadow-deep focus-ring">Explore Findings</button>
+            <button data-nav="stats" class="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-slate-900 font-semibold shadow-deep focus-ring">Open Statistics</button>
+            <button data-nav="games" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 focus-ring">Play & Learn</button>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs text-slate-400">
+            <span class="px-2 py-1 rounded bg-white/5">WHO</span>
+            <span class="px-2 py-1 rounded bg-white/5">CDC</span>
+            <span class="px-2 py-1 rounded bg-white/5">NEJM</span>
+            <span class="px-2 py-1 rounded bg-white/5">Lancet</span>
+            <span class="px-2 py-1 rounded bg-white/5">Nature</span>
+            <span class="px-2 py-1 rounded bg-white/5">PubMed</span>
+            <span class="px-2 py-1 rounded bg-white/5">NIH</span>
+            <span class="px-2 py-1 rounded bg-white/5">AIIMS</span>
+          </div>
+        </div>
+        <!-- Animated graphs visual -->
+        <div class="relative h-64 md:h-80 rounded-2xl glass p-4">
+          <canvas id="heroChart" class="w-full h-full"></canvas>
+          <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-emerald-400/20 blur-2xl"></div>
+          <div class="absolute -bottom-10 -left-10 w-56 h-56 rounded-full bg-blue-400/20 blur-3xl"></div>
+        </div>
+      </div>
+      <!-- Quick access -->
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <button data-nav="stats" class="card-hover p-4 rounded-xl bg-gradient-to-br from-white/5 to-white/10 text-left">
+          <div class="text-emerald-300 font-semibold">Statistics</div>
+          <div class="text-xs text-slate-300">Trends, heatmaps, comparisons</div>
+        </button>
+        <button data-nav="findings" class="card-hover p-4 rounded-xl bg-gradient-to-br from-white/5 to-white/10 text-left">
+          <div class="text-emerald-300 font-semibold">Journals</div>
+          <div class="text-xs text-slate-300">Curated research updates</div>
+        </button>
+        <button data-nav="evidence" class="card-hover p-4 rounded-xl bg-gradient-to-br from-white/5 to-white/10 text-left">
+          <div class="text-emerald-300 font-semibold">Evidence</div>
+          <div class="text-xs text-slate-300">Guidelines and proof check</div>
+        </button>
+        <button data-nav="tools" class="card-hover p-4 rounded-xl bg-gradient-to-br from-white/5 to-white/10 text-left">
+          <div class="text-emerald-300 font-semibold">Datasets</div>
+          <div class="text-xs text-slate-300">Download & build plots</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page Container -->
+  <main class="max-w-7xl mx-auto px-4 space-y-10 pb-24">
+    <!-- HOME -->
+    <section id="page-home">
+      <!-- Search and Spotlight -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <div class="p-4 rounded-2xl bg-white/5">
+            <label class="text-sm text-slate-300" data-i18n="searchLabel">Search research</label>
+            <div class="mt-2 flex gap-2">
+              <input id="searchInput" placeholder="Type keyword (Cancer, Diabetes, AI in health)" class="w-full px-3 py-2 rounded-lg bg-slate-900/50 border border-white/10 focus-ring" />
+              <button id="searchBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400 focus-ring">Search</button>
+            </div>
+            <div id="searchChips" class="mt-3 flex flex-wrap gap-2 text-xs">
+              <button data-tag="COVID" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">COVID</button>
+              <button data-tag="AI" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">AI</button>
+              <button data-tag="Genetics" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">Genetics</button>
+              <button data-tag="Nutrition" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">Nutrition</button>
+            </div>
+            <div id="searchResults" class="mt-4 grid gap-3"></div>
+          </div>
+
+          <!-- Spotlight carousel -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold">Spotlight Studies</h3>
+              <div class="flex gap-2">
+                <button id="spotPrev" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">◀️</button>
+                <button id="spotNext" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">▶️</button>
+              </div>
+            </div>
+            <div id="spotlight" class="flex overflow-x-auto gap-3 scroll-snap-x"></div>
+          </div>
+        </div>
+
+        <!-- Map & Infographic -->
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Research Hotspots</h3>
+              <select id="mapTopic" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm focus-ring">
+                <option>All</option>
+                <option>Oncology</option>
+                <option>AI</option>
+                <option>Infectious</option>
+              </select>
+            </div>
+            <!-- Simple interactive map (schematic regions) -->
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <button data-region="USA" class="w-full p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 card-hover">USA</button>
+              <button data-region="Europe" class="w-full p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 card-hover">Europe</button>
+              <button data-region="India" class="w-full p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 card-hover">India</button>
+              <button data-region="China" class="w-full p-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 card-hover">China</button>
+            </div>
+            <div id="mapInfo" class="mt-3 text-sm text-slate-300"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Infographic of the Day</h3>
+              <button id="refreshInfo" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 focus-ring">Refresh</button>
+            </div>
+            <div id="infographic" class="mt-3 h-40 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-blue-500/20 grid place-items-center text-emerald-300 font-bold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section id="page-findings" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex flex-wrap gap-2 items-center justify-between">
+              <h3 class="font-bold">Latest Publications</h3>
+              <div class="flex gap-2">
+                <button class="filt px-2 py-1 rounded bg-white/10 hover:bg-white/20" data-type="All">All</button>
+                <button class="filt px-2 py-1 rounded bg-white/10 hover:bg-white/20" data-type="RCT">RCTs</button>
+                <button class="filt px-2 py-1 rounded bg-white/10 hover:bg-white/20" data-type="SR">Systematic Reviews</button>
+                <button class="filt px-2 py-1 rounded bg-white/10 hover:bg-white/20" data-type="MA">Meta-analysis</button>
+              </div>
+            </div>
+            <div id="pubList" class="mt-3 grid gap-3"></div>
+          </div>
+
+          <!-- Graphical Abstracts -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold mb-3">Graphical Abstracts</h3>
+            <div id="absGallery" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- AI summary -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">AI Summary Generator (Demo)</h3>
+            <textarea id="aiInput" class="mt-2 w-full h-24 rounded-lg bg-slate-900/50 border border-white/10 p-2" placeholder="Paste abstract or paragraph..."></textarea>
+            <div class="flex gap-2 mt-2">
+              <button id="aiSumm" class="px-3 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400">TL;DR</button>
+              <button id="aiTone" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Plain Language</button>
+            </div>
+            <div id="aiOut" class="mt-3 text-sm text-slate-300"></div>
+            <div class="mt-2 text-[11px] text-slate-400">Note: Demo summary runs in-browser; no external APIs used.</div>
+          </div>
+          <!-- Impact Factor Meter -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Impact Factor Meter</h3>
+            <input id="ifVal" type="range" min="0" max="100" value="65" class="w-full">
+            <div class="mt-3 h-24 rounded-full meter" id="ifMeter" style="--val:65%"></div>
+            <div class="text-center mt-2 text-emerald-300 font-bold"><span id="ifText">65</span>/100</div>
+          </div>
+          <!-- Share and Download -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold mb-2">Share & Downloads</h3>
+            <div class="flex flex-wrap gap-2">
+              <button id="shareBtn" class="px-3 py-2 rounded-lg bg-blue-500 text-slate-900 font-semibold hover:bg-blue-400">Share</button>
+              <button id="dlPDF" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Download PDF (Sample)</button>
+              <button id="dlSummary" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Download Summary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Citation explorer -->
+      <div class="p-4 rounded-2xl bg-white/5">
+        <h3 class="font-bold mb-3">Citation Explorer</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="md:col-span-2 bg-slate-900/40 rounded-xl p-3">
+            <canvas id="citeCanvas" class="w-full h-64"></canvas>
+          </div>
+          <div>
+            <div class="text-sm text-slate-300">Click a node to trace references.</div>
+            <div id="citeInfo" class="mt-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section id="page-stats" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <!-- Heatmap (schematic) -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Disease Burden Heatmap</h3>
+              <div class="flex gap-2">
+                <select id="hmDisease" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm focus-ring">
+                  <option>HIV</option><option>TB</option><option>Cancer</option>
+                </select>
+                <input id="hmYear" type="range" min="2010" max="2025" value="2020">
+                <span class="text-sm" id="hmYearLabel">2020</span>
+              </div>
+            </div>
+            <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-3" id="hmGrid"></div>
+          </div>
+
+          <!-- Line trends -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Global Mortality Trends</h3>
+              <div class="flex gap-2">
+                <button id="trendPlay" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Play</button>
+                <select id="trendDisease" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm">
+                  <option>HIV</option><option>TB</option><option>Cancer</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="trendCanvas" class="w-full h-56 mt-3"></canvas>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Compare countries -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Compare Countries</h3>
+            <div class="flex gap-2">
+              <select id="cA" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm"><option>USA</option><option>India</option><option>China</option><option>Germany</option></select>
+              <select id="cB" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm"><option>India</option><option>USA</option><option>China</option><option>Germany</option></select>
+            </div>
+            <canvas id="compareCanvas" class="w-full h-40 mt-3"></canvas>
+          </div>
+          <!-- WHO API note -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">WHO GHO Integration (Demo)</h3>
+            <button id="whoDemo" class="px-3 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400">Load Sample</button>
+            <div id="whoBox" class="mt-2 text-sm text-slate-300"></div>
+            <div class="mt-2 text-[11px] text-slate-400">This is a demo using sample data only (no external API calls here).</div>
+          </div>
+          <!-- Downloads & Projections -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Data Export & Projections</h3>
+            <div class="flex flex-wrap gap-2">
+              <button id="dlCSV" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Download CSV</button>
+              <button id="dlXLSX" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Download Excel</button>
+            </div>
+            <div class="mt-3">
+              <label class="text-xs">Projection Horizon (years): <span id="projYears">5</span></label>
+              <input id="projSlider" type="range" min="1" max="10" value="5" class="w-full">
+              <canvas id="projCanvas" class="w-full h-40 mt-2"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section id="page-evidence" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <!-- Proven checker -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Is this treatment proven?</h3>
+            <div class="grid md:grid-cols-2 gap-3 mt-2">
+              <select id="treatSel" class="bg-white/10 border border-white/10 rounded px-2 py-2 focus-ring">
+                <option value="Therapy A|A">Therapy A (A)</option>
+                <option value="Therapy B|B">Therapy B (B)</option>
+                <option value="Therapy C|C">Therapy C (C)</option>
+              </select>
+              <button id="checkProof" class="px-3 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400">Check</button>
+            </div>
+            <div id="proofOut" class="mt-3 text-sm"></div>
+          </div>
+          <!-- Guidelines -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Clinical Guidelines</h3>
+            <div class="space-y-2" id="guideList"></div>
+          </div>
+          <!-- Quiz -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Evidence Quiz</h3>
+            <div id="quizBox" class="mt-2"></div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Evidence pyramid -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Evidence Pyramid</h3>
+            <div id="pyramid" class="mt-2 space-y-1">
+              <!-- layers created via JS -->
+            </div>
+          </div>
+          <!-- Drug efficacy comparison -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Drug Efficacy Comparison</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-xs">Drug X<input id="drugX" type="range" min="0" max="100" value="65" class="w-full"></label>
+              <label class="text-xs">Drug Y<input id="drugY" type="range" min="0" max="100" value="50" class="w-full"></label>
+            </div>
+            <canvas id="drugCanvas" class="w-full h-36 mt-2"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- Trials and abstracts -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-4 rounded-2xl bg-white/5">
+          <h3 class="font-bold">Clinical Trial Outcomes</h3>
+          <div id="trialCards" class="mt-3 grid grid-cols-2 gap-3"></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5">
+          <h3 class="font-bold">Cochrane Library (Demo)</h3>
+          <button id="cochLoad" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Load Sample Reviews</button>
+          <div id="cochBox" class="mt-2 text-sm text-slate-300"></div>
+          <div class="mt-2 text-[11px] text-slate-400">Demo only. External integrations are not active here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="page-games" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <!-- Guess the Study -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Guess the Study</h3>
+            <div id="guessBox" class="mt-2"></div>
+          </div>
+          <!-- Research Detective -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Research Detective</h3>
+            <div id="detective" class="mt-2 text-sm text-slate-300"></div>
+          </div>
+          <!-- Data Explorer -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Data Explorer Game</h3>
+            <div id="dataGame" class="mt-2"></div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Drag hierarchy -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Build the Evidence Hierarchy</h3>
+            <div id="dragList" class="mt-2 space-y-2"></div>
+            <button id="checkOrder" class="mt-3 px-3 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400">Check Order</button>
+            <div id="orderOut" class="text-sm mt-2"></div>
+          </div>
+          <!-- Citation race -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Citation Race</h3>
+            <div class="flex gap-2 items-center">
+              <button id="raceStart" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20">Start</button>
+              <div class="text-sm">Time: <span id="raceTime">15</span>s | Score: <span id="raceScore">0</span></div>
+            </div>
+            <div id="raceZone" class="mt-2 grid grid-cols-3 gap-2"></div>
+          </div>
+          <!-- AI vs Human -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">AI vs Human Abstract</h3>
+            <div id="aiHuman" class="mt-2 text-sm text-slate-300"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Badges showcase -->
+      <div class="p-4 rounded-2xl bg-white/5">
+        <h3 class="font-bold">Badges</h3>
+        <div id="badgeList" class="mt-2 flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="page-tools" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="space-y-4">
+          <!-- Sample size -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Sample Size Calculator</h3>
+            <label class="text-xs">Effect size (d)</label>
+            <input id="ssEffect" type="range" min="0.1" max="1.2" step="0.1" value="0.5" class="w-full">
+            <label class="text-xs">Power</label>
+            <input id="ssPower" type="range" min="0.7" max="0.99" step="0.01" value="0.8" class="w-full">
+            <label class="text-xs">Alpha</label>
+            <input id="ssAlpha" type="range" min="0.01" max="0.1" step="0.01" value="0.05" class="w-full">
+            <div class="mt-2 text-sm">Est. N per group: <span id="ssOut">-</span></div>
+          </div>
+          <!-- P-value and CI -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">P-value & CI</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="pvMean" placeholder="Mean diff" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="pvSE" placeholder="SE" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="pvDF" placeholder="DF" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <button id="pvCalc" class="px-3 py-2 rounded bg-emerald-500 text-slate-900 font-semibold">Compute</button>
+            </div>
+            <div id="pvOut" class="mt-2 text-sm"></div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Risk & Odds -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Risk & Odds Ratios</h3>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <input id="a" placeholder="a" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="b" placeholder="b" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="c" placeholder="c" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="d" placeholder="d" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <button id="rrCalc" class="col-span-2 px-3 py-2 rounded bg-white/10 hover:bg-white/20">Calculate</button>
+            </div>
+            <div id="rrOut" class="mt-2 text-sm"></div>
+          </div>
+          <!-- Effect size visualizer -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Effect Size Visualizer</h3>
+            <input id="esSlider" type="range" min="0" max="1" step="0.05" value="0.3" class="w-full">
+            <canvas id="esCanvas" class="w-full h-36 mt-2"></canvas>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Forest plot builder -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Forest Plot Builder</h3>
+            <div class="grid grid-cols-3 gap-2 text-sm">
+              <input id="fpStudy" placeholder="Study" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="fpEff" placeholder="Effect" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="fpCI" placeholder="CI (L,U)" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <button id="fpAdd" class="col-span-3 px-3 py-2 rounded bg-emerald-500 text-slate-900 font-semibold mt-1">Add</button>
+            </div>
+            <canvas id="fpCanvas" class="w-full h-44 mt-3"></canvas>
+            <button id="fpClear" class="mt-2 px-3 py-2 rounded bg-white/10 hover:bg-white/20">Clear</button>
+          </div>
+          <!-- AI graph explainer -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">AI Graph Explainer (Demo)</h3>
+            <button id="explainGraph" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">Explain Current Graph</button>
+            <div id="explainOut" class="mt-2 text-sm text-slate-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section id="page-network" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <!-- Collaboration map (schematic nodes) -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Global Collaboration Map</h3>
+            <canvas id="netCanvas" class="w-full h-64 mt-2"></canvas>
+          </div>
+          <!-- Forum (Demo, local only) -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Peer Discussion (Demo)</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="forumName" placeholder="Name" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10">
+              <input id="forumMsg" placeholder="Message" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10 col-span-2">
+              <button id="forumPost" class="px-3 py-2 rounded bg-emerald-500 text-slate-900 font-semibold mt-1">Post</button>
+            </div>
+            <div id="forumList" class="mt-3 grid gap-2"></div>
+            <div class="mt-1 text-[11px] text-slate-400">Demo only. Messages are stored locally in your browser.</div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <!-- Researchers -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Top Researchers</h3>
+              <select id="resFilter" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm">
+                <option>All</option><option>Oncology</option><option>AI</option><option>Epi</option>
+              </select>
+            </div>
+            <div id="researchers" class="mt-2 grid gap-2"></div>
+          </div>
+          <!-- Conferences -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold">Conferences</h3>
+              <select id="confMonth" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm">
+                <option>All</option><option>Jan</option><option>Feb</option><option>Mar</option>
+              </select>
+            </div>
+            <div id="confList" class="mt-2 grid gap-2"></div>
+          </div>
+          <!-- Submit Research (Demo) -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Submit Your Research (Demo)</h3>
+            <input id="subTitle" placeholder="Title" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10 w-full">
+            <input id="subAuthor" placeholder="Author" class="px-2 py-1 rounded bg-slate-900/50 border border-white/10 w-full mt-1">
+            <button id="subPost" class="mt-2 px-3 py-2 rounded bg-white/10 hover:bg-white/20">Submit</button>
+            <div id="subList" class="mt-3 grid gap-2"></div>
+            <div class="mt-1 text-[11px] text-slate-400">Demo only. Submissions are stored locally in your browser.</div>
+          </div>
+          <!-- Mentor Connect -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Mentor Connect</h3>
+            <select id="mentInterest" class="bg-white/10 border border-white/10 rounded px-2 py-1 text-sm">
+              <option>Oncology</option><option>AI</option><option>Epi</option>
+            </select>
+            <button id="mentMatch" class="ml-2 px-3 py-2 rounded bg-emerald-500 text-slate-900 font-semibold">Match</button>
+            <div id="mentOut" class="mt-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA -->
+    <section id="page-media" class="hidden">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <!-- Video explainer (simulated) -->
+          <div class="relative p-4 rounded-2xl bg-white/5 overflow-hidden">
+            <h3 class="font-bold">Video Explainer (Simulation)</h3>
+            <div class="mt-2 h-56 rounded-xl bg-gradient-to-br from-blue-600/30 to-emerald-600/30 grid place-items-center relative">
+              <div class="absolute inset-0">
+                <svg class="w-full h-full opacity-60" viewBox="0 0 400 200" preserveAspectRatio="none">
+                  <rect x="0" y="0" width="400" height="200" fill="none" stroke="#58c4dc" stroke-width="1">
+                    <animate attributeName="x" values="0;5;0" dur="3s" repeatCount="indefinite"/>
+                  </rect>
+                  <polyline points="0,150 50,120 100,130 150,90 200,110 250,70 300,120 350,80 400,100" fill="none" stroke="#34d399" stroke-width="3">
+                    <animate attributeName="points" dur="4s" repeatCount="indefinite"
+                      values="0,150 50,120 100,130 150,90 200,110 250,70 300,120 350,80 400,100;
+                              0,140 50,110 100,120 150,100 200,120 250,80 300,110 350,90 400,110;
+                              0,150 50,120 100,130 150,90 200,110 250,70 300,120 350,80 400,100"/>
+                  </polyline>
+                </svg>
+              </div>
+              <button id="vidPlay" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20">Play/Pause Animation</button>
+            </div>
+          </div>
+
+          <!-- Reading list -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Essential Reading List</h3>
+            <div id="readList" class="mt-2 grid gap-2"></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Podcast Library -->
+          <div class="p-4 rounded-2xl bg-white/5">
+            <h3 class="font-bold">Podcast Library</h3>
+            <div class="text-[12px] text-amber-300 mb-2">Audio playback is not supported by Canva Code yet. You can open transcripts and summaries instead.</div>
+            <div id="podList" class="grid gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#0b132a]/70 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="text-xs text-slate-400">
+        Trusted sources: WHO, CDC, NEJM, Lancet, Nature, PubMed, NIH, AIIMS. This is a demo experience using sample data.
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button data-nav="home" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Home</button>
+        <button data-nav="findings" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Findings</button>
+        <button data-nav="stats" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Statistics</button>
+        <button data-nav="evidence" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Evidence</button>
+        <button data-nav="games" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Games</button>
+        <button data-nav="tools" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Tools</button>
+        <button data-nav="network" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Network</button>
+        <button data-nav="media" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Knowledge Hub</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Global State
+    const state = {
+      lang: 'en',
+      points: 0,
+      badges: [],
+      page: 'home',
+      themeGlow: true
+    };
+
+    // I18N dictionary (small sample)
+    const I18N = {
+      en: { heroTitle: "Turning Data into Life-Saving Knowledge", heroSub: "A futuristic research command center: latest findings, interactive stats, games, and tools—built for evidence-based action.", searchLabel: "Search research" },
+      hi: { heroTitle: "डेटा को जीवनरक्षक ज्ञान में बदलना", heroSub: "भविष्यवादी शोध कमांड सेंटर: नवीनतम निष्कर्ष, इंटरैक्टिव आँकड़े, गेम और टूल — प्रमाण-आधारित निर्णय के लिए।", searchLabel: "अनुसंधान खोजें" },
+      es: { heroTitle: "Transformando datos en conocimiento que salva vidas", heroSub: "Centro de mando de investigación: hallazgos, estadísticas interactivas, juegos y herramientas.", searchLabel: "Buscar investigación" },
+      fr: { heroTitle: "Transformer les données en savoir qui sauve des vies", heroSub: "Centre de commande de recherche: dernières études, statistiques interactives, jeux et outils.", searchLabel: "Rechercher des recherches" }
+    };
+
+    // Utilities
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const rand = (a, b) => Math.random() * (b - a) + a;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const addPoints = (n, reason="") => {
+      state.points += n;
+      $('#points').textContent = state.points;
+      if (n > 0 && reason) toast(`+${n} pts • ${reason}`);
+      maybeBadge();
+      saveLocal();
+    };
+    const toast = msg => {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = "fixed bottom-6 right-6 px-3 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold shadow-deep";
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(), 2200);
+    };
+    const saveLocal = () => {
+      localStorage.setItem('rlx', JSON.stringify({
+        points: state.points, badges: state.badges, lang: state.lang
+      }));
+    };
+    const loadLocal = () => {
+      const d = JSON.parse(localStorage.getItem('rlx')||'{}');
+      if (d.points) state.points = d.points;
+      if (d.badges) state.badges = d.badges;
+      if (d.lang) state.lang = d.lang;
+      $('#points').textContent = state.points;
+      $('#badgeCount').textContent = state.badges.length;
+      $('#lang').value = state.lang;
+      applyI18N();
+      renderBadges();
+    };
+    const maybeBadge = () => {
+      const map = [
+        {id:'evidence-master', name:'Evidence Master', need:50},
+        {id:'data-ninja', name:'Data Ninja', need:120},
+        {id:'quiz-ace', name:'Quiz Ace', need:200}
+      ];
+      map.forEach(b=>{
+        if (state.points>=b.need && !state.badges.includes(b.id)) {
+          state.badges.push(b.id);
+          $('#badgeCount').textContent = state.badges.length;
+          renderBadges();
+          toast(`Badge earned: ${b.name}`);
+        }
+      });
+    };
+    const applyI18N = () => {
+      const dict = I18N[state.lang];
+      if (!dict) return;
+      $$('[data-i18n]').forEach(el=>{
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    };
+
+    // Navigation
+    const showPage = id => {
+      state.page = id;
+      ['home','findings','stats','evidence','games','tools','network','media'].forEach(p=>{
+        const el = $(`#page-${p}`);
+        if (el) el.classList.toggle('hidden', p!==id);
+      });
+      // give points for exploring
+      addPoints(2, `${id} visited`);
+    };
+    $$('.navbtn, footer [data-nav], [data-nav]').forEach(b=>{
+      b.addEventListener('click', ()=> showPage(b.getAttribute('data-nav')));
+    });
+
+    // Theme toggle
+    $('#themeToggle').addEventListener('click', ()=>{
+      state.themeGlow = !state.themeGlow;
+      document.body.classList.toggle('ring-2', state.themeGlow);
+      document.body.classList.toggle('ring-emerald-500', state.themeGlow);
+      addPoints(1, 'Theme toggled');
+    });
+
+    // Language switch
+    $('#lang').addEventListener('change', e=>{
+      state.lang = e.target.value; 
+      applyI18N(); 
+      saveLocal();
+      addPoints(1, 'Language switched');
+    });
+
+    // Hero animated chart
+    const heroCtx = $('#heroChart').getContext('2d');
+    let t = 0;
+    function heroDraw(){
+      const w = heroCtx.canvas.width = heroCtx.canvas.clientWidth;
+      const h = heroCtx.canvas.height = heroCtx.canvas.clientHeight;
+      heroCtx.clearRect(0,0,w,h);
+      // grid
+      heroCtx.strokeStyle = 'rgba(255,255,255,0.06)'; heroCtx.lineWidth=1;
+      for (let x=0;x<w;x+=40){ heroCtx.beginPath(); heroCtx.moveTo(x,0); heroCtx.lineTo(x,h); heroCtx.stroke(); }
+      for (let y=0;y<h;y+=40){ heroCtx.beginPath(); heroCtx.moveTo(0,y); heroCtx.lineTo(w,y); heroCtx.stroke(); }
+      // line
+      heroCtx.lineWidth=2; heroCtx.strokeStyle='#34d399';
+      heroCtx.beginPath();
+      for (let x=0;x<w;x++){
+        const y = h/2 + Math.sin((x+t)/35)*30 + Math.sin((x+t)/12)*10;
+        x===0? heroCtx.moveTo(x,y): heroCtx.lineTo(x,y);
+      }
+      heroCtx.stroke();
+      // bars
+      for (let i=0;i<8;i++){
+        const bw = 20, gap = 10, bx = 20+i*(bw+gap), val = (Math.sin((t/15)+i)+1)/2;
+        const bh = 20 + val*80;
+        heroCtx.fillStyle='rgba(59,130,246,0.6)';
+        heroCtx.fillRect(bx, h-10-bh, bw, bh);
+      }
+      t+=1.8; requestAnimationFrame(heroDraw);
+    }
+    heroDraw();
+
+    // Search + Spotlight + Map + Infographic (HOME)
+    const studies = [
+      {id:1,title:'AI triage reduces ER wait times', tags:['AI','Emergency'], src:'Lancet', type:'RCT'},
+      {id:2,title:'CRISPR base editing advances', tags:['Genetics','Oncology'], src:'Nature', type:'SR'},
+      {id:3,title:'Long COVID rehab outcomes', tags:['COVID','Rehab'], src:'PubMed', type:'MA'},
+      {id:4,title:'Global TB incidence trends', tags:['TB','Epi'], src:'WHO', type:'SR'},
+      {id:5,title:'Dietary fiber and diabetes', tags:['Nutrition','Diabetes'], src:'NEJM', type:'RCT'}
+    ];
+    function renderSearch(list=studies){
+      const box = $('#searchResults'); box.innerHTML='';
+      list.slice(0,6).forEach(s=>{
+        const d = document.createElement('div');
+        d.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10 card-hover";
+        d.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${s.title}</div>
+            <span class="text-xs px-2 py-1 rounded badge">${s.src}</span>
+          </div>
+          <div class="mt-1 text-xs text-slate-300">${s.tags.join(' · ')} • ${s.type}</div>
+          <div class="mt-2 flex gap-2">
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 readMore">Open</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 saveIt">Save</button>
+          </div>
+        `;
+        d.querySelector('.readMore').addEventListener('click', ()=>{ showPage('findings'); addPoints(2,'Read study'); });
+        d.querySelector('.saveIt').addEventListener('click', ()=>{ toast('Saved to library'); addPoints(1,'Saved study'); });
+        box.appendChild(d);
+      });
+    }
+    renderSearch();
+    $('#searchBtn').addEventListener('click', ()=>{
+      const k = $('#searchInput').value.toLowerCase();
+      const res = studies.filter(s=> s.title.toLowerCase().includes(k) || s.tags.join(' ').toLowerCase().includes(k));
+      renderSearch(res);
+      addPoints(1,'Searched');
+    });
+    $$('#searchChips button').forEach(b=> b.addEventListener('click', ()=>{
+      $('#searchInput').value = b.dataset.tag;
+      $('#searchBtn').click();
+    }));
+    // Spotlight
+    const spotIdx = {i:0};
+    function renderSpot(){
+      const box = $('#spotlight'); box.innerHTML='';
+      const start = spotIdx.i;
+      const items = [...studies, ...studies].slice(start, start+5);
+      items.forEach(s=>{
+        const card = document.createElement('div');
+        card.className = "min-w-[220px] snap-child p-3 rounded-xl bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border border-white/10";
+        card.innerHTML = `
+          <div class="font-semibold">${s.title}</div>
+          <div class="text-xs text-slate-300">${s.src} • ${s.type}</div>
+          <div class="mt-3 h-20 rounded-lg bg-slate-900/40 grid place-items-center text-emerald-300 text-sm">Graph Preview</div>
+          <button class="mt-2 px-3 py-1 rounded bg-white/10 hover:bg-white/20">Details</button>
+        `;
+        card.querySelector('button').addEventListener('click', ()=> showPage('findings'));
+        box.appendChild(card);
+      });
+    }
+    renderSpot();
+    $('#spotPrev').addEventListener('click', ()=>{ spotIdx.i=(spotIdx.i+studies.length-1)%studies.length; renderSpot(); addPoints(1,'Carousel');});
+    $('#spotNext').addEventListener('click', ()=>{ spotIdx.i=(spotIdx.i+1)%studies.length; renderSpot(); addPoints(1,'Carousel');});
+
+    // Map
+    const regionInfo = {
+      USA:{Oncology:82,AI:91,Infectious:70,All:81},
+      Europe:{Oncology:78,AI:85,Infectious:68,All:77},
+      India:{Oncology:69,AI:72,Infectious:75,All:72},
+      China:{Oncology:76,AI:88,Infectious:73,All:79}
+    };
+    $$('#page-home [data-region]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const topic = $('#mapTopic').value;
+        const val = regionInfo[b.dataset.region][topic] ?? regionInfo[b.dataset.region]['All'];
+        $('#mapInfo').innerHTML = `<span class="text-emerald-300 font-semibold">${b.dataset.region}</span>: Research activity score in ${topic} is <span class="font-bold text-blue-300">${val}</span>.`;
+        addPoints(1,'Map viewed');
+      });
+    });
+    $('#mapTopic').addEventListener('change', ()=> $('#mapInfo').textContent='');
+
+    // Infographic of the day
+    function renderInfographic(){
+      const box = $('#infographic');
+      const idx = Math.floor(Date.now()/86400000)%3; // daily rotation
+      const text = ['Cancer Screening Uptake ↑','TB Cure Rate ↑','AI-Assisted Triage ↑'][idx];
+      box.textContent = text;
+      addPoints(1,'Infographic viewed');
+    }
+    renderInfographic();
+    $('#refreshInfo').addEventListener('click', renderInfographic);
+
+    // FINDINGS: publications list + filters
+    const pubs = [
+      {id:11, title:'ER AI Triage Trial', type:'RCT', src:'Lancet', abs:'AI triage decreased wait times by 18% in multicenter RCT...', citations:[12,13]},
+      {id:12, title:'CRISPR Oncology Review', type:'SR', src:'Nature', abs:'Review summarizing base editing in tumor models...', citations:[14]},
+      {id:13, title:'Long COVID Rehab Meta-analysis', type:'MA', src:'PubMed', abs:'Meta-analysis of rehab outcomes showed moderate effect...', citations:[]},
+      {id:14, title:'Global TB Incidence', type:'SR', src:'WHO', abs:'TB incidence shows gradual decline over 10 years...', citations:[11]}
+    ];
+    function renderPubs(filter='All'){
+      const box = $('#pubList'); box.innerHTML='';
+      pubs.filter(p=> filter==='All'||p.type===filter).forEach(p=>{
+        const d = document.createElement('div');
+        d.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10";
+        d.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${p.title}</div>
+            <span class="text-xs px-2 py-1 rounded badge">${p.src}</span>
+          </div>
+          <div class="mt-1 text-xs text-slate-300">${p.type}</div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 genTLDR">TL;DR</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 cites">Citations</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 addLib">Save</button>
+          </div>
+          <div class="mt-2 text-sm text-slate-300 hidden detail"></div>
+        `;
+        const out = d.querySelector('.detail');
+        d.querySelector('.genTLDR').addEventListener('click', ()=>{
+          out.textContent = summarize(p.abs);
+          out.classList.remove('hidden'); addPoints(2,'AI TL;DR');
+        });
+        d.querySelector('.cites').addEventListener('click', ()=>{
+          out.innerHTML = 'References: ' + (p.citations.length ? p.citations.map(id=>`#${id}`).join(', ') : 'None');
+          out.classList.remove('hidden'); addPoints(1,'Citations viewed');
+        });
+        d.querySelector('.addLib').addEventListener('click', ()=>{ toast('Saved'); addPoints(1,'Saved pub'); });
+        box.appendChild(d);
+      });
+    }
+    $$('.filt').forEach(b=> b.addEventListener('click', ()=>{ renderPubs(b.dataset.type); addPoints(1,'Filter'); }));
+    renderPubs();
+
+    // Graphical abstract flip cards
+    function renderAbs(){
+      const box = $('#absGallery'); box.innerHTML='';
+      pubs.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = "relative h-40 rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden card-hover";
+        card.innerHTML = `
+          <div class="front absolute inset-0 grid place-items-center text-emerald-300">Graph: ${p.type}</div>
+          <div class="back absolute inset-0 grid place-items-center bg-slate-800 text-sm p-2 text-center hidden">${p.abs}</div>
+        `;
+        card.addEventListener('click', ()=>{
+          card.querySelector('.front').classList.toggle('hidden');
+          card.querySelector('.back').classList.toggle('hidden');
+          addPoints(1,'Abstract flipped');
+        });
+        box.appendChild(card);
+      });
+    }
+    renderAbs();
+
+    // AI summary tool (demo)
+    function summarize(text){
+      if (!text) return 'No text provided.';
+      // Simple extractive sim: take first sentence, shorten tokens
+      let s = text.split(/[.!?]/)[0] || text;
+      if (s.length>160) s = s.slice(0,157)+'...';
+      return 'TL;DR: ' + s;
+    }
+    $('#aiSumm').addEventListener('click', ()=> {
+      $('#aiOut').textContent = summarize($('#aiInput').value);
+      addPoints(2, 'AI TL;DR');
+    });
+    $('#aiTone').addEventListener('click', ()=>{
+      const t = $('#aiInput').value;
+      $('#aiOut').textContent = 'Plain: ' + t.replace(/[\w]{10,}/g, 'simple').slice(0,180);
+      addPoints(1,'Plain language');
+    });
+
+    // Impact factor meter
+    $('#ifVal').addEventListener('input', e=>{
+      const v = e.target.value; $('#ifMeter').style.setProperty('--val', v+'%'); $('#ifText').textContent = v;
+    });
+
+    // Share & Download
+    $('#shareBtn').addEventListener('click', async ()=>{
+      const payload = { title:'Research Lab Nexus', text:'Explore medical research and data', url: location.href };
+      if (navigator.share) { await navigator.share(payload); toast('Shared!'); }
+      else { await navigator.clipboard.writeText(location.href); toast('Link copied!'); }
+      addPoints(2,'Shared');
+    });
+    function download(name, content, type='text/plain'){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=name; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 500);
+    }
+    $('#dlPDF').addEventListener('click', ()=> download('sample.pdf','Sample PDF content (not a real PDF).'));
+    $('#dlSummary').addEventListener('click', ()=> download('summary.txt',$('#aiOut').textContent || 'No summary yet.'));
+
+    // Citation explorer canvas
+    function drawCitations(){
+      const ctx = $('#citeCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 260;
+      ctx.clearRect(0,0,w,h);
+      const nodes = pubs.map((p,i)=>({id:p.id, x: (i+1)*(w/(pubs.length+1)), y: h/2 + ((i%2)*40-20), r:16, label:p.id+''}));
+      const links = [];
+      pubs.forEach(p=> p.citations.forEach(cid=>{
+        const a = nodes.find(n=> n.id===p.id), b = nodes.find(n=> n.id===cid);
+        if (a&&b) links.push({a,b});
+      }));
+      ctx.strokeStyle='rgba(52,211,153,0.6)';
+      ctx.lineWidth=2;
+      links.forEach(l=>{ ctx.beginPath(); ctx.moveTo(l.a.x,l.a.y); ctx.lineTo(l.b.x,l.b.y); ctx.stroke(); });
+      nodes.forEach(n=>{
+        ctx.beginPath(); ctx.fillStyle='#1f2937'; ctx.arc(n.x,n.y,n.r+3,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle='#34d399'; ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#0b132a'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.label, n.x, n.y);
+      });
+      $('#citeCanvas').onclick = e=>{
+        const rect = e.target.getBoundingClientRect();
+        const x = e.clientX-rect.left, y = e.clientY-rect.top;
+        const hit = nodes.find(n=> (x-n.x)**2+(y-n.y)**2 <= n.r**2);
+        if (hit){
+          const p = pubs.find(p=> p.id==hit.id);
+          $('#citeInfo').innerHTML = `<div class="p-2 rounded bg-white/5">Paper #${p.id}: ${p.title}<br/>References: ${p.citations.length? p.citations.join(', '):'None'}</div>`;
+          addPoints(1,'Citation clicked');
+        }
+      };
+    }
+    drawCitations();
+    window.addEventListener('resize', drawCitations);
+
+    // STATISTICS: Heatmap grid + trends + compare + WHO demo + exports + projections
+    const hmCountries = ['USA','India','China','Germany','France','Brazil','South Africa','Australia'];
+    function renderHeatmap(){
+      const box = $('#hmGrid'); box.innerHTML='';
+      const disease = $('#hmDisease').value;
+      const year = +$('#hmYear').value;
+      $('#hmYearLabel').textContent = year;
+      hmCountries.forEach(c=>{
+        const val = Math.floor((Math.abs(c.charCodeAt(0)-year)%100));
+        const col = `rgba(52,211,153,${0.2 + val/150})`;
+        const card = document.createElement('div');
+        card.className = "p-3 rounded-xl border border-white/10";
+        card.style.background = col;
+        card.innerHTML = `<div class="font-semibold">${c}</div><div class="text-xs">${disease} index: ${val}</div><button class="mt-2 px-2 py-1 rounded bg-white/10 hover:bg-white/20">Details</button>`;
+        card.querySelector('button').addEventListener('click', ()=>{ toast(`${c} • ${disease} • ${year}`); addPoints(1,'Heatmap details'); });
+        box.appendChild(card);
+      });
+    }
+    $('#hmDisease').addEventListener('change', renderHeatmap);
+    $('#hmYear').addEventListener('input', renderHeatmap);
+    renderHeatmap();
+
+    // Trends line chart
+    let playTimer=null, playYear=2010;
+    function drawTrends(){
+      const ctx = $('#trendCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 220;
+      ctx.clearRect(0,0,w,h);
+      const dis = $('#trendDisease').value;
+      const years = Array.from({length:16}, (_,i)=>2010+i);
+      const base = dis==='HIV'?70: dis==='TB'?60:80;
+      const ys = years.map((y,i)=> base + Math.sin(i/3)*6 - (y-2010)/3);
+      ctx.strokeStyle='rgba(255,255,255,0.1)'; for(let x=0;x<w;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+      ctx.strokeStyle='#60a5fa'; ctx.lineWidth=2; ctx.beginPath();
+      ys.forEach((v,i)=>{ const x=i*(w/(years.length-1)); const y=h - (v/100)*h; i? ctx.lineTo(x,y): ctx.moveTo(x,y); });
+      ctx.stroke();
+      // year marker
+      const idx = Math.min(years.length-1, Math.max(0, playYear-2010));
+      const mx = idx*(w/(years.length-1)), my = h - (ys[idx]/100)*h;
+      ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#34d399'; ctx.fillText(String(2010+idx), mx+6, my-6);
+    }
+    $('#trendDisease').addEventListener('change', drawTrends);
+    $('#trendPlay').addEventListener('click', ()=>{
+      if (playTimer){ clearInterval(playTimer); playTimer=null; $('#trendPlay').textContent='Play'; return; }
+      $('#trendPlay').textContent='Pause';
+      playTimer=setInterval(()=>{ playYear++; if (playYear>2025) playYear=2010; drawTrends(); }, 500);
+      addPoints(1,'Trend animation');
+    });
+    drawTrends(); window.addEventListener('resize', drawTrends);
+
+    // Compare countries bar
+    function drawCompare(){
+      const ctx = $('#compareCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 160;
+      ctx.clearRect(0,0,w,h);
+      const a = $('#cA').value, b = $('#cB').value;
+      const va = (a.charCodeAt(0)%100), vb = (b.charCodeAt(0)%100);
+      const bw = 60;
+      ctx.fillStyle='#34d399'; ctx.fillRect(w/2-80, h - va, bw, va);
+      ctx.fillStyle='#60a5fa'; ctx.fillRect(w/2+20, h - vb, bw, vb);
+      ctx.fillStyle='#e5e7eb'; ctx.fillText(a, w/2-80, h-5); ctx.fillText(b, w/2+20, h-5);
+    }
+    $('#cA').addEventListener('change', ()=>{ drawCompare(); addPoints(1,'Compared');});
+    $('#cB').addEventListener('change', ()=>{ drawCompare(); addPoints(1,'Compared');});
+    drawCompare(); window.addEventListener('resize', drawCompare);
+
+    // WHO demo
+    $('#whoDemo').addEventListener('click', ()=>{
+      const sample = [{ind:'Life expectancy', val:72.6, year:2020},{ind:'Under-5 mortality', val:38, year:2020}];
+      $('#whoBox').innerHTML = sample.map(s=>`<div class="p-2 rounded bg-white/5 text-xs">${s.ind}: <b>${s.val}</b> (${s.year})</div>`).join('');
+      addPoints(1,'WHO demo');
+    });
+
+    // Export
+    $('#dlCSV').addEventListener('click', ()=>{
+      const rows = [['Country','HIV'], ...hmCountries.map(c=> [c, Math.floor(rand(10,90))])];
+      download('dataset.csv', rows.map(r=>r.join(',')).join('\n'), 'text/csv');
+      addPoints(1,'CSV downloaded');
+    });
+    $('#dlXLSX').addEventListener('click', ()=>{
+      const rows = [['Country','TB'], ...hmCountries.map(c=> [c, Math.floor(rand(10,90))])];
+      download('dataset.xlsx', rows.map(r=>r.join('\t')).join('\n'), 'text/tab-separated-values');
+      addPoints(1,'Excel downloaded');
+    });
+
+    // Projections
+    function drawProj(){
+      $('#projYears').textContent = $('#projSlider').value;
+      const ctx = $('#projCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 160;
+      ctx.clearRect(0,0,w,h);
+      const base = 80, now = Array.from({length:6},(_,i)=> base - i*3 + Math.sin(i)*2);
+      const horizon = +$('#projSlider').value;
+      const proj = Array.from({length:horizon},(_,i)=> now[now.length-1] - (i+1)*2 + Math.sin(i)*1.2);
+      const series = [...now, ...proj];
+      ctx.strokeStyle='#9ca3af'; ctx.beginPath(); series.forEach((v,i)=>{ const x=i*(w/(series.length-1)); const y=h - (v/100)*h; i? ctx.lineTo(x,y): ctx.moveTo(x,y); }); ctx.stroke();
+      // split marker
+      const splitX = (now.length-1)*(w/(series.length-1));
+      ctx.strokeStyle='#34d399'; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(splitX,0); ctx.lineTo(splitX,h); ctx.stroke(); ctx.setLineDash([]);
+    }
+    $('#projSlider').addEventListener('input', ()=>{ drawProj(); addPoints(1,'Projection changed'); });
+    drawProj(); window.addEventListener('resize', drawProj);
+
+    // EVIDENCE page
+    $('#checkProof').addEventListener('click', ()=>{
+      const [name,grade] = $('#treatSel').value.split('|');
+      $('#proofOut').innerHTML = `<div class="p-2 rounded bg-white/5">Evidence grade for <b>${name}</b>: <span class="font-bold ${grade==='A'?'text-emerald-300':grade==='B'?'text-blue-300':'text-amber-300'}">${grade}</span></div>`;
+      addPoints(2,'Evidence checked');
+    });
+    // Guidelines
+    const guides = {
+      'Diabetes':['Metformin first-line','Add GLP-1 RA or SGLT2 for CV risk'],
+      'TB':['4-drug regimen 2 months','Adherence monitoring essential'],
+      'Hypertension':['Target <130/80 for high risk','Lifestyle + ACE-I/ARB']
+    };
+    function renderGuides(){
+      const box = $('#guideList'); box.innerHTML='';
+      Object.entries(guides).forEach(([k,arr])=>{
+        const w = document.createElement('div');
+        w.className = "rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden";
+        w.innerHTML = `<button class="w-full text-left px-3 py-2 font-semibold hover:bg-white/5">${k}</button><div class="hidden p-3 space-y-1">${arr.map(i=>`<div class="text-sm">${i}</div>`).join('')}</div>`;
+        const btn = w.querySelector('button'), body = w.querySelector('div.hidden');
+        btn.addEventListener('click', ()=>{ body.classList.toggle('hidden'); addPoints(1,'Guideline toggled'); });
+        box.appendChild(w);
+      });
+    }
+    renderGuides();
+
+    // Quiz
+    const quizQ = [
+      {q:'Which has strongest evidence?', opts:['Case report','RCT','Expert opinion'], a:1},
+      {q:'Meta-analysis combines?', opts:['Guidelines','Observational data','Study results'], a:2}
+    ];
+    function renderQuiz(){
+      const box = $('#quizBox'); box.innerHTML='';
+      quizQ.forEach((it,idx)=>{
+        const c = document.createElement('div');
+        c.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10";
+        c.innerHTML = `<div class="font-semibold">${idx+1}. ${it.q}</div><div class="mt-2 flex flex-col gap-1"></div><div class="text-sm mt-2" id="res"></div>`;
+        const opts = c.children[1];
+        it.opts.forEach((o,i)=>{
+          const b = document.createElement('button');
+          b.className = "px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-left";
+          b.textContent = o;
+          b.addEventListener('click', ()=>{
+            c.querySelector('#res').textContent = i===it.a? 'Correct! +5 pts':'Try again';
+            addPoints(i===it.a?5:0,'Quiz');
+          });
+          opts.appendChild(b);
+        });
+        box.appendChild(c);
+      });
+    }
+    renderQuiz();
+
+    // Evidence pyramid
+    function renderPyramid(){
+      const levels = ['Systematic Reviews','Randomized Trials','Cohort Studies','Case-Control','Case Series','Expert Opinion'];
+      const box = $('#pyramid'); box.innerHTML='';
+      levels.forEach((lv,i)=>{
+        const d = document.createElement('div');
+        d.className = "px-3 py-2 rounded bg-gradient-to-r from-emerald-600/30 to-blue-600/30 border border-white/10";
+        d.style.marginLeft = (i*10)+'px';
+        d.textContent = lv;
+        d.addEventListener('mouseenter', ()=> d.classList.add('ring','ring-emerald-400'));
+        d.addEventListener('mouseleave', ()=> d.classList.remove('ring','ring-emerald-400'));
+        d.addEventListener('click', ()=> { toast(lv); addPoints(1,'Pyramid level'); });
+        box.appendChild(d);
+      });
+    }
+    renderPyramid();
+
+    // Drug comparison
+    function drawDrug(){
+      const ctx = $('#drugCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 140;
+      ctx.clearRect(0,0,w,h);
+      const x = +$('#drugX').value, y = +$('#drugY').value;
+      ctx.fillStyle='#34d399'; ctx.fillRect(w/2-90, h - x, 60, x);
+      ctx.fillStyle='#60a5fa'; ctx.fillRect(w/2+30, h - y, 60, y);
+      ctx.fillStyle='#e5e7eb'; ctx.fillText('Drug X', w/2-90, h-5); ctx.fillText('Drug Y', w/2+30, h-5);
+    }
+    $('#drugX').addEventListener('input', ()=>{ drawDrug(); addPoints(1,'Drug slider'); });
+    $('#drugY').addEventListener('input', ()=>{ drawDrug(); addPoints(1,'Drug slider'); });
+    drawDrug(); window.addEventListener('resize', drawDrug);
+
+    // Trial cards flip
+    function renderTrials(){
+      const arr = [
+        {name:'Trial A', outcome:'+12% survival'},
+        {name:'Trial B', outcome:'No difference'},
+        {name:'Trial C', outcome:'Reduced relapse'}
+      ];
+      const box = $('#trialCards'); box.innerHTML='';
+      arr.forEach(t=>{
+        const c = document.createElement('div');
+        c.className = "relative h-28 rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden";
+        c.innerHTML = `<div class="front absolute inset-0 grid place-items-center">${t.name}</div><div class="back absolute inset-0 grid place-items-center bg-slate-800 hidden">${t.outcome}</div>`;
+        c.addEventListener('click', ()=>{ c.querySelector('.front').classList.toggle('hidden'); c.querySelector('.back').classList.toggle('hidden'); addPoints(1,'Trial flipped'); });
+        box.appendChild(c);
+      });
+    }
+    renderTrials();
+
+    // Cochrane demo
+    $('#cochLoad').addEventListener('click', ()=>{
+      const sample = ['Exercise for low back pain','Vitamin D and fractures','Mask use in community'];
+      $('#cochBox').innerHTML = sample.map(s=>`<div class="p-2 rounded bg-white/5">${s}</div>`).join('');
+      addPoints(1,'Cochrane demo');
+    });
+
+    // GAMES
+    // Guess the Study
+    function renderGuess(){
+      const q = { result:'Reduced ER wait times by 18%', choices:['AI triage RCT','Vitamin trial','TB screening program'], ans:0 };
+      const box = $('#guessBox'); box.innerHTML='';
+      const c = document.createElement('div');
+      c.className = "p-3 rounded-xl bg-slate-900/40 border border-white
+      /10 card-hover";
+        d.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${s.title}</div>
+            <span class="text-xs px-2 py-1 rounded badge">${s.src}</span>
+          </div>
+          <div class="mt-1 text-xs text-slate-300">${s.tags.join(' · ')} • ${s.type}</div>
+          <div class="mt-2 flex gap-2">
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 readMore">Open</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 saveIt">Save</button>
+          </div>
+        `;
+        d.querySelector('.readMore').addEventListener('click', ()=>{ showPage('findings'); addPoints(2,'Read study'); });
+        d.querySelector('.saveIt').addEventListener('click', ()=>{ toast('Saved to library'); addPoints(1,'Saved study'); });
+        box.appendChild(d);
+      });
+    }
+    renderSearch();
+    $('#searchBtn').addEventListener('click', ()=>{
+      const k = $('#searchInput').value.toLowerCase();
+      const res = studies.filter(s=> s.title.toLowerCase().includes(k) || s.tags.join(' ').toLowerCase().includes(k));
+      renderSearch(res);
+      addPoints(1,'Searched');
+    });
+    $$('#searchChips button').forEach(b=> b.addEventListener('click', ()=>{
+      $('#searchInput').value = b.dataset.tag;
+      $('#searchBtn').click();
+    }));
+    // Spotlight
+    const spotIdx = {i:0};
+    function renderSpot(){
+      const box = $('#spotlight'); box.innerHTML='';
+      const start = spotIdx.i;
+      const items = [...studies, ...studies].slice(start, start+5);
+      items.forEach(s=>{
+        const card = document.createElement('div');
+        card.className = "min-w-[220px] snap-child p-3 rounded-xl bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border border-white/10";
+        card.innerHTML = `
+          <div class="font-semibold">${s.title}</div>
+          <div class="text-xs text-slate-300">${s.src} • ${s.type}</div>
+          <div class="mt-3 h-20 rounded-lg bg-slate-900/40 grid place-items-center text-emerald-300 text-sm">Graph Preview</div>
+          <button class="mt-2 px-3 py-1 rounded bg-white/10 hover:bg-white/20">Details</button>
+        `;
+        card.querySelector('button').addEventListener('click', ()=> showPage('findings'));
+        box.appendChild(card);
+      });
+    }
+    renderSpot();
+    $('#spotPrev').addEventListener('click', ()=>{ spotIdx.i=(spotIdx.i+studies.length-1)%studies.length; renderSpot(); addPoints(1,'Carousel');});
+    $('#spotNext').addEventListener('click', ()=>{ spotIdx.i=(spotIdx.i+1)%studies.length; renderSpot(); addPoints(1,'Carousel');});
+
+    // Map
+    const regionInfo = {
+      USA:{Oncology:82,AI:91,Infectious:70,All:81},
+      Europe:{Oncology:78,AI:85,Infectious:68,All:77},
+      India:{Oncology:69,AI:72,Infectious:75,All:72},
+      China:{Oncology:76,AI:88,Infectious:73,All:79}
+    };
+    $$('#page-home [data-region]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const topic = $('#mapTopic').value;
+        const val = regionInfo[b.dataset.region][topic] ?? regionInfo[b.dataset.region]['All'];
+        $('#mapInfo').innerHTML = `<span class="text-emerald-300 font-semibold">${b.dataset.region}</span>: Research activity score in ${topic} is <span class="font-bold text-blue-300">${val}</span>.`;
+        addPoints(1,'Map viewed');
+      });
+    });
+    $('#mapTopic').addEventListener('change', ()=> $('#mapInfo').textContent='');
+
+    // Infographic of the day
+    function renderInfographic(){
+      const box = $('#infographic');
+      const idx = Math.floor(Date.now()/86400000)%3; // daily rotation
+      const text = ['Cancer Screening Uptake ↑','TB Cure Rate ↑','AI-Assisted Triage ↑'][idx];
+      box.textContent = text;
+      addPoints(1,'Infographic viewed');
+    }
+    renderInfographic();
+    $('#refreshInfo').addEventListener('click', renderInfographic);
+
+    // FINDINGS: publications list + filters
+    const pubs = [
+      {id:11, title:'ER AI Triage Trial', type:'RCT', src:'Lancet', abs:'AI triage decreased wait times by 18% in multicenter RCT...', citations:[12,13]},
+      {id:12, title:'CRISPR Oncology Review', type:'SR', src:'Nature', abs:'Review summarizing base editing in tumor models...', citations:[14]},
+      {id:13, title:'Long COVID Rehab Meta-analysis', type:'MA', src:'PubMed', abs:'Meta-analysis of rehab outcomes showed moderate effect...', citations:[]},
+      {id:14, title:'Global TB Incidence', type:'SR', src:'WHO', abs:'TB incidence shows gradual decline over 10 years...', citations:[11]}
+    ];
+    function renderPubs(filter='All'){
+      const box = $('#pubList'); box.innerHTML='';
+      pubs.filter(p=> filter==='All'||p.type===filter).forEach(p=>{
+        const d = document.createElement('div');
+        d.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10";
+        d.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">${p.title}</div>
+            <span class="text-xs px-2 py-1 rounded badge">${p.src}</span>
+          </div>
+          <div class="mt-1 text-xs text-slate-300">${p.type}</div>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 genTLDR">TL;DR</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 cites">Citations</button>
+            <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 addLib">Save</button>
+          </div>
+          <div class="mt-2 text-sm text-slate-300 hidden detail"></div>
+        `;
+        const out = d.querySelector('.detail');
+        d.querySelector('.genTLDR').addEventListener('click', ()=>{
+          out.textContent = summarize(p.abs);
+          out.classList.remove('hidden'); addPoints(2,'AI TL;DR');
+        });
+        d.querySelector('.cites').addEventListener('click', ()=>{
+          out.innerHTML = 'References: ' + (p.citations.length ? p.citations.map(id=>`#${id}`).join(', ') : 'None');
+          out.classList.remove('hidden'); addPoints(1,'Citations viewed');
+        });
+        d.querySelector('.addLib').addEventListener('click', ()=>{ toast('Saved'); addPoints(1,'Saved pub'); });
+        box.appendChild(d);
+      });
+    }
+    $$('.filt').forEach(b=> b.addEventListener('click', ()=>{ renderPubs(b.dataset.type); addPoints(1,'Filter'); }));
+    renderPubs();
+
+    // Graphical abstract flip cards
+    function renderAbs(){
+      const box = $('#absGallery'); box.innerHTML='';
+      pubs.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = "relative h-40 rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden card-hover";
+        card.innerHTML = `
+          <div class="front absolute inset-0 grid place-items-center text-emerald-300">Graph: ${p.type}</div>
+          <div class="back absolute inset-0 grid place-items-center bg-slate-800 text-sm p-2 text-center hidden">${p.abs}</div>
+        `;
+        card.addEventListener('click', ()=>{
+          card.querySelector('.front').classList.toggle('hidden');
+          card.querySelector('.back').classList.toggle('hidden');
+          addPoints(1,'Abstract flipped');
+        });
+        box.appendChild(card);
+      });
+    }
+    renderAbs();
+
+    // AI summary tool (demo)
+    function summarize(text){
+      if (!text) return 'No text provided.';
+      // Simple extractive sim: take first sentence, shorten tokens
+      let s = text.split(/[.!?]/)[0] || text;
+      if (s.length>160) s = s.slice(0,157)+'...';
+      return 'TL;DR: ' + s;
+    }
+    $('#aiSumm').addEventListener('click', ()=> {
+      $('#aiOut').textContent = summarize($('#aiInput').value);
+      addPoints(2, 'AI TL;DR');
+    });
+    $('#aiTone').addEventListener('click', ()=>{
+      const t = $('#aiInput').value;
+      $('#aiOut').textContent = 'Plain: ' + t.replace(/[\w]{10,}/g, 'simple').slice(0,180);
+      addPoints(1,'Plain language');
+    });
+
+    // Impact factor meter
+    $('#ifVal').addEventListener('input', e=>{
+      const v = e.target.value; $('#ifMeter').style.setProperty('--val', v+'%'); $('#ifText').textContent = v;
+    });
+
+    // Share & Download
+    $('#shareBtn').addEventListener('click', async ()=>{
+      const payload = { title:'Research Lab Nexus', text:'Explore medical research and data', url: location.href };
+      if (navigator.share) { await navigator.share(payload); toast('Shared!'); }
+      else { await navigator.clipboard.writeText(location.href); toast('Link copied!'); }
+      addPoints(2,'Shared');
+    });
+    function download(name, content, type='text/plain'){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=name; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 500);
+    }
+    $('#dlPDF').addEventListener('click', ()=> download('sample.pdf','Sample PDF content (not a real PDF).'));
+    $('#dlSummary').addEventListener('click', ()=> download('summary.txt',$('#aiOut').textContent || 'No summary yet.'));
+
+    // Citation explorer canvas
+    function drawCitations(){
+      const ctx = $('#citeCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 260;
+      ctx.clearRect(0,0,w,h);
+      const nodes = pubs.map((p,i)=>({id:p.id, x: (i+1)*(w/(pubs.length+1)), y: h/2 + ((i%2)*40-20), r:16, label:p.id+''}));
+      const links = [];
+      pubs.forEach(p=> p.citations.forEach(cid=>{
+        const a = nodes.find(n=> n.id===p.id), b = nodes.find(n=> n.id===cid);
+        if (a&&b) links.push({a,b});
+      }));
+      ctx.strokeStyle='rgba(52,211,153,0.6)';
+      ctx.lineWidth=2;
+      links.forEach(l=>{ ctx.beginPath(); ctx.moveTo(l.a.x,l.a.y); ctx.lineTo(l.b.x,l.b.y); ctx.stroke(); });
+      nodes.forEach(n=>{
+        ctx.beginPath(); ctx.fillStyle='#1f2937'; ctx.arc(n.x,n.y,n.r+3,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle='#34d399'; ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#0b132a'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.label, n.x, n.y);
+      });
+      $('#citeCanvas').onclick = e=>{
+        const rect = e.target.getBoundingClientRect();
+        const x = e.clientX-rect.left, y = e.clientY-rect.top;
+        const hit = nodes.find(n=> (x-n.x)**2+(y-n.y)**2 <= n.r**2);
+        if (hit){
+          const p = pubs.find(p=> p.id==hit.id);
+          $('#citeInfo').innerHTML = `<div class="p-2 rounded bg-white/5">Paper #${p.id}: ${p.title}<br/>References: ${p.citations.length? p.citations.join(', '):'None'}</div>`;
+          addPoints(1,'Citation clicked');
+        }
+      };
+    }
+    drawCitations();
+    window.addEventListener('resize', drawCitations);
+
+    // STATISTICS: Heatmap grid + trends + compare + WHO demo + exports + projections
+    const hmCountries = ['USA','India','China','Germany','France','Brazil','South Africa','Australia'];
+    function renderHeatmap(){
+      const box = $('#hmGrid'); box.innerHTML='';
+      const disease = $('#hmDisease').value;
+      const year = +$('#hmYear').value;
+      $('#hmYearLabel').textContent = year;
+      hmCountries.forEach(c=>{
+        const val = Math.floor((Math.abs(c.charCodeAt(0)-year)%100));
+        const col = `rgba(52,211,153,${0.2 + val/150})`;
+        const card = document.createElement('div');
+        card.className = "p-3 rounded-xl border border-white/10";
+        card.style.background = col;
+        card.innerHTML = `<div class="font-semibold">${c}</div><div class="text-xs">${disease} index: ${val}</div><button class="mt-2 px-2 py-1 rounded bg-white/10 hover:bg-white/20">Details</button>`;
+        card.querySelector('button').addEventListener('click', ()=>{ toast(`${c} • ${disease} • ${year}`); addPoints(1,'Heatmap details'); });
+        box.appendChild(card);
+      });
+    }
+    $('#hmDisease').addEventListener('change', renderHeatmap);
+    $('#hmYear').addEventListener('input', renderHeatmap);
+    renderHeatmap();
+
+    // Trends line chart
+    let playTimer=null, playYear=2010;
+    function drawTrends(){
+      const ctx = $('#trendCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 220;
+      ctx.clearRect(0,0,w,h);
+      const dis = $('#trendDisease').value;
+      const years = Array.from({length:16}, (_,i)=>2010+i);
+      const base = dis==='HIV'?70: dis==='TB'?60:80;
+      const ys = years.map((y,i)=> base + Math.sin(i/3)*6 - (y-2010)/3);
+      ctx.strokeStyle='rgba(255,255,255,0.1)'; for(let x=0;x<w;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+      ctx.strokeStyle='#60a5fa'; ctx.lineWidth=2; ctx.beginPath();
+      ys.forEach((v,i)=>{ const x=i*(w/(years.length-1)); const y=h - (v/100)*h; i? ctx.lineTo(x,y): ctx.moveTo(x,y); });
+      ctx.stroke();
+      // year marker
+      const idx = Math.min(years.length-1, Math.max(0, playYear-2010));
+      const mx = idx*(w/(years.length-1)), my = h - (ys[idx]/100)*h;
+      ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#34d399'; ctx.fillText(String(2010+idx), mx+6, my-6);
+    }
+    $('#trendDisease').addEventListener('change', drawTrends);
+    $('#trendPlay').addEventListener('click', ()=>{
+      if (playTimer){ clearInterval(playTimer); playTimer=null; $('#trendPlay').textContent='Play'; return; }
+      $('#trendPlay').textContent='Pause';
+      playTimer=setInterval(()=>{ playYear++; if (playYear>2025) playYear=2010; drawTrends(); }, 500);
+      addPoints(1,'Trend animation');
+    });
+    drawTrends(); window.addEventListener('resize', drawTrends);
+
+    // Compare countries bar
+    function drawCompare(){
+      const ctx = $('#compareCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth;
+      const h = ctx.canvas.height = 160;
+      ctx.clearRect(0,0,w,h);
+      const a = $('#cA').value, b = $('#cB').value;
+      const va = (a.charCodeAt(0)%100), vb = (b.charCodeAt(0)%100);
+      const bw = 60;
+      ctx.fillStyle='#34d399'; ctx.fillRect(w/2-80, h - va, bw, va);
+      ctx.fillStyle='#60a5fa'; ctx.fillRect(w/2+20, h - vb, bw, vb);
+      ctx.fillStyle='#e5e7eb'; ctx.fillText(a, w/2-80, h-5); ctx.fillText(b, w/2+20, h-5);
+    }
+    $('#cA').addEventListener('change', ()=>{ drawCompare(); addPoints(1,'Compared');});
+    $('#cB').addEventListener('change', ()=>{ drawCompare(); addPoints(1,'Compared');});
+    drawCompare(); window.addEventListener('resize', drawCompare);
+
+    // WHO demo
+    $('#whoDemo').addEventListener('click', ()=>{
+      const sample = [{ind:'Life expectancy', val:72.6, year:2020},{ind:'Under-5 mortality', val:38, year:2020}];
+      $('#whoBox').innerHTML = sample.map(s=>`<div class="p-2 rounded bg-white/5 text-xs">${s.ind}: <b>${s.val}</b> (${s.year})</div>`).join('');
+      addPoints(1,'WHO demo');
+    });
+
+    // Export
+    $('#dlCSV').addEventListener('click', ()=>{
+      const rows = [['Country','HIV'], ...hmCountries.map(c=> [c, Math.floor(rand(10,90))])];
+      download('dataset.csv', rows.map(r=>r.join(',')).join('\n'), 'text/csv');
+      addPoints(1,'CSV downloaded');
+    });
+    $('#dlXLSX').addEventListener('click', ()=>{
+      const rows = [['Country','TB'], ...hmCountries.map(c=> [c, Math.floor(rand(10,90))])];
+      download('dataset.xlsx', rows.map(r=>r.join('\t')).join('\n'), 'text/tab-separated-values');
+      addPoints(1,'Excel downloaded');
+    });
+
+    // Projections
+    function drawProj(){
+      $('#projYears').textContent = $('#projSlider').value;
+      const ctx = $('#projCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 160;
+      ctx.clearRect(0,0,w,h);
+      const base = 80, now = Array.from({length:6},(_,i)=> base - i*3 + Math.sin(i)*2);
+      const horizon = +$('#projSlider').value;
+      const proj = Array.from({length:horizon},(_,i)=> now[now.length-1] - (i+1)*2 + Math.sin(i)*1.2);
+      const series = [...now, ...proj];
+      ctx.strokeStyle='#9ca3af'; ctx.beginPath(); series.forEach((v,i)=>{ const x=i*(w/(series.length-1)); const y=h - (v/100)*h; i? ctx.lineTo(x,y): ctx.moveTo(x,y); }); ctx.stroke();
+      // split marker
+      const splitX = (now.length-1)*(w/(series.length-1));
+      ctx.strokeStyle='#34d399'; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(splitX,0); ctx.lineTo(splitX,h); ctx.stroke(); ctx.setLineDash([]);
+    }
+    $('#projSlider').addEventListener('input', ()=>{ drawProj(); addPoints(1,'Projection changed'); });
+    drawProj(); window.addEventListener('resize', drawProj);
+
+    // EVIDENCE page
+    $('#checkProof').addEventListener('click', ()=>{
+      const [name,grade] = $('#treatSel').value.split('|');
+      $('#proofOut').innerHTML = `<div class="p-2 rounded bg-white/5">Evidence grade for <b>${name}</b>: <span class="font-bold ${grade==='A'?'text-emerald-300':grade==='B'?'text-blue-300':'text-amber-300'}">${grade}</span></div>`;
+      addPoints(2,'Evidence checked');
+    });
+    // Guidelines
+    const guides = {
+      'Diabetes':['Metformin first-line','Add GLP-1 RA or SGLT2 for CV risk'],
+      'TB':['4-drug regimen 2 months','Adherence monitoring essential'],
+      'Hypertension':['Target <130/80 for high risk','Lifestyle + ACE-I/ARB']
+    };
+    function renderGuides(){
+      const box = $('#guideList'); box.innerHTML='';
+      Object.entries(guides).forEach(([k,arr])=>{
+        const w = document.createElement('div');
+        w.className = "rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden";
+        w.innerHTML = `<button class="w-full text-left px-3 py-2 font-semibold hover:bg-white/5">${k}</button><div class="hidden p-3 space-y-1">${arr.map(i=>`<div class="text-sm">${i}</div>`).join('')}</div>`;
+        const btn = w.querySelector('button'), body = w.querySelector('div.hidden');
+        btn.addEventListener('click', ()=>{ body.classList.toggle('hidden'); addPoints(1,'Guideline toggled'); });
+        box.appendChild(w);
+      });
+    }
+    renderGuides();
+
+    // Quiz
+    const quizQ = [
+      {q:'Which has strongest evidence?', opts:['Case report','RCT','Expert opinion'], a:1},
+      {q:'Meta-analysis combines?', opts:['Guidelines','Observational data','Study results'], a:2}
+    ];
+    function renderQuiz(){
+      const box = $('#quizBox'); box.innerHTML='';
+      quizQ.forEach((it,idx)=>{
+        const c = document.createElement('div');
+        c.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10";
+        c.innerHTML = `<div class="font-semibold">${idx+1}. ${it.q}</div><div class="mt-2 flex flex-col gap-1"></div><div class="text-sm mt-2" id="res"></div>`;
+        const opts = c.children[1];
+        it.opts.forEach((o,i)=>{
+          const b = document.createElement('button');
+          b.className = "px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-left";
+          b.textContent = o;
+          b.addEventListener('click', ()=>{
+            c.querySelector('#res').textContent = i===it.a? 'Correct! +5 pts':'Try again';
+            addPoints(i===it.a?5:0,'Quiz');
+          });
+          opts.appendChild(b);
+        });
+        box.appendChild(c);
+      });
+    }
+    renderQuiz();
+
+    // Evidence pyramid
+    function renderPyramid(){
+      const levels = ['Systematic Reviews','Randomized Trials','Cohort Studies','Case-Control','Case Series','Expert Opinion'];
+      const box = $('#pyramid'); box.innerHTML='';
+      levels.forEach((lv,i)=>{
+        const d = document.createElement('div');
+        d.className = "px-3 py-2 rounded bg-gradient-to-r from-emerald-600/30 to-blue-600/30 border border-white/10";
+        d.style.marginLeft = (i*10)+'px';
+        d.textContent = lv;
+        d.addEventListener('mouseenter', ()=> d.classList.add('ring','ring-emerald-400'));
+        d.addEventListener('mouseleave', ()=> d.classList.remove('ring','ring-emerald-400'));
+        d.addEventListener('click', ()=> { toast(lv); addPoints(1,'Pyramid level'); });
+        box.appendChild(d);
+      });
+    }
+    renderPyramid();
+
+    // Drug comparison
+    function drawDrug(){
+      const ctx = $('#drugCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 140;
+      ctx.clearRect(0,0,w,h);
+      const x = +$('#drugX').value, y = +$('#drugY').value;
+      ctx.fillStyle='#34d399'; ctx.fillRect(w/2-90, h - x, 60, x);
+      ctx.fillStyle='#60a5fa'; ctx.fillRect(w/2+30, h - y, 60, y);
+      ctx.fillStyle='#e5e7eb'; ctx.fillText('Drug X', w/2-90, h-5); ctx.fillText('Drug Y', w/2+30, h-5);
+    }
+    $('#drugX').addEventListener('input', ()=>{ drawDrug(); addPoints(1,'Drug slider'); });
+    $('#drugY').addEventListener('input', ()=>{ drawDrug(); addPoints(1,'Drug slider'); });
+    drawDrug(); window.addEventListener('resize', drawDrug);
+
+    // Trial cards flip
+    function renderTrials(){
+      const arr = [
+        {name:'Trial A', outcome:'+12% survival'},
+        {name:'Trial B', outcome:'No difference'},
+        {name:'Trial C', outcome:'Reduced relapse'}
+      ];
+      const box = $('#trialCards'); box.innerHTML='';
+      arr.forEach(t=>{
+        const c = document.createElement('div');
+        c.className = "relative h-28 rounded-xl bg-slate-900/40 border border-white/10 overflow-hidden";
+        c.innerHTML = `<div class="front absolute inset-0 grid place-items-center">${t.name}</div><div class="back absolute inset-0 grid place-items-center bg-slate-800 hidden">${t.outcome}</div>`;
+        c.addEventListener('click', ()=>{ c.querySelector('.front').classList.toggle('hidden'); c.querySelector('.back').classList.toggle('hidden'); addPoints(1,'Trial flipped'); });
+        box.appendChild(c);
+      });
+    }
+    renderTrials();
+
+    // Cochrane demo
+    $('#cochLoad').addEventListener('click', ()=>{
+      const sample = ['Exercise for low back pain','Vitamin D and fractures','Mask use in community'];
+      $('#cochBox').innerHTML = sample.map(s=>`<div class="p-2 rounded bg-white/5">${s}</div>`).join('');
+      addPoints(1,'Cochrane demo');
+    });
+
+    // GAMES
+    // Guess the Study
+    function renderGuess(){
+      const q = { result:'Reduced ER wait times by 18%', choices:['AI triage RCT','Vitamin trial','TB screening program'], ans:0 };
+      const box = $('#guessBox'); box.innerHTML='';
+      const c = document.createElement('div');
+      c.className = "p-3 rounded-xl bg-slate-900/40 border border-white/10";
+      c.innerHTML = `<div class="font-semibold">Result: ${q.result}</div><div class="mt-2 flex flex-col gap-1"></div><div class="mt-2 text-sm" id="res"></div>`;
+      const opts = c.children[1];
+      q.choices.forEach((o,i)=>{
+        const b = document.createElement('button');
+        b.className = "px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-left";
+        b.textContent = o;
+        b.addEventListener('click', ()=>{
+          c.querySelector('#res').textContent = i===q.ans? 'Correct! +5 pts':'Nope';
+          addPoints(i===q.ans?5:0,'Guess the Study');
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(c);
+    }
+    renderGuess();
+
+    // Detective
+    function renderDetective(){
+      const text = "This small, uncontrolled study shows a massive effect without randomization or blinding.";
+      const flaws = ['small','uncontrolled','randomization','blinding'];
+      const box = $('#detective');
+      box.innerHTML = `<div class="p-3 rounded bg-white/5">${text}</div><div class="mt-2 text-xs">Tap the flaws:</div><div id="flaws" class="mt-2 flex flex-wrap gap-2"></div><div id="dout" class="mt-2 text-sm"></div>`;
+      const cont = $('#flaws');
+      flaws.forEach(f=>{
+        const b = document.createElement('button'); b.className="px-2 py-1 rounded bg-white/10 hover:bg-white/20"; b.textContent=f;
+        b.addEventListener('click', ()=>{ b.classList.add('bg-emerald-500','text-slate-900'); addPoints(1,'Flaw found'); $('#dout').textContent = 'Great catch!'; });
+        cont.appendChild(b);
+      });
+    }
+    renderDetective();
+
+    // Data Explorer
+    function renderDataGame(){
+      const box = $('#dataGame');
+      box.innerHTML = `<div class="grid grid-cols-4 gap-2 text-sm">
+        <div class="p-2 rounded bg-white/5">Age</div><div class="p-2 rounded bg-white/5">Group</div><div class="p-2 rounded bg-white/5">Outcome</div><div class="p-2 rounded bg-white/5">Fix</div>
+        <div class="p-2 rounded bg-white/5">60</div><div class="p-2 rounded bg-white/5">A</div><div class="p-2 rounded bg-white/5">1</div><div class="p-2 rounded bg-white/5">✔</div>
+        <div class="p-2 rounded bg-white/5">42</div><div class="p-2 rounded bg-white/5">B</div><div class="p-2 rounded bg-white/5">?</div><div><input id="fix1" class="w-full px-2 py-1 rounded bg-slate-900/50 border border-white/10"></div>
+      </div><button id="fixBtn" class="mt-2 px-3 py-2 rounded bg-white/10 hover:bg-white/20">Validate</button><div id="fixOut" class="mt-2 text-sm"></div>`;
+      $('#fixBtn').addEventListener('click', ()=>{
+        const v = $('#fix1').value.trim();
+        if (v==='0' || v==='1'){ $('#fixOut').textContent='Correct. +3 pts'; addPoints(3,'Data fixed'); }
+        else { $('#fixOut').textContent='Outcome must be 0/1'; }
+      });
+    }
+    renderDataGame();
+
+    // Drag-and-drop hierarchy
+    const correctOrder = ['Systematic Review','Randomized Trial','Cohort','Case-Control','Case Series','Expert Opinion'];
+    function renderDrag(){
+      const arr = [...correctOrder].sort(()=>Math.random()-0.5);
+      const box = $('#dragList'); box.innerHTML='';
+      arr.forEach(txt=>{
+        const d = document.createElement('div');
+        d.draggable = true;
+        d.className = "p-2 rounded bg-slate-900/40 border border-white/10 cursor-move";
+        d.textContent = txt;
+        d.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', txt); d.classList.add('opacity-50'); });
+        d.addEventListener('dragend', ()=> d.classList.remove('opacity-50'));
+        d.addEventListener('dragover', e=> e.preventDefault());
+        d.addEventListener('drop', e=>{
+          e.preventDefault();
+          const src = e.dataTransfer.getData('text/plain');
+          const children = Array.from(box.children);
+          const srcEl = children.find(c=> c.textContent===src);
+          if (srcEl && srcEl!==d){
+            const tmp = document.createElement('div'); box.replaceChild(tmp, d); box.replaceChild(d, srcEl); box.replaceChild(srcEl, tmp);
+          }
+        });
+        box.appendChild(d);
+      });
+    }
+    renderDrag();
+    $('#checkOrder').addEventListener('click', ()=>{
+      const seq = Array.from($('#dragList').children).map(c=> c.textContent);
+      const ok = seq.every((v,i)=> v===correctOrder[i]);
+      $('#orderOut').textContent = ok? 'Perfect! +7 pts':'Not quite—try again';
+      if (ok) addPoints(7,'Hierarchy mastered');
+    });
+
+    // Citation race
+    let raceTimer=null, remaining=15, rScore=0;
+    function renderRaceTargets(){
+      const zone = $('#raceZone'); zone.innerHTML='';
+      const pool = ['(1) NEJM 2022','(2) Lancet 2021','(3) Blog','(4) Nature 2020','(5) CDC 2019','(6) WHO 2020'];
+      pool.sort(()=>Math.random()-0.5).forEach(t=>{
+        const b = document.createElement('button');
+        b.className="px-2 py-2 rounded bg-white/10 hover:bg-white/20 text-left";
+        b.textContent = t;
+        b.addEventListener('click', ()=>{
+          if (/\bBlog\b/.test(t)){ rScore = Math.max(0, rScore-1); toast('Incorrect ref'); }
+          else { rScore += 2; toast('+2'); }
+          $('#raceScore').textContent = rScore;
+        });
+        zone.appendChild(b);
+      });
+    }
+    $('#raceStart').addEventListener('click', ()=>{
+      remaining = 15; rScore=0; $('#raceScore').textContent=rScore; $('#raceTime').textContent=remaining;
+      renderRaceTargets(); clearInterval(raceTimer);
+      raceTimer = setInterval(()=>{
+        remaining--; $('#raceTime').textContent=remaining;
+        if (remaining<=0){ clearInterval(raceTimer); addPoints(rScore,'Citation race'); toast('Race finished'); }
+      }, 1000);
+    });
+
+    // AI vs Human
+    function renderAIHuman(){
+      const box = $('#aiHuman');
+      const A = "This randomized trial demonstrated a clinically meaningful reduction in wait times with AI-assisted triage.";
+      const H = "Our triage team implemented a clever workflow that seemed to help patients move faster through the ER.";
+      const isAI = Math.random()<0.5? 'A':'B';
+      box.innerHTML = `<div class="p-2 rounded bg-white/5">Abstract A: ${A}</div><div class="p-2 rounded bg-white/5 mt-1">Abstract B: ${H}</div>
+      <div class="mt-2 flex gap-2">
+        <button data-ans="A" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">A is AI</button>
+        <button data-ans="B" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20">B is AI</button>
+      </div><div id="aihres" class="mt-2 text-sm"></div>`;
+      box.querySelectorAll('button').forEach(b=> b.addEventListener('click', ()=>{
+        const correct = b.dataset.ans===isAI;
+        $('#aihres').textContent = correct? 'Correct! +4 pts' : `Nope. It was ${isAI}.`;
+        addPoints(correct?4:0,'AI vs Human');
+      }));
+    }
+    renderAIHuman();
+
+    // Badges
+    function renderBadges(){
+      const box = $('#badgeList'); box.innerHTML='';
+      state.badges.forEach(id=>{
+        const d = document.createElement('div'); d.className="px-3 py-1 rounded badge font-semibold"; d.textContent=id.replace('-',' ');
+        box.appendChild(d);
+      });
+      $('#badgeCount').textContent = state.badges.length;
+    }
+
+    // TOOLS: calculators
+    function zInv(p){ // approximate inverse normal CDF
+      // Acklam approximation (simplified)
+      const a=[-39.696830,220.946098,-275.928510,138.357751,-30.664798,2.506628];
+      const b=[-54.476098,161.585836,-155.698979,66.801311,-13.280681];
+      const c=[-0.007784894, -0.322396, -2.400758, -2.549732, 4.374664, 2.938163];
+      const d=[0.007784695, 0.322467, 2.445134, 3.754408];
+      let q, r;
+      if (p < 0.02425) {
+        q = Math.sqrt(-2*Math.log(p));
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+               ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      } else if (p > 1-0.02425) {
+        q = Math.sqrt(-2*Math.log(1-p));
+        return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) /
+               ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+      } else {
+        q = p-0.5; r = q*q;
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q /
+               (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+      }
+    }
+    function sampleSize(){
+      const d = +$('#ssEffect').value, power = +$('#ssPower').value, alpha = +$('#ssAlpha').value;
+      const z1 = zInv(1-alpha/2), z2 = zInv(power);
+      const n = Math.ceil(2 * Math.pow((z1+z2)/d,2));
+      $('#ssOut').textContent = n;
+    }
+    ['#ssEffect','#ssPower','#ssAlpha'].forEach(id=> $(id).addEventListener('input', ()=>{ sampleSize(); addPoints(1,'Sample size tuned'); }));
+    sampleSize();
+
+    // P-value and CI (t-based)
+    $('#pvCalc').addEventListener('click', ()=>{
+      const diff = parseFloat($('#pvMean').value||'0');
+      const se = parseFloat($('#pvSE').value||'1');
+      const df = Math.max(1, parseInt($('#pvDF').value||'10'));
+      const t = diff/se; // simplified
+      const p = Math.exp(-0.5*t*t); // rough normal approx
+      const ci = [diff - 1.96*se, diff + 1.96*se].map(v=> v.toFixed(3));
+      $('#pvOut').textContent = `t≈${t.toFixed(2)}, p≈${p.toFixed(4)}, 95% CI [${ci[0]}, ${ci[1]}]`;
+      addPoints(2,'P & CI');
+    });
+
+    // Risk & Odds
+    $('#rrCalc').addEventListener('click', ()=>{
+      const a=+$('#a').value||0,b=+$('#b').value||0,c=+$('#c').value||0,d=+$('#d').value||0;
+      const rr = (a/(a+b))/ (c/(c+d) || 1e-9);
+      const or = (a*d)/(b*c || 1e-9);
+      $('#rrOut').textContent = `RR=${rr.toFixed(3)}, OR=${or.toFixed(3)}`;
+      addPoints(2,'RR/OR');
+    });
+
+    // Effect size visualizer
+    function drawES(){
+      const ctx = $('#esCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 140;
+      ctx.clearRect(0,0,w,h);
+      const d = +$('#esSlider').value;
+      ctx.fillStyle='rgba(96,165,250,0.6)'; ctx.beginPath(); ctx.arc(w/2-50, h/2, 40, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(52,211,153,0.6)'; ctx.beginPath(); ctx.arc(w/2+50, h/2, 40, 0, Math.PI*2); ctx.fill();
+      const overlap = 1 - d; ctx.fillStyle='#e5e7eb'; ctx.fillText(`Overlap ↓ as d ↑ (d=${d.toFixed(2)})`, 10, 16);
+    }
+    $('#esSlider').addEventListener('input', ()=>{ drawES(); addPoints(1,'Effect size'); });
+    drawES(); window.addEventListener('resize', drawES);
+
+    // Forest plot builder
+    const fpData = [];
+    function drawFP(){
+      const ctx = $('#fpCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 180;
+      ctx.clearRect(0,0,w,h);
+      const mid = w/2;
+      ctx.strokeStyle='#9ca3af'; ctx.beginPath(); ctx.moveTo(mid,10); ctx.lineTo(mid,h-10); ctx.stroke();
+      fpData.forEach((r,i)=>{
+        const y = 20 + i*30;
+        const [L,U] = r.ci;
+        const xL = mid + L*50, xU = mid + U*50, xE = mid + r.effect*50;
+        ctx.strokeStyle='#60a5fa'; ctx.beginPath(); ctx.moveTo(xL,y); ctx.lineTo(xU,y); ctx.stroke();
+        ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(xE,y,5,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle='#e5e7eb'; ctx.fillText(r.study, 10, y+4);
+      });
+    }
+    $('#fpAdd').addEventListener('click', ()=>{
+      const s = $('#fpStudy').value||`Study ${fpData.length+1}`;
+      const e = parseFloat($('#fpEff').value||'0');
+      const [L,U] = ($('#fpCI').value||'-0.2,0.3').split(',').map(x=> parseFloat(x));
+      fpData.push({study:s, effect:e, ci:[L,U]}); drawFP(); addPoints(3,'Forest add');
+    });
+    $('#fpClear').addEventListener('click', ()=>{ fpData.length=0; drawFP(); addPoints(1,'Forest cleared'); });
+    window.addEventListener('resize', drawFP);
+
+    // Graph explainer (demo)
+    $('#explainGraph').addEventListener('click', ()=>{
+      const page = state.page;
+      const msg = page==='stats' ? 'This line shows mortality declining over time with small oscillations.'
+        : page==='evidence' ? 'Bars compare drug efficacy; higher is better.'
+        : 'Currently visualized data indicates trend and variability.';
+      $('#explainOut').textContent = msg + ' (Demo)';
+      addPoints(1,'Graph explained');
+    });
+
+    // NETWORK: canvas nodes
+    function drawNet(){
+      const ctx = $('#netCanvas').getContext('2d');
+      const w = ctx.canvas.width = ctx.canvas.clientWidth, h = ctx.canvas.height = 260;
+      ctx.clearRect(0,0,w,h);
+      const nodes = Array.from({length:8},(_,i)=>({x: 40+i*(w-80)/7, y: 50 + (i%2)*120}));
+      ctx.strokeStyle='rgba(59,130,246,0.5)'; ctx.lineWidth=2;
+      for (let i=0;i<nodes.length-1;i++){ ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[i+1].x,nodes[i+1].y); ctx.stroke(); }
+      nodes.forEach((n,i)=>{ ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(n.x,n.y,8,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#e5e7eb'; ctx.fillText('N'+(i+1), n.x-6, n.y-12); });
+      $('#netCanvas').onclick = ()=>{ toast('Collaboration path'); addPoints(1,'Network click'); };
+    }
+    drawNet(); window.addEventListener('resize', drawNet);
+
+    // Forum local demo
+    const forum = JSON.parse(localStorage.getItem('forum')||'[]');
+    function renderForum(){
+      const box = $('#forumList'); box.innerHTML='';
+      forum.slice(-8).reverse().forEach(m=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-white/5 text-sm";
+        d.textContent = `${m.name}: ${m.msg}`; box.appendChild(d);
+      });
+    }
+    renderForum();
+    $('#forumPost').addEventListener('click', ()=>{
+      const name = $('#forumName').value||'Anon', msg = $('#forumMsg').value||'';
+      if (!msg) return;
+      forum.push({name,msg,time:Date.now()});
+      localStorage.setItem('forum', JSON.stringify(forum));
+      $('#forumMsg').value=''; renderForum(); addPoints(2,'Forum post');
+    });
+
+    // Researchers
+    const researchers = [
+      {name:'Dr. Rao', field:'Oncology'},
+      {name:'Dr. Smith', field:'AI'},
+      {name:'Dr. Li', field:'Epi'}
+    ];
+    function renderResearchers(){
+      const f = $('#resFilter').value;
+      const box = $('#researchers'); box.innerHTML='';
+      researchers.filter(r=> f==='All' || r.field===f).forEach(r=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-slate-900/40 border border-white/10 flex items-center justify-between";
+        d.innerHTML = `<div><div class="font-semibold">${r.name}</div><div class="text-xs text-slate-300">${r.field}</div></div><button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">View</button>`;
+        d.querySelector('button').addEventListener('click', ()=>{ toast(`${r.name}`); addPoints(1,'Researcher viewed'); });
+        box.appendChild(d);
+      });
+    }
+    $('#resFilter').addEventListener('change', ()=>{ renderResearchers(); addPoints(1,'Filter researchers'); });
+    renderResearchers();
+
+    // Conferences
+    const confs = [
+      {name:'Global Health Summit', month:'Jan'},
+      {name:'AI in Medicine', month:'Feb'},
+      {name:'TB World Congress', month:'Mar'}
+    ];
+    function renderConfs(){
+      const m = $('#confMonth').value;
+      const box = $('#confList'); box.innerHTML='';
+      confs.filter(c=> m==='All' || c.month===m).forEach(c=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-slate-900/40 border border-white/10 text-sm flex items-center justify-between";
+        d.innerHTML = `<div>${c.name} • ${c.month}</div><button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Reminder</button>`;
+        d.querySelector('button').addEventListener('click', ()=>{ toast('Reminder set (demo)'); addPoints(1,'Reminder'); });
+        box.appendChild(d);
+      });
+    }
+    $('#confMonth').addEventListener('change', ()=>{ renderConfs(); addPoints(1,'Filter confs'); });
+    renderConfs();
+
+    // Submit research demo
+    const subs = JSON.parse(localStorage.getItem('subs')||'[]');
+    function renderSubs(){
+      const box = $('#subList'); box.innerHTML='';
+      subs.slice(-5).reverse().forEach(s=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-white/5 text-sm";
+        d.textContent = `${s.title} — ${s.author}`; box.appendChild(d);
+      });
+    }
+    renderSubs();
+    $('#subPost').addEventListener('click', ()=>{
+      const title = $('#subTitle').value, author = $('#subAuthor').value;
+      if (!title || !author) return;
+      subs.push({title,author,time:Date.now()}); localStorage.setItem('subs', JSON.stringify(subs));
+      $('#subTitle').value=''; $('#subAuthor').value=''; renderSubs(); addPoints(3,'Submitted research');
+    });
+
+    // Mentor Connect
+    const mentors = [
+      {name:'Prof. Nguyen', field:'AI'},
+      {name:'Prof. Kaur', field:'Oncology'},
+      {name:'Prof. Garcia', field:'Epi'}
+    ];
+    $('#mentMatch').addEventListener('click', ()=>{
+      const f = $('#mentInterest').value;
+      const m = mentors.find(m=> m.field===f) || mentors[0];
+      $('#mentOut').textContent = `Matched with ${m.name} (${m.field})`;
+      addPoints(2,'Mentor matched');
+    });
+
+    // MEDIA
+    // Video simulation
+    let vidRunning = true;
+    $('#vidPlay').addEventListener('click', ()=>{
+      const svg = document.querySelector('#page-media svg polyline');
+      if (!svg) return;
+      const anim = svg.querySelector('animate');
+      if (!anim) return;
+      if (vidRunning){ anim.setAttribute('dur','0s'); } else { anim.setAttribute('dur','4s'); }
+      vidRunning = !vidRunning;
+      addPoints(1,'Video simulated');
+    });
+
+    // Reading list
+    const reads = [
+      {title:'CONSORT 2010 Statement', note:'Reporting RCTs'},
+      {title:'PRISMA Guidelines', note:'Systematic reviews'},
+      {title:'GRADE Approach', note:'Rating evidence'}
+    ];
+    function renderReads(){
+      const box = $('#readList'); box.innerHTML='';
+      reads.forEach(r=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-slate-900/40 border border-white/10 text-sm flex items-center justify-between";
+        d.innerHTML = `<div><b>${r.title}</b><div class="text-xs text-slate-300">${r.note}</div></div><button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">Open</button>`;
+        d.querySelector('button').addEventListener('click', ()=>{ toast('Opening (demo)'); addPoints(1,'Read opened'); });
+        box.appendChild(d);
+      });
+    }
+    renderReads();
+
+    // Podcasts (no audio)
+    const pods = [
+      {title:'Frontiers in Oncology', summary:'Immunotherapy horizons'},
+      {title:'Data & Health', summary:'AI for triage safety'}
+    ];
+    function renderPods(){
+      const box = $('#podList'); box.innerHTML='';
+      pods.forEach(p=>{
+        const d = document.createElement('div'); d.className="p-2 rounded bg-slate-900/40 border border-white/10 text-sm";
+        d.innerHTML = `<div class="font-semibold">${p.title}</div><div class="text-xs text-slate-300">${p.summary}</div>
+        <div class="mt-2 flex gap-2">
+          <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 disabled">Play</button>
+          <button class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 openT">Transcript</button>
+        </div>
+        <div class="mt-2 text-xs text-amber-300">Audio playback is not supported; transcript only.</div>`;
+        d.querySelector('.openT').addEventListener('click', ()=>{ toast('Transcript opened (demo)'); addPoints(1,'Transcript'); });
+        box.appendChild(d);
+      });
+    }
+    renderPods();
+
+    // Initial load
+    loadLocal();
+    showPage('home');
+
+    // Accessibility: keyboard nav
+    document.addEventListener('keydown', (e)=>{
+      if (e.key==='1') showPage('home');
+      if (e.key==='2') showPage('findings');
+      if (e.key==='3') showPage('stats');
+      if (e.key==='4') showPage('evidence');
+      if (e.key==='5') showPage('games');
+      if (e.key==='6') showPage('tools');
+      if (e.key==='7') showPage('network');
+      if (e.key==='8') showPage('media');
+    });
+
+    // Language apply on load
+    applyI18N();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ff77151156ff6e',t:'MTc1ODAxNjI4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

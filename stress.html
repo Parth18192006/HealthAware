@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Stress - Complete Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50 mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="h-8 w-8 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <span class="text-xl font-bold text-gray-800">StressGuide</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#what-is-stress" class="text-gray-700 hover:text-blue-600 transition duration-300">What is Stress</a>
+                    <a href="#causes" class="text-gray-700 hover:text-blue-600 transition duration-300">Causes</a>
+                    <a href="#symptoms" class="text-gray-700 hover:text-blue-600 transition duration-300">Symptoms</a>
+                    <a href="#management" class="text-gray-700 hover:text-blue-600 transition duration-300">Management</a>
+                    <a href="#techniques" class="text-gray-700 hover:text-blue-600 transition duration-300">Techniques</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Understanding 
+                        <span class="text-yellow-300">Stress</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-purple-100">
+                        Learn what stress is, why it happens, and discover proven methods to manage and overcome it effectively.
+                    </p>
+                    <a href="#what-is-stress" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 inline-block">
+                        Start Learning
+                    </a>
+                </div>
+                <div class="fade-in">
+                    <svg class="w-full h-96" viewBox="0 0 400 300" fill="none">
+                        <!-- Stress visualization -->
+                        <circle cx="200" cy="150" r="100" fill="#E0E7FF" opacity="0.3"/>
+                        <!-- Brain illustration -->
+                        <ellipse cx="200" cy="120" rx="60" ry="45" fill="#FDE68A"/>
+                        <ellipse cx="200" cy="115" rx="50" ry="35" fill="#FEF3C7"/>
+                        <!-- Stress waves -->
+                        <path d="M120 150 Q140 130 160 150 Q180 170 200 150 Q220 130 240 150 Q260 170 280 150" stroke="#EF4444" stroke-width="3" fill="none" opacity="0.7"/>
+                        <path d="M110 170 Q130 150 150 170 Q170 190 190 170 Q210 150 230 170 Q250 190 270 170 Q290 150 310 170" stroke="#F97316" stroke-width="2" fill="none" opacity="0.6"/>
+                        <!-- Calming elements -->
+                        <circle cx="150" cy="80" r="3" fill="#10B981" opacity="0.8"/>
+                        <circle cx="250" cy="90" r="4" fill="#10B981" opacity="0.6"/>
+                        <circle cx="180" cy="60" r="2" fill="#10B981" opacity="0.9"/>
+                        <circle cx="320" cy="120" r="3" fill="#10B981" opacity="0.7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Stress Section -->
+    <section id="what-is-stress" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">What is Stress?</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                    Stress is your body's natural response to challenges or demands. It's a normal physical and mental reaction that has helped humans survive for thousands of years.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6 text-gray-800">The Science Behind Stress</h3>
+                    <div class="space-y-4 text-gray-600">
+                        <p>When you encounter a stressor, your body releases hormones like cortisol and adrenaline. This triggers your "fight-or-flight" response, preparing you to either face the challenge or escape from it.</p>
+                        <p>Your heart rate increases, muscles tense, blood pressure rises, and your senses become sharper. This response can be helpful in short bursts, but chronic stress can be harmful to your health.</p>
+                        <p>Understanding this process is the first step in learning how to manage stress effectively.</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-blue-50 p-8 rounded-xl">
+                        <h4 class="text-lg font-semibold mb-4 text-blue-800">Types of Stress</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mt-2 mr-3"></div>
+                                <div>
+                                    <h5 class="font-medium text-gray-800">Acute Stress</h5>
+                                    <p class="text-sm text-gray-600">Short-term stress from immediate pressures</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full mt-2 mr-3"></div>
+                                <div>
+                                    <h5 class="font-medium text-gray-800">Episodic Acute Stress</h5>
+                                    <p class="text-sm text-gray-600">Frequent episodes of acute stress</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-3 h-3 bg-red-500 rounded-full mt-2 mr-3"></div>
+                                <div>
+                                    <h5 class="font-medium text-gray-800">Chronic Stress</h5>
+                                    <p class="text-sm text-gray-600">Long-term stress from ongoing situations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Causes Section -->
+    <section id="causes" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">How Does Stress Occur?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Stress can be triggered by various factors in our daily lives. Understanding these triggers helps us better prepare and respond.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">💼</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Work-Related Stress</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Heavy workload and deadlines</li>
+                        <li>• Job insecurity</li>
+                        <li>• Workplace conflicts</li>
+                        <li>• Lack of control over work</li>
+                        <li>• Poor work-life balance</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">👨‍👩‍👧‍👦</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Personal Relationships</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Family conflicts</li>
+                        <li>• Relationship problems</li>
+                        <li>• Social isolation</li>
+                        <li>• Caregiving responsibilities</li>
+                        <li>• Communication issues</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">💰</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Financial Pressures</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Money worries</li>
+                        <li>• Debt and bills</li>
+                        <li>• Job loss or income reduction</li>
+                        <li>• Unexpected expenses</li>
+                        <li>• Financial planning concerns</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">🏥</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Health Issues</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Chronic illness</li>
+                        <li>• Injury or disability</li>
+                        <li>• Mental health concerns</li>
+                        <li>• Aging and health decline</li>
+                        <li>• Medical procedures</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">🌍</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Life Changes</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Moving to a new place</li>
+                        <li>• Starting a new job</li>
+                        <li>• Marriage or divorce</li>
+                        <li>• Having a baby</li>
+                        <li>• Loss of a loved one</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mb-4">
+                        <span class="text-2xl">🧠</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Internal Factors</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>• Perfectionism</li>
+                        <li>• Negative self-talk</li>
+                        <li>• Unrealistic expectations</li>
+                        <li>• Lack of assertiveness</li>
+                        <li>• Poor time management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symptoms Section -->
+    <section id="symptoms" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Recognizing Stress Symptoms</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Stress affects your body, thoughts, feelings, and behavior. Recognizing these signs early can help you take action.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-500 fade-in">
+                    <h3 class="text-lg font-semibold mb-4 text-red-800 flex items-center">
+                        <span class="text-2xl mr-2">🫀</span>
+                        Physical Symptoms
+                    </h3>
+                    <ul class="text-red-700 space-y-2 text-sm">
+                        <li>• Headaches</li>
+                        <li>• Muscle tension</li>
+                        <li>• Fatigue</li>
+                        <li>• Sleep problems</li>
+                        <li>• Digestive issues</li>
+                        <li>• Frequent colds</li>
+                        <li>• Changes in appetite</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500 fade-in">
+                    <h3 class="text-lg font-semibold mb-4 text-blue-800 flex items-center">
+                        <span class="text-2xl mr-2">🧠</span>
+                        Cognitive Symptoms
+                    </h3>
+                    <ul class="text-blue-700 space-y-2 text-sm">
+                        <li>• Racing thoughts</li>
+                        <li>• Forgetfulness</li>
+                        <li>• Difficulty concentrating</li>
+                        <li>• Poor judgment</li>
+                        <li>• Constant worrying</li>
+                        <li>• Indecisiveness</li>
+                        <li>• Negative thinking</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500 fade-in">
+                    <h3 class="text-lg font-semibold mb-4 text-yellow-800 flex items-center">
+                        <span class="text-2xl mr-2">😔</span>
+                        Emotional Symptoms
+                    </h3>
+                    <ul class="text-yellow-700 space-y-2 text-sm">
+                        <li>• Anxiety</li>
+                        <li>• Irritability</li>
+                        <li>• Depression</li>
+                        <li>• Mood swings</li>
+                        <li>• Feeling overwhelmed</li>
+                        <li>• Low self-esteem</li>
+                        <li>• Restlessness</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500 fade-in">
+                    <h3 class="text-lg font-semibold mb-4 text-green-800 flex items-center">
+                        <span class="text-2xl mr-2">🎭</span>
+                        Behavioral Symptoms
+                    </h3>
+                    <ul class="text-green-700 space-y-2 text-sm">
+                        <li>• Over/under eating</li>
+                        <li>• Social withdrawal</li>
+                        <li>• Procrastination</li>
+                        <li>• Increased substance use</li>
+                        <li>• Nervous habits</li>
+                        <li>• Aggressive behavior</li>
+                        <li>• Decreased productivity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Section -->
+    <section id="management" class="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">How to Manage Stress</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Effective stress management involves a combination of strategies that address both the symptoms and the root causes.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-center text-gray-800">Identify Triggers</h3>
+                    <p class="text-gray-600 text-center mb-4">Recognize what causes your stress and when it occurs.</p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Keep a stress diary</li>
+                        <li>• Note patterns and situations</li>
+                        <li>• Identify physical sensations</li>
+                        <li>• Track your emotional responses</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">⚖️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-center text-gray-800">Create Balance</h3>
+                    <p class="text-gray-600 text-center mb-4">Establish healthy boundaries and prioritize self-care.</p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Set realistic goals</li>
+                        <li>• Learn to say no</li>
+                        <li>• Schedule downtime</li>
+                        <li>• Maintain work-life balance</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">🛠️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-center text-gray-800">Develop Coping Skills</h3>
+                    <p class="text-gray-600 text-center mb-4">Build a toolkit of healthy stress management techniques.</p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Practice relaxation techniques</li>
+                        <li>• Develop problem-solving skills</li>
+                        <li>• Build social support</li>
+                        <li>• Maintain healthy habits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Techniques Section -->
+    <section id="techniques" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Proven Stress Relief Techniques</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Try these evidence-based techniques to reduce stress and improve your overall well-being.
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Breathing Exercises -->
+                <div class="bg-blue-50 p-8 rounded-xl fade-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4 text-blue-800 flex items-center">
+                                <span class="text-3xl mr-3">🫁</span>
+                                Deep Breathing Exercises
+                            </h3>
+                            <p class="text-blue-700 mb-4">Deep breathing activates your body's relaxation response and reduces stress hormones.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-blue-800">4-7-8 Breathing Technique:</h4>
+                                <ol class="text-sm text-blue-700 space-y-1">
+                                    <li>1. Inhale through nose for 4 counts</li>
+                                    <li>2. Hold breath for 7 counts</li>
+                                    <li>3. Exhale through mouth for 8 counts</li>
+                                    <li>4. Repeat 3-4 times</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="breathingTimer" class="bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition duration-300">
+                                Start Breathing Exercise
+                            </button>
+                            <div id="breathingGuide" class="mt-4 text-blue-700 font-medium hidden"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progressive Muscle Relaxation -->
+                <div class="bg-green-50 p-8 rounded-xl fade-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4 text-green-800 flex items-center">
+                                <span class="text-3xl mr-3">💪</span>
+                                Progressive Muscle Relaxation
+                            </h3>
+                            <p class="text-green-700 mb-4">Systematically tense and relax different muscle groups to release physical tension.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-green-800">Quick PMR Sequence:</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Tense feet and calves (5 seconds)</li>
+                                    <li>• Tense thighs and glutes (5 seconds)</li>
+                                    <li>• Tense hands and arms (5 seconds)</li>
+                                    <li>• Tense shoulders and neck (5 seconds)</li>
+                                    <li>• Tense face muscles (5 seconds)</li>
+                                    <li>• Relax completely and breathe deeply</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="pmrTimer" class="bg-green-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-700 transition duration-300">
+                                Start PMR Session
+                            </button>
+                            <div id="pmrGuide" class="mt-4 text-green-700 font-medium hidden"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mindfulness -->
+                <div class="bg-purple-50 p-8 rounded-xl fade-in">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4 text-purple-800 flex items-center">
+                                <span class="text-3xl mr-3">🧘</span>
+                                Mindfulness & Meditation
+                            </h3>
+                            <p class="text-purple-700 mb-4">Focus on the present moment to reduce anxiety and improve emotional regulation.</p>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-purple-800">5-4-3-2-1 Grounding Technique:</h4>
+                                <ul class="text-sm text-purple-700 space-y-1">
+                                    <li>• 5 things you can see</li>
+                                    <li>• 4 things you can touch</li>
+                                    <li>• 3 things you can hear</li>
+                                    <li>• 2 things you can smell</li>
+                                    <li>• 1 thing you can taste</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="mindfulnessTimer" class="bg-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-700 transition duration-300">
+                                Start Mindfulness
+                            </button>
+                            <div id="mindfulnessGuide" class="mt-4 text-purple-700 font-medium hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Techniques Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+                <div class="bg-yellow-50 p-6 rounded-xl text-center card-hover fade-in">
+                    <span class="text-4xl mb-4 block">🏃‍♂️</span>
+                    <h4 class="font-semibold mb-2 text-yellow-800">Physical Exercise</h4>
+                    <p class="text-sm text-yellow-700">Regular exercise reduces stress hormones and releases endorphins.</p>
+                </div>
+                
+                <div class="bg-pink-50 p-6 rounded-xl text-center card-hover fade-in">
+                    <span class="text-4xl mb-4 block">👥</span>
+                    <h4 class="font-semibold mb-2 text-pink-800">Social Support</h4>
+                    <p class="text-sm text-pink-700">Connect with friends, family, or support groups for emotional relief.</p>
+                </div>
+                
+                <div class="bg-indigo-50 p-6 rounded-xl text-center card-hover fade-in">
+                    <span class="text-4xl mb-4 block">📝</span>
+                    <h4 class="font-semibold mb-2 text-indigo-800">Journaling</h4>
+                    <p class="text-sm text-indigo-700">Write down thoughts and feelings to process emotions and gain clarity.</p>
+                </div>
+                
+                <div class="bg-teal-50 p-6 rounded-xl text-center card-hover fade-in">
+                    <span class="text-4xl mb-4 block">😴</span>
+                    <h4 class="font-semibold mb-2 text-teal-800">Quality Sleep</h4>
+                    <p class="text-sm text-teal-700">Maintain good sleep hygiene for better stress resilience and recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- When to Seek Help -->
+    <section class="py-20 bg-gray-800 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold mb-6">When to Seek Professional Help</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    If stress is significantly impacting your daily life, relationships, or health, it may be time to consult a professional.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-red-600 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold mb-4">⚠️ Warning Signs</h3>
+                        <ul class="text-sm text-left space-y-2">
+                            <li>• Persistent anxiety or depression</li>
+                            <li>• Substance abuse as coping mechanism</li>
+                            <li>• Thoughts of self-harm</li>
+                            <li>• Inability to function at work/home</li>
+                            <li>• Physical symptoms without medical cause</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-blue-600 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold mb-4">🏥 Professional Resources</h3>
+                        <ul class="text-sm text-left space-y-2">
+                            <li>• Licensed therapists and counselors</li>
+                            <li>• Stress management programs</li>
+                            <li>• Support groups</li>
+                            <li>• Employee assistance programs</li>
+                            <li>• Mental health hotlines</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-700 p-6 rounded-xl">
+                    <p class="text-lg mb-4">🆘 <strong>Crisis Support:</strong></p>
+                    <p class="text-2xl font-bold">National Suicide Prevention Lifeline: 988</p>
+                    <p class="text-sm text-gray-300 mt-2">Available 24/7 for crisis support and mental health resources</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <svg class="h-8 w-8 text-blue-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span class="text-xl font-bold">StressGuide</span>
+            </div>
+            <p class="text-gray-400 mb-4">Your comprehensive guide to understanding and managing stress effectively.</p>
+            <p class="text-sm text-gray-500">&copy; 2025 StressGuide. Remember: You have the power to manage stress and improve your well-being.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Breathing exercise timer
+        document.getElementById('breathingTimer').addEventListener('click', function() {
+            const guide = document.getElementById('breathingGuide');
+            const button = this;
+            
+            button.disabled = true;
+            button.textContent = 'Exercise in Progress...';
+            guide.classList.remove('hidden');
+            
+            const phases = [
+                { text: 'Inhale through nose...', duration: 4000, color: 'text-blue-600' },
+                { text: 'Hold your breath...', duration: 7000, color: 'text-yellow-600' },
+                { text: 'Exhale through mouth...', duration: 8000, color: 'text-green-600' }
+            ];
+            
+            let currentPhase = 0;
+            let cycles = 0;
+            const maxCycles = 4;
+            
+            function runPhase() {
+                if (cycles >= maxCycles) {
+                    guide.textContent = 'Exercise complete! How do you feel?';
+                    guide.className = 'mt-4 text-green-700 font-medium';
+                    button.disabled = false;
+                    button.textContent = 'Start Breathing Exercise';
+                    return;
+                }
+                
+                const phase = phases[currentPhase];
+                guide.textContent = phase.text;
+                guide.className = `mt-4 ${phase.color} font-medium`;
+                
+                setTimeout(() => {
+                    currentPhase++;
+                    if (currentPhase >= phases.length) {
+                        currentPhase = 0;
+                        cycles++;
+                    }
+                    runPhase();
+                }, phase.duration);
+            }
+            
+            runPhase();
+        });
+
+        // PMR timer
+        document.getElementById('pmrTimer').addEventListener('click', function() {
+            const guide = document.getElementById('pmrGuide');
+            const button = this;
+            
+            button.disabled = true;
+            button.textContent = 'PMR in Progress...';
+            guide.classList.remove('hidden');
+            
+            const steps = [
+                'Tense your feet and calves... hold for 5 seconds',
+                'Relax your feet and calves... notice the difference',
+                'Tense your thighs and glutes... hold for 5 seconds',
+                'Relax your thighs and glutes... feel the tension release',
+                'Tense your hands and arms... hold for 5 seconds',
+                'Relax your hands and arms... let them go limp',
+                'Tense your shoulders and neck... hold for 5 seconds',
+                'Relax your shoulders and neck... drop them down',
+                'Tense your face muscles... hold for 5 seconds',
+                'Relax your entire body... breathe deeply and enjoy the calm'
+            ];
+            
+            let currentStep = 0;
+            
+            function runStep() {
+                if (currentStep >= steps.length) {
+                    guide.textContent = 'PMR complete! Notice how relaxed you feel.';
+                    guide.className = 'mt-4 text-green-700 font-medium';
+                    button.disabled = false;
+                    button.textContent = 'Start PMR Session';
+                    return;
+                }
+                
+                guide.textContent = steps[currentStep];
+                guide.className = 'mt-4 text-green-700 font-medium';
+                
+                setTimeout(() => {
+                    currentStep++;
+                    runStep();
+                }, 3000);
+            }
+            
+            runStep();
+        });
+
+        // Mindfulness timer
+        document.getElementById('mindfulnessTimer').addEventListener('click', function() {
+            const guide = document.getElementById('mindfulnessGuide');
+            const button = this;
+            
+            button.disabled = true;
+            button.textContent = 'Mindfulness in Progress...';
+            guide.classList.remove('hidden');
+            
+            const prompts = [
+                'Name 5 things you can see around you...',
+                'Name 4 things you can touch or feel...',
+                'Name 3 things you can hear right now...',
+                'Name 2 things you can smell...',
+                'Name 1 thing you can taste...',
+                'Take a deep breath and notice how you feel in this moment.'
+            ];
+            
+            let currentPrompt = 0;
+            
+            function runPrompt() {
+                if (currentPrompt >= prompts.length) {
+                    guide.textContent = 'Mindfulness exercise complete! You are present and grounded.';
+                    guide.className = 'mt-4 text-purple-700 font-medium';
+                    button.disabled = false;
+                    button.textContent = 'Start Mindfulness';
+                    return;
+                }
+                
+                guide.textContent = prompts[currentPrompt];
+                guide.className = 'mt-4 text-purple-700 font-medium';
+                
+                setTimeout(() => {
+                    currentPrompt++;
+                    runPrompt();
+                }, 5000);
+            }
+            
+            runPrompt();
+        });
+        
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d66490f48e49a6',t:'MTc1NzU4NTYxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Don’t Let Stomach Flu Knock You Down</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --aqua:#06b6d4;    /* cyan-500 */
+      --aqua-600:#0891b2;/* cyan-600 */
+      --sea:#22d3ee;     /* cyan-400 */
+      --mint:#10b981;    /* emerald-500 */
+      --mint-600:#059669;/* emerald-600 */
+      --ink:#06161a;
+      --bg1:#041e22;
+      --bg2:#062a2f;
+    }
+    body{
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#e6fbff;
+      background:
+        radial-gradient(900px 600px at 10% -10%, rgba(34,211,238,.12), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(16,185,129,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+    .title{font-family:'Montserrat', system-ui, sans-serif;}
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+    }
+    .badge{
+      padding:.25rem .6rem; border-radius:.6rem; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    }
+    /* Stomach animation */
+    .stomach-breathe{
+      animation: breathe 3s ease-in-out infinite;
+      transform-origin: 50% 60%;
+    }
+    @keyframes breathe{
+      0%,100%{transform: scale(1)}
+      50%{transform: scale(1.05)}
+    }
+    /* Water splash shimmer */
+    .splash-shine{
+      animation: shine 4s ease-in-out infinite;
+    }
+    @keyframes shine{
+      0%{opacity:.45; transform: translateX(-3%)}
+      50%{opacity:.9; transform: translateX(0%)}
+      100%{opacity:.45; transform: translateX(-3%)}
+    }
+    .accent-underline{
+      background-image: linear-gradient(120deg, rgba(6,182,212,.45), rgba(16,185,129,.45));
+      background-repeat:no-repeat;
+      background-size:100% .28em;
+      background-position:0 95%;
+    }
+    .ring-glow{
+      box-shadow: 0 0 0 3px rgba(6,182,212,.22), 0 10px 30px -12px rgba(34,211,238,.35);
+    }
+    /* Risk meter */
+    .risk-dot{transition:transform .2s ease, background-color .2s ease;}
+    .risk-dot.active{transform:scale(1.1)}
+  </style>
+</head>
+<body>
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <!-- soft grid -->
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff18" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-6 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-300/40 flex items-center justify-center ring-glow">
+          <!-- droplet -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-cyan-300" fill="currentColor" aria-hidden="true">
+            <path d="M12 2s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/>
+          </svg>
+        </div>
+        <span class="title text-xl font-extrabold tracking-wide">Water-Safe Health</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm text-cyan-100/90">
+        <a href="#what" class="hover:text-white">What</a>
+        <a href="#causes" class="hover:text-white">Causes</a>
+        <a href="#symptoms" class="hover:text-white">Symptoms</a>
+        <a href="#care" class="hover:text-white">Prevention & Care</a>
+        <a href="#checker" class="px-3 py-1 rounded-full bg-cyan-500 hover:bg-cyan-400 text-ink transition">Risk Checker</a>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 pt-10 pb-16 md:pt-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 badge bg-emerald-500/15 text-emerald-200 border border-emerald-300/30">Health-Protective Advice</div>
+          <h1 class="title text-4xl md:text-6xl font-extrabold leading-tight">
+            Don’t Let <span class="text-cyan-400">Stomach Flu</span> Knock You Down
+          </h1>
+          <p class="text-cyan-50/90 text-lg max-w-xl">
+            Gastroenteritis spreads easily through contaminated food and water. Keep hands clean, drink safe water, and act early to prevent dehydration.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#care" class="px-5 py-3 rounded-lg bg-emerald-500 text-ink font-semibold hover:bg-emerald-400 transition">Prevention & Care</a>
+            <a href="#checker" class="px-5 py-3 rounded-lg border border-cyan-300/50 text-cyan-200 hover:bg-cyan-500/15 transition">Check Dehydration Risk</a>
+          </div>
+        </div>
+        <!-- Hero Visual: Water Splash + subtle stomach line -->
+        <div class="relative">
+          <div class="relative rounded-2xl glass p-6 md:p-8 overflow-hidden">
+            <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-cyan-500/20 blur-3xl"></div>
+            <svg viewBox="0 0 600 320" class="w-full">
+              <!-- splash base -->
+              <defs>
+                <linearGradient id="s1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+                <linearGradient id="s2" x1="0" x2="1" y1="1" y2="0">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#22d3ee"/>
+                </linearGradient>
+              </defs>
+              <g opacity="0.95">
+                <path d="M30 220 C120 150, 200 260, 300 220 S520 180, 570 230 L570 300 L30 300 Z" fill="url(#s1)" opacity="0.85"/>
+                <path class="splash-shine" d="M60 230 C160 190, 260 260, 340 230 S520 210, 540 240" fill="none" stroke="url(#s2)" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+                <path d="M150 210 q20 -40 60 -30 t70 0 q40 10 90 -10" fill="none" stroke="#7dd3fc" stroke-width="6" opacity=".4"/>
+              </g>
+              <!-- stomach line icon -->
+              <g transform="translate(420, 70) scale(1.05)">
+                <path class="stomach-breathe" d="M30 60c0-18 10-32 26-36 10-2 20 2 26 10 6 7 14 12 23 13 9 2 15 9 15 18 0 12-10 22-22 22H80c-4 0-8 3-9 7-3 12-14 20-26 20-19 0-35-18-35-40z"
+                  fill="#10b981" opacity=".9"/>
+                <path d="M27 60c0-22 14-38 34-42" fill="none" stroke="#a7f3d0" stroke-width="3" opacity=".9"/>
+              </g>
+            </svg>
+            <p class="text-sm text-cyan-100/80 text-center">Safe water, clean hands, careful food prep.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- What is Gastroenteritis -->
+  <section id="what" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <h2 class="title text-3xl md:text-4xl font-extrabold accent-underline">What is Gastroenteritis?</h2>
+        <p class="text-cyan-50/90 leading-relaxed">
+          Gastroenteritis, often called the “stomach flu,” is an inflammation of the stomach and intestines. It commonly comes from viruses (like norovirus or rotavirus), bacteria, or contaminated food and water. Most cases improve in a few days, but dehydration can be serious—especially for young children and older adults.
+        </p>
+        <ul class="space-y-2 text-cyan-50/90">
+          <li class="flex items-start gap-3"><span class="text-emerald-300">•</span> Spreads via the fecal–oral route and close contact.</li>
+          <li class="flex items-start gap-3"><span class="text-emerald-300">•</span> Hydration is the most important part of care.</li>
+          <li class="flex items-start gap-3"><span class="text-emerald-300">•</span> Seek help if you notice severe dehydration or blood in stool.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl glass p-6 md:p-8">
+        <div class="flex items-center gap-4">
+          <!-- Animated stomach icon -->
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <path class="stomach-breathe" d="M30 60c0-20 12-36 30-40 12-3 24 3 31 13 7 9 16 15 27 17 10 2 18 11 18 22 0 14-12 25-26 25h-16c-5 0-9 3-10 8-4 14-17 24-33 24C31 129 16 112 16 90c0-11 5-21 14-27z"
+              fill="url(#g)" opacity="0.9"/>
+            <path d="M28 60c2-24 16-36 32-40" fill="none" stroke="#a7f3d0" stroke-width="3" opacity=".9"/>
+          </svg>
+          <div>
+            <p class="text-emerald-200 font-semibold">Animated stomach</p>
+            <p class="text-cyan-100/80 text-sm">Gentle breathing motion highlights gut inflammation and the need for fluids.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Causes -->
+  <section id="causes" class="bg-[#072328]">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="title text-3xl md:text-4xl font-extrabold">Causes</h2>
+        <span class="text-sm text-cyan-100/70">Common sources to watch.</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Contaminated food/water -->
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+                <path fill="#22d3ee" d="M10 22h44v6H10zM14 28h36l-3 24H17z"/>
+                <circle cx="20" cy="18" r="4" fill="#10b981"/>
+              </svg>
+            </div>
+            <h3 class="title text-xl font-bold">Contaminated Food/Water</h3>
+          </div>
+          <p class="text-cyan-50/90 mt-3">Unsafe water, raw or undercooked food, unclean prep surfaces.</p>
+        </div>
+        <!-- Rotavirus -->
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+                <circle cx="32" cy="32" r="18" fill="#22d3ee"/>
+                <g fill="#10b981">
+                  <circle cx="32" cy="18" r="3"/><circle cx="32" cy="46" r="3"/>
+                  <circle cx="18" cy="32" r="3"/><circle cx="46" cy="32" r="3"/>
+                  <circle cx="23" cy="23" r="2.5"/><circle cx="41" cy="41" r="2.5"/>
+                  <circle cx="41" cy="23" r="2.5"/><circle cx="23" cy="41" r="2.5"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="title text-xl font-bold">Rotavirus</h3>
+          </div>
+          <p class="text-cyan-50/90 mt-3">A common cause in children; vaccines reduce severe illness.</p>
+        </div>
+        <!-- Norovirus -->
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+                <circle cx="32" cy="32" r="20" fill="#10b981"/>
+                <path d="M16 32h32M32 16v32M22 22l20 20M42 22L22 42" stroke="#99f6e4" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="title text-xl font-bold">Norovirus</h3>
+          </div>
+          <p class="text-cyan-50/90 mt-3">Highly contagious, spreads quickly in close-contact settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Symptoms -->
+  <section id="symptoms" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Symptoms</h2>
+      <span class="text-sm text-cyan-100/70">Watch for dehydration.</span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+            <span class="text-xl">💧</span>
+          </div>
+          <h3 class="title text-xl font-bold">Diarrhea</h3>
+        </div>
+        <p class="text-cyan-50/90 mt-3">Watery stools, sometimes with cramps and bloating.</p>
+      </div>
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+            <span class="text-xl">🤢</span>
+          </div>
+          <h3 class="title text-xl font-bold">Vomiting & Nausea</h3>
+        </div>
+        <p class="text-cyan-50/90 mt-3">Small, frequent sips are safer than big gulps.</p>
+      </div>
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+            <span class="text-xl">⚡</span>
+          </div>
+          <h3 class="title text-xl font-bold">Dehydration</h3>
+        </div>
+        <p class="text-cyan-50/90 mt-3">Thirst, dry mouth, dark urine, dizziness, sunken eyes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prevention & Care -->
+  <section id="care" class="bg-[#072328]">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="title text-3xl md:text-4xl font-extrabold mb-4">Prevention & Care</h2>
+          <div class="rounded-2xl glass p-6 space-y-4">
+            <ul class="space-y-3 text-cyan-50/90">
+              <li class="flex items-start gap-3"><span class="badge bg-emerald-500/20 text-emerald-200 border border-emerald-300/30">Hands</span> Wash with soap for 20 seconds, especially after toilet use and before eating.</li>
+              <li class="flex items-start gap-3"><span class="badge bg-cyan-500/20 text-cyan-100 border border-cyan-300/30">Water</span> Drink safe water. Boil or use certified filters when unsure.</li>
+              <li class="flex items-start gap-3"><span class="badge bg-emerald-500/20 text-emerald-200 border border-emerald-300/30">Food</span> Cook thoroughly, keep hot foods hot, cold foods cold, and avoid cross‑contamination.</li>
+              <li class="flex items-start gap-3"><span class="badge bg-cyan-500/20 text-cyan-100 border border-cyan-300/30">Rest</span> Small, frequent sips of ORS and water. Return to simple foods as vomiting settles.</li>
+            </ul>
+            <div class="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+              <p class="text-emerald-200 font-semibold">ORS Quick Mix (Home)</p>
+              <p class="text-cyan-50/90 text-sm">Clean 1 liter water + 6 level teaspoons sugar + 1/2 level teaspoon salt. Stir until fully dissolved. If available, use pre‑packed ORS as directed.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Dehydration Risk Checker -->
+        <div id="checker" class="rounded-2xl glass p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="title text-2xl font-extrabold">Dehydration Risk Checker</h3>
+            <button id="resetChecker" class="px-3 py-2 rounded-lg bg-cyan-500 text-ink font-semibold hover:bg-cyan-400">Reset</button>
+          </div>
+
+          <p class="text-cyan-100/80 text-sm mb-4">Tick the signs you notice. Your risk updates instantly.</p>
+
+          <div class="grid sm:grid-cols-2 gap-3 mb-5" id="symptomList">
+            <!-- Each checkbox carries a weight: 1 = mild, 2 = moderate, 3 = strong -->
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="1" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Thirst / Dry Mouth</span>
+                <span class="block text-sm text-cyan-100/70">Feeling very thirsty, sticky mouth or tongue</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="2" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Sunken Eyes</span>
+                <span class="block text-sm text-cyan-100/70">Eyes appear hollow or tearless</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="2" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Little or Dark Urine</span>
+                <span class="block text-sm text-cyan-100/70">Urinating less than usual, dark color</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="1" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Dizziness / Light‑headed</span>
+                <span class="block text-sm text-cyan-100/70">Especially when standing</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="3" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Lethargy / Confusion</span>
+                <span class="block text-sm text-cyan-100/70">Very tired, hard to wake, or confused</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="2" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Rapid Heartbeat</span>
+                <span class="block text-sm text-cyan-100/70">Pounding or racing pulse</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="1" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">Dry, Cool Skin</span>
+                <span class="block text-sm text-cyan-100/70">Skin feels dry or clammy</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+              <input type="checkbox" data-weight="3" class="mt-1 accent-cyan-400">
+              <span>
+                <span class="font-semibold text-cyan-50">No Urine for 8+ hrs</span>
+                <span class="block text-sm text-cyan-100/70">Or only a few drops</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Risk output -->
+          <div class="rounded-xl p-4 bg-white/5 border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-1">
+                  <div id="dot1" class="risk-dot w-3 h-3 rounded-full bg-emerald-400/50"></div>
+                  <div id="dot2" class="risk-dot w-3 h-3 rounded-full bg-yellow-300/40"></div>
+                  <div id="dot3" class="risk-dot w-3 h-3 rounded-full bg-rose-400/40"></div>
+                </div>
+                <span class="text-sm text-cyan-100/80">Risk Level</span>
+              </div>
+              <span id="riskBadge" class="badge bg-emerald-400 text-ink">Mild</span>
+            </div>
+            <p id="advice" class="mt-3 text-cyan-50/90 text-sm">
+              Sip oral rehydration solution (ORS) or water frequently. Reassess symptoms every few hours.
+            </p>
+          </div>
+
+          <p class="text-xs text-cyan-100/60 mt-3">This tool is informational and not a diagnosis. Seek urgent care for severe symptoms, infants, older adults, or ongoing vomiting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#041e22]">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="title text-xl font-extrabold">Water-Safe Health</p>
+          <p class="text-cyan-100/80 text-sm mt-1">Clean hands, safe water, and steady fluids keep you strong.</p>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-cyan-100/80">
+          <span>Need help? Contact your local health services.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Risk checker logic
+    (function(){
+      const container = document.getElementById('symptomList');
+      const checks = Array.from(container.querySelectorAll('input[type="checkbox"]'));
+      const riskBadge = document.getElementById('riskBadge');
+      const advice = document.getElementById('advice');
+      const dots = [document.getElementById('dot1'), document.getElementById('dot2'), document.getElementById('dot3')];
+      const resetBtn = document.getElementById('resetChecker');
+
+      function computeScore(){
+        let score = 0;
+        let severeFlag = false;
+        checks.forEach(cb=>{
+          if(cb.checked){
+            const w = parseInt(cb.dataset.weight || '1', 10);
+            score += w;
+            if(w >= 3) severeFlag = true;
+          }
+        });
+        // Determine risk:
+        // Severe if any strong symptom checked or total >=6
+        // Moderate if score 3-5
+        // Mild otherwise
+        let level = 'Mild';
+        if(severeFlag || score >= 6){ level = 'Severe'; }
+        else if(score >= 3){ level = 'Moderate'; }
+
+        // Update visuals
+        if(level === 'Mild'){
+          riskBadge.textContent = 'Mild';
+          riskBadge.className = 'badge bg-emerald-400 text-ink';
+          advice.textContent = 'Sip ORS or water often. Keep eating simple foods when you can. Reassess every few hours.';
+          dots[0].classList.add('active'); dots[0].style.backgroundColor = '#34d399';
+          dots[1].classList.remove('active'); dots[1].style.backgroundColor = 'rgba(253,224,71,.5)';
+          dots[2].classList.remove('active'); dots[2].style.backgroundColor = 'rgba(251,113,133,.5)';
+        } else if(level === 'Moderate'){
+          riskBadge.textContent = 'Moderate';
+          riskBadge.className = 'badge bg-yellow-300 text-ink';
+          advice.textContent = 'Use ORS steadily (small sips). Rest. If symptoms persist >24 hrs, fever is high, or diarrhea is bloody, see a clinician.';
+          dots[0].classList.remove('active'); dots[0].style.backgroundColor = 'rgba(52,211,153,.5)';
+          dots[1].classList.add('active'); dots[1].style.backgroundColor = '#fde047';
+          dots[2].classList.remove('active'); dots[2].style.backgroundColor = 'rgba(251,113,133,.5)';
+        } else {
+          riskBadge.textContent = 'Severe';
+          riskBadge.className = 'badge bg-rose-400 text-ink';
+          advice.textContent = 'Urgent care needed now. Keep giving ORS if safe to drink. Watch for confusion, no urination, or signs of shock.';
+          dots[0].classList.remove('active'); dots[0].style.backgroundColor = 'rgba(52,211,153,.5)';
+          dots[1].classList.remove('active'); dots[1].style.backgroundColor = 'rgba(253,224,71,.5)';
+          dots[2].classList.add('active'); dots[2].style.backgroundColor = '#fb7185';
+        }
+      }
+
+      checks.forEach(cb=>{
+        cb.addEventListener('change', computeScore);
+        cb.addEventListener('keypress', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); cb.checked=!cb.checked; computeScore(); }});
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        checks.forEach(c=> c.checked = false);
+        computeScore();
+      });
+
+      computeScore();
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd53104352538b',t:'MTc1NzY1ODI5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

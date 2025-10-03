@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Living - Transform Your Life Through Movement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .energy-gradient { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-energy { 
+            animation: pulseEnergy 2s ease-in-out infinite; 
+        }
+        @keyframes pulseEnergy {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.1); }
+        }
+        .bounce-gentle {
+            animation: bounceGentle 3s ease-in-out infinite;
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="energy-gradient text-white">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <div class="fade-in">
+                <div class="pulse-energy text-6xl mb-4">🏃‍♂️</div>
+                <h1 class="text-5xl font-bold mb-4">Active Living</h1>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Transform your life through movement, energy, and vitality</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8 py-4">
+                <a href="#what-is" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">What Is Active Living?</a>
+                <a href="#why-important" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Why It's Important</a>
+                <a href="#how-to-start" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">How to Start</a>
+                <a href="#tools" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Activity Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- What Is Active Living Section -->
+    <section id="what-is" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Is Active Living?</h2>
+                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-purple-100 p-8 rounded-2xl">
+                        <div class="text-6xl mb-4 text-center bounce-gentle">💪</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">More Than Exercise</h3>
+                        <p class="text-gray-600 text-center">Active living means incorporating physical activity into your daily routine in enjoyable, sustainable ways.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🌟 Lifestyle Integration</h4>
+                        <p class="text-gray-600">Making movement a natural part of your day, not just scheduled workouts.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🎯 Personal Choice</h4>
+                        <p class="text-gray-600">Finding activities you enjoy, whether it's dancing, gardening, or playing sports.</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">⚖️ Balance & Consistency</h4>
+                        <p class="text-gray-600">Creating sustainable habits that fit your schedule and energy levels.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Core Principles of Active Living</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl mb-2">🚶‍♀️</div>
+                        <h4 class="font-semibold text-gray-800">Move More</h4>
+                        <p class="text-gray-600 text-sm">Increase daily movement and reduce sedentary time</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">😊</div>
+                        <h4 class="font-semibold text-gray-800">Enjoy It</h4>
+                        <p class="text-gray-600 text-sm">Choose activities that bring you joy and satisfaction</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">📈</div>
+                        <h4 class="font-semibold text-gray-800">Progress Gradually</h4>
+                        <p class="text-gray-600 text-sm">Start small and build up slowly over time</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🔄</div>
+                        <h4 class="font-semibold text-gray-800">Make It Habit</h4>
+                        <p class="text-gray-600 text-sm">Integrate movement into your daily routine</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It's Important Section -->
+    <section id="why-important" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Active Living Is Important</h2>
+                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Active living transforms every aspect of your health and well-being.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">❤️</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Physical Health</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Stronger heart and lungs</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Better bone density</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Improved muscle strength</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Enhanced flexibility</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Better balance and coordination</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🧠</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Mental Wellness</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Reduced stress and anxiety</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Improved mood and happiness</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Better sleep quality</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Enhanced cognitive function</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Increased self-confidence</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🌟</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Life Quality</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">•</span> More energy for daily tasks</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">•</span> Better social connections</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">•</span> Increased productivity</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">•</span> Greater independence</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">•</span> Enhanced longevity</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-orange-50 p-8 rounded-2xl border border-orange-200">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-6">The Science Behind Active Living</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <span class="text-2xl mr-2">🔬</span> Research Shows
+                        </h4>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li>• 150 minutes of moderate activity per week reduces disease risk by 30%</li>
+                            <li>• Regular movement improves brain function and memory</li>
+                            <li>• Active people live 3-7 years longer on average</li>
+                            <li>• Exercise is as effective as medication for mild depression</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <span class="text-2xl mr-2">⚡</span> Immediate Benefits
+                        </h4>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li>• Improved mood within 5 minutes of activity</li>
+                            <li>• Better focus and concentration for hours</li>
+                            <li>• Reduced stress hormones immediately</li>
+                            <li>• Enhanced creativity and problem-solving</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Start Section -->
+    <section id="how-to-start" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How to Start Your Active Living Journey</h2>
+                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Simple, practical strategies to make movement a natural part of your life.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="strategy-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border border-blue-200">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Start Small</h3>
+                    <p class="text-gray-600 text-sm mb-4">Begin with just 5-10 minutes of activity daily and gradually increase.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Take the stairs, park farther away, or do desk stretches.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border border-green-200">
+                    <div class="text-3xl mb-4">📅</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Schedule It</h3>
+                    <p class="text-gray-600 text-sm mb-4">Treat physical activity like any important appointment.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Tip:</strong> Block time in your calendar and set reminders.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border border-purple-200">
+                    <div class="text-3xl mb-4">👥</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Find Your Tribe</h3>
+                    <p class="text-gray-600 text-sm mb-4">Join groups, classes, or find workout buddies for motivation.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ideas:</strong> Walking groups, dance classes, sports teams, or fitness apps.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl border border-yellow-200">
+                    <div class="text-3xl mb-4">🎵</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Make It Fun</h3>
+                    <p class="text-gray-600 text-sm mb-4">Choose activities you genuinely enjoy to stay motivated long-term.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Options:</strong> Dancing, hiking, swimming, gardening, or playing with pets.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl border border-pink-200">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Use Technology</h3>
+                    <p class="text-gray-600 text-sm mb-4">Leverage apps, trackers, and online resources for guidance and motivation.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Tools:</strong> Step counters, fitness apps, YouTube workouts, or virtual classes.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border border-indigo-200">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Celebrate Progress</h3>
+                    <p class="text-gray-600 text-sm mb-4">Acknowledge every achievement, no matter how small.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Rewards:</strong> New workout gear, healthy treats, or fun activities.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Assessment -->
+    <section class="py-16 bg-gradient-to-r from-purple-100 to-blue-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Fitness Level Assessment</h2>
+                <p class="text-gray-600 mb-8">Discover your current activity level and get personalized recommendations.</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="fitness-questions" class="space-y-6">
+                        <div class="question-item">
+                            <p class="text-lg text-gray-700 mb-4">"How many days per week do you currently exercise?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="1" data-value="0">0 days</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="1" data-value="1">1-2 days</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="1" data-value="2">3-4 days</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="1" data-value="3">5+ days</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How would you describe your energy levels?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="2" data-value="0">Often tired</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="2" data-value="1">Sometimes tired</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="2" data-value="2">Usually energetic</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="2" data-value="3">Very energetic</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How comfortable are you with physical activities?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="3" data-value="0">Very uncomfortable</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="3" data-value="1">Somewhat uncomfortable</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="3" data-value="2">Fairly comfortable</button>
+                                <button class="fitness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-purple-500 hover:bg-purple-50 transition-colors text-sm" data-question="3" data-value="3">Very comfortable</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="fitness-result" class="hidden mt-8 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-3">Your Fitness Assessment</h3>
+                        <div id="fitness-result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Planner -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Personal Activity Planner</h2>
+                <p class="text-gray-600 mb-8">Get customized activity recommendations based on your preferences and schedule.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="activity-preferences" class="text-center">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">What's your activity style?</h3>
+                        <p class="text-gray-600 mb-6">Choose your preferred type of activities to get personalized recommendations.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <button class="activity-style-btn bg-blue-100 hover:bg-blue-200 p-4 rounded-xl transition-colors" data-style="indoor">
+                                <div class="text-3xl mb-2">🏠</div>
+                                <div class="font-semibold">Indoor Activities</div>
+                                <div class="text-sm text-gray-600">Home workouts, yoga, dance</div>
+                            </button>
+                            <button class="activity-style-btn bg-green-100 hover:bg-green-200 p-4 rounded-xl transition-colors" data-style="outdoor">
+                                <div class="text-3xl mb-2">🌳</div>
+                                <div class="font-semibold">Outdoor Activities</div>
+                                <div class="text-sm text-gray-600">Walking, hiking, cycling, sports</div>
+                            </button>
+                            <button class="activity-style-btn bg-purple-100 hover:bg-purple-200 p-4 rounded-xl transition-colors" data-style="social">
+                                <div class="text-3xl mb-2">👥</div>
+                                <div class="font-semibold">Social Activities</div>
+                                <div class="text-sm text-gray-600">Group classes, team sports, dancing</div>
+                            </button>
+                            <button class="activity-style-btn bg-yellow-100 hover:bg-yellow-200 p-4 rounded-xl transition-colors" data-style="solo">
+                                <div class="text-3xl mb-2">🧘</div>
+                                <div class="font-semibold">Solo Activities</div>
+                                <div class="text-sm text-gray-600">Running, swimming, strength training</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity-plan" class="hidden">
+                        <div class="text-center mb-6">
+                            <div id="plan-icon" class="text-4xl mb-2">🏠</div>
+                            <h3 id="plan-title" class="text-xl font-semibold text-gray-800 mb-2">Your Indoor Activity Plan</h3>
+                            <p class="text-gray-600">Here's your personalized weekly activity schedule:</p>
+                        </div>
+                        
+                        <div id="weekly-plan" class="space-y-4 mb-6">
+                            <!-- Weekly plan will be populated here -->
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="try-different-style" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-semibold transition-colors mr-3">
+                                Try Different Style
+                            </button>
+                            <button id="start-challenge" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                Start 7-Day Challenge
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="challenge-tracker" class="hidden">
+                        <div class="text-center mb-6">
+                            <div class="text-6xl mb-4">🏆</div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">7-Day Active Living Challenge</h3>
+                            <p class="text-gray-600 mb-4">Track your daily progress and build momentum!</p>
+                            
+                            <div class="bg-gray-200 rounded-full h-4 mb-4">
+                                <div id="challenge-progress" class="progress-bar bg-purple-600 h-4 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-sm text-gray-600">Day <span id="current-day">1</span> of 7</p>
+                        </div>
+                        
+                        <div id="daily-challenge" class="bg-purple-50 p-6 rounded-xl mb-6">
+                            <h4 id="challenge-day-title" class="font-semibold text-gray-800 mb-2">Day 1: Get Moving</h4>
+                            <p id="challenge-description" class="text-gray-600 mb-4">Take a 10-minute walk around your neighborhood or do some light stretching.</p>
+                            <button id="complete-day" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                ✓ Complete Day 1
+                            </button>
+                        </div>
+                        
+                        <div id="challenge-complete" class="hidden text-center">
+                            <div class="text-6xl mb-4">🎉</div>
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Congratulations!</h3>
+                            <p class="text-gray-600 mb-6">You've completed the 7-day challenge! You're well on your way to an active lifestyle.</p>
+                            <button onclick="location.reload()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                                Start New Challenge
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Movement Ideas -->
+    <section class="py-16 bg-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Easy Ways to Move More Daily</h2>
+                <p class="text-gray-600">Simple strategies to increase activity without major lifestyle changes:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🚶‍♂️</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Walk More</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Take stairs instead of elevators</li>
+                        <li>• Park farther from destinations</li>
+                        <li>• Walk during phone calls</li>
+                        <li>• Use walking meetings</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">💺</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Desk Breaks</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Stand every 30 minutes</li>
+                        <li>• Do desk stretches</li>
+                        <li>• Use a standing desk</li>
+                        <li>• Take movement breaks</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🏠</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Home Activities</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Dance while cooking</li>
+                        <li>• Do squats during TV ads</li>
+                        <li>• Garden or do yard work</li>
+                        <li>• Clean with energy</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🎯</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Active Hobbies</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Photography walks</li>
+                        <li>• Active video games</li>
+                        <li>• Playing with pets</li>
+                        <li>• Weekend adventures</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-semibold mb-4">Your Active Life Starts Today</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                Every step counts, every movement matters. Start where you are, use what you have, 
+                and do what you can. Your future self will thank you for the active choices you make today.
+            </p>
+            <div class="text-4xl mb-4">🌟</div>
+            <p class="text-sm text-gray-400">
+                Always consult with healthcare professionals before starting new exercise programs, especially if you have health conditions.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fitness Assessment
+        let currentFitnessQuestion = 1;
+        let fitnessAnswers = {};
+        
+        document.querySelectorAll('.fitness-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const value = parseInt(this.dataset.value);
+                
+                // Store answer
+                fitnessAnswers[question] = value;
+                
+                // Remove active state from all buttons in this question
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('bg-purple-500', 'text-white', 'border-purple-500');
+                    b.classList.add('border-gray-300');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('bg-purple-500', 'text-white', 'border-purple-500');
+                this.classList.remove('border-gray-300');
+                
+                // Show next question or results
+                setTimeout(() => {
+                    if (currentFitnessQuestion < 3) {
+                        document.querySelectorAll('.question-item')[currentFitnessQuestion - 1].classList.add('hidden');
+                        document.querySelectorAll('.question-item')[currentFitnessQuestion].classList.remove('hidden');
+                        currentFitnessQuestion++;
+                    } else {
+                        showFitnessResults();
+                    }
+                }, 500);
+            });
+        });
+
+        function showFitnessResults() {
+            document.getElementById('fitness-questions').classList.add('hidden');
+            document.getElementById('fitness-result').classList.remove('hidden');
+            
+            const scores = Object.values(fitnessAnswers);
+            const totalScore = scores.reduce((sum, score) => sum + score, 0);
+            
+            let resultClass, resultText, recommendations;
+            
+            if (totalScore <= 3) {
+                resultClass = 'bg-red-50 border-red-200';
+                resultText = 'Beginner Level';
+                recommendations = 'Start with gentle activities like short walks, basic stretches, or light household tasks. Aim for 5-10 minutes daily and gradually increase. Focus on building the habit first!';
+            } else if (totalScore <= 6) {
+                resultClass = 'bg-yellow-50 border-yellow-200';
+                resultText = 'Intermediate Level';
+                recommendations = 'You have a good foundation! Try adding variety with different activities, increase duration to 20-30 minutes, and consider joining group classes or finding workout partners.';
+            } else {
+                resultClass = 'bg-green-50 border-green-200';
+                resultText = 'Advanced Level';
+                recommendations = 'Great job maintaining an active lifestyle! Focus on challenging yourself with new activities, setting fitness goals, and perhaps helping others start their active living journey.';
+            }
+            
+            document.getElementById('fitness-result').className = `mt-8 p-6 rounded-xl border-2 ${resultClass}`;
+            document.getElementById('fitness-result-content').innerHTML = `
+                <h4 class="text-lg font-semibold mb-2">${resultText}</h4>
+                <p class="text-gray-700">${recommendations}</p>
+            `;
+        }
+
+        // Activity Planner
+        const activityPlans = {
+            indoor: {
+                icon: '🏠',
+                title: 'Your Indoor Activity Plan',
+                activities: [
+                    { day: 'Monday', activity: 'YouTube yoga (15 min)', tips: 'Start your week with gentle stretching' },
+                    { day: 'Tuesday', activity: 'Bodyweight exercises (20 min)', tips: 'Push-ups, squats, lunges - no equipment needed' },
+                    { day: 'Wednesday', activity: 'Dance workout (15 min)', tips: 'Put on your favorite music and move!' },
+                    { day: 'Thursday', activity: 'Stair climbing (10 min)', tips: 'Use your home stairs or apartment building' },
+                    { day: 'Friday', activity: 'Cleaning workout (30 min)', tips: 'Make household chores more active' },
+                    { day: 'Saturday', activity: 'Online fitness class (30 min)', tips: 'Try something new like pilates or kickboxing' },
+                    { day: 'Sunday', activity: 'Gentle stretching (20 min)', tips: 'Relax and prepare for the week ahead' }
+                ]
+            },
+            outdoor: {
+                icon: '🌳',
+                title: 'Your Outdoor Activity Plan',
+                activities: [
+                    { day: 'Monday', activity: 'Brisk walk (20 min)', tips: 'Explore your neighborhood or local park' },
+                    { day: 'Tuesday', activity: 'Cycling (30 min)', tips: 'Bike to work or ride for pleasure' },
+                    { day: 'Wednesday', activity: 'Hiking (45 min)', tips: 'Find local trails or nature areas' },
+                    { day: 'Thursday', activity: 'Outdoor sports (30 min)', tips: 'Tennis, basketball, or frisbee' },
+                    { day: 'Friday', activity: 'Gardening (30 min)', tips: 'Plant, weed, or maintain your garden' },
+                    { day: 'Saturday', activity: 'Long nature walk (60 min)', tips: 'Discover new areas and enjoy fresh air' },
+                    { day: 'Sunday', activity: 'Outdoor yoga (20 min)', tips: 'Practice in your backyard or park' }
+                ]
+            },
+            social: {
+                icon: '👥',
+                title: 'Your Social Activity Plan',
+                activities: [
+                    { day: 'Monday', activity: 'Group fitness class (45 min)', tips: 'Join a local gym or community center class' },
+                    { day: 'Tuesday', activity: 'Walking group (30 min)', tips: 'Find or start a neighborhood walking group' },
+                    { day: 'Wednesday', activity: 'Dance class (60 min)', tips: 'Try salsa, swing, or line dancing' },
+                    { day: 'Thursday', activity: 'Team sport (60 min)', tips: 'Join a recreational league' },
+                    { day: 'Friday', activity: 'Active social event (90 min)', tips: 'Bowling, mini golf, or active games' },
+                    { day: 'Saturday', activity: 'Group hike (2 hours)', tips: 'Join hiking clubs or organize with friends' },
+                    { day: 'Sunday', activity: 'Community event (60 min)', tips: 'Charity walks, fun runs, or festivals' }
+                ]
+            },
+            solo: {
+                icon: '🧘',
+                title: 'Your Solo Activity Plan',
+                activities: [
+                    { day: 'Monday', activity: 'Morning run (25 min)', tips: 'Start your week with energizing cardio' },
+                    { day: 'Tuesday', activity: 'Strength training (30 min)', tips: 'Focus on different muscle groups' },
+                    { day: 'Wednesday', activity: 'Swimming (30 min)', tips: 'Great low-impact full-body workout' },
+                    { day: 'Thursday', activity: 'Yoga practice (30 min)', tips: 'Focus on flexibility and mindfulness' },
+                    { day: 'Friday', activity: 'Interval training (20 min)', tips: 'High-intensity bursts with rest periods' },
+                    { day: 'Saturday', activity: 'Long walk/jog (45 min)', tips: 'Enjoy your own pace and music' },
+                    { day: 'Sunday', activity: 'Meditation walk (30 min)', tips: 'Mindful movement in nature' }
+                ]
+            }
+        };
+
+        document.querySelectorAll('.activity-style-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const style = this.dataset.style;
+                showActivityPlan(style);
+            });
+        });
+
+        document.getElementById('try-different-style').addEventListener('click', function() {
+            document.getElementById('activity-plan').classList.add('hidden');
+            document.getElementById('activity-preferences').classList.remove('hidden');
+        });
+
+        document.getElementById('start-challenge').addEventListener('click', function() {
+            document.getElementById('activity-plan').classList.add('hidden');
+            document.getElementById('challenge-tracker').classList.remove('hidden');
+            startChallenge();
+        });
+
+        function showActivityPlan(style) {
+            const plan = activityPlans[style];
+            
+            document.getElementById('activity-preferences').classList.add('hidden');
+            document.getElementById('activity-plan').classList.remove('hidden');
+            
+            document.getElementById('plan-icon').textContent = plan.icon;
+            document.getElementById('plan-title').textContent = plan.title;
+            
+            const weeklyPlan = document.getElementById('weekly-plan');
+            weeklyPlan.innerHTML = '';
+            
+            plan.activities.forEach(item => {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'bg-gray-50 p-4 rounded-lg';
+                dayDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">${item.day}</h4>
+                            <p class="text-gray-600">${item.activity}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-blue-600 text-xs">${item.tips}</p>
+                        </div>
+                    </div>
+                `;
+                weeklyPlan.appendChild(dayDiv);
+            });
+        }
+
+        // 7-Day Challenge
+        const challengeDays = [
+            { title: 'Day 1: Get Moving', description: 'Take a 10-minute walk around your neighborhood or do some light stretching.' },
+            { title: 'Day 2: Strength Building', description: 'Do 2 sets of 10 squats, 10 push-ups (modified if needed), and 30-second plank.' },
+            { title: 'Day 3: Cardio Fun', description: 'Dance to 3 of your favorite songs or do jumping jacks for 5 minutes.' },
+            { title: 'Day 4: Flexibility Focus', description: 'Follow a 15-minute yoga video or do gentle stretching exercises.' },
+            { title: 'Day 5: Active Lifestyle', description: 'Take the stairs, park farther away, and add extra movement to daily tasks.' },
+            { title: 'Day 6: Outdoor Adventure', description: 'Spend 30 minutes outside - walk, bike, garden, or play with pets.' },
+            { title: 'Day 7: Celebration', description: 'Do your favorite activity from the week and celebrate your progress!' }
+        ];
+
+        let currentChallengeDay = 0;
+
+        function startChallenge() {
+            updateChallengeDay();
+        }
+
+        function updateChallengeDay() {
+            if (currentChallengeDay < challengeDays.length) {
+                const day = challengeDays[currentChallengeDay];
+                document.getElementById('current-day').textContent = currentChallengeDay + 1;
+                document.getElementById('challenge-day-title').textContent = day.title;
+                document.getElementById('challenge-description').textContent = day.description;
+                document.getElementById('complete-day').textContent = `✓ Complete Day ${currentChallengeDay + 1}`;
+                
+                const progress = ((currentChallengeDay) / challengeDays.length) * 100;
+                document.getElementById('challenge-progress').style.width = progress + '%';
+            }
+        }
+
+        document.getElementById('complete-day').addEventListener('click', function() {
+            currentChallengeDay++;
+            
+            if (currentChallengeDay >= challengeDays.length) {
+                document.getElementById('daily-challenge').classList.add('hidden');
+                document.getElementById('challenge-complete').classList.remove('hidden');
+                document.getElementById('challenge-progress').style.width = '100%';
+            } else {
+                updateChallengeDay();
+            }
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });s
+        }, observerOptions);
+
+        // Observe strategy cards for animation
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fa1968c56631fa',t:'MTc1Nzk2MDAxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

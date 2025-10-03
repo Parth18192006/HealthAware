@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loneliness - Understanding & Building Meaningful Connections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .warm-gradient { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .connection-glow { 
+            animation: connectionGlow 3s ease-in-out infinite alternate; 
+            filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.3));
+        }
+        @keyframes connectionGlow {
+            0% { filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.3)); }
+            100% { filter: drop-shadow(0 0 25px rgba(255, 193, 7, 0.5)); }
+        }
+        .gentle-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="warm-gradient text-gray-800">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <div class="fade-in">
+                <div class="connection-glow text-6xl mb-4">🤗</div>
+                <h1 class="text-5xl font-bold mb-4">Understanding Loneliness</h1>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Finding your path to meaningful connections and belonging</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8 py-4">
+                <a href="#what-is" class="nav-link text-gray-700 hover:text-orange-600 font-medium transition-colors">What Is Loneliness?</a>
+                <a href="#how-it-affects" class="nav-link text-gray-700 hover:text-orange-600 font-medium transition-colors">How It Affects You</a>
+                <a href="#building-connections" class="nav-link text-gray-700 hover:text-orange-600 font-medium transition-colors">Building Connections</a>
+                <a href="#tools" class="nav-link text-gray-700 hover:text-orange-600 font-medium transition-colors">Connection Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- What Is Loneliness Section -->
+    <section id="what-is" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Is Loneliness?</h2>
+                <div class="w-24 h-1 bg-orange-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-orange-100 p-8 rounded-2xl">
+                        <div class="text-6xl mb-4 text-center gentle-float">💭</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">More Than Being Alone</h3>
+                        <p class="text-gray-600 text-center">Loneliness is the feeling of being disconnected from others, even when surrounded by people.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🧠 Emotional Experience</h4>
+                        <p class="text-gray-600">A subjective feeling that your social needs aren't being met.</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🔗 Quality vs Quantity</h4>
+                        <p class="text-gray-600">It's about meaningful connections, not the number of people around you.</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🌱 Universal Experience</h4>
+                        <p class="text-gray-600">Everyone feels lonely sometimes - it's a normal human emotion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-yellow-50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">Types of Loneliness</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-xl">
+                        <div class="text-3xl mb-3">👥</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Social Loneliness</h4>
+                        <p class="text-gray-600 text-sm">Missing a network of friends and social connections</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl">
+                        <div class="text-3xl mb-3">💕</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Emotional Loneliness</h4>
+                        <p class="text-gray-600 text-sm">Lacking close, intimate relationships</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Existential Loneliness</h4>
+                        <p class="text-gray-600 text-sm">Feeling disconnected from purpose or meaning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Affects You Section -->
+    <section id="how-it-affects" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How Loneliness Affects You</h2>
+                <div class="w-24 h-1 bg-orange-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Chronic loneliness impacts your mental, physical, and social well-being significantly.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🧠</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Mental Health Impact</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Increased depression risk</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Higher anxiety levels</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Negative thought patterns</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Low self-esteem</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Difficulty concentrating</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">💪</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Physical Health Effects</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Weakened immune system</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Sleep disturbances</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Increased inflammation</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Higher blood pressure</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Shortened lifespan risk</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🔄</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Behavioral Changes</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Social withdrawal</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Reduced motivation</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Unhealthy coping habits</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Decreased self-care</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Avoiding social situations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-red-50 p-8 rounded-2xl border border-red-200">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">The Loneliness Cycle</h3>
+                <div class="grid md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">😔</div>
+                        <p class="text-sm text-gray-700 font-semibold">Feel Lonely</p>
+                        <p class="text-xs text-gray-500">Experience disconnection</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">🚪</div>
+                        <p class="text-sm text-gray-700 font-semibold">Withdraw</p>
+                        <p class="text-xs text-gray-500">Avoid social situations</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">🤐</div>
+                        <p class="text-sm text-gray-700 font-semibold">Lose Skills</p>
+                        <p class="text-xs text-gray-500">Social confidence decreases</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl mb-2">🔄</div>
+                        <p class="text-sm text-gray-700 font-semibold">Repeat</p>
+                        <p class="text-xs text-gray-500">Cycle continues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Building Connections Section -->
+    <section id="building-connections" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Building Meaningful Connections</h2>
+                <div class="w-24 h-1 bg-orange-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Practical strategies to overcome loneliness and create lasting relationships.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="strategy-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border border-blue-200">
+                    <div class="text-3xl mb-4">🌱</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Start Small</h3>
+                    <p class="text-gray-600 text-sm mb-4">Begin with brief, low-pressure interactions like greeting neighbors or cashiers.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Smile and say "good morning" to people you see regularly.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border border-green-200">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Join Interest Groups</h3>
+                    <p class="text-gray-600 text-sm mb-4">Find communities based on your hobbies, interests, or values.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ideas:</strong> Book clubs, hiking groups, cooking classes, volunteer organizations.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border border-purple-200">
+                    <div class="text-3xl mb-4">🤝</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Be a Good Listener</h3>
+                    <p class="text-gray-600 text-sm mb-4">Show genuine interest in others by asking questions and listening actively.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Practice:</strong> Ask "How was your day?" and really listen to the answer.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl border border-yellow-200">
+                    <div class="text-3xl mb-4">🎁</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Give Back</h3>
+                    <p class="text-gray-600 text-sm mb-4">Volunteering connects you with like-minded people while helping others.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Benefits:</strong> Sense of purpose, natural conversation starters, regular social contact.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl border border-pink-200">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Use Technology Wisely</h3>
+                    <p class="text-gray-600 text-sm mb-4">Leverage apps and online communities to find local events and meetups.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Apps:</strong> Meetup, Bumble BFF, local Facebook groups, Nextdoor.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border border-indigo-200">
+                    <div class="text-3xl mb-4">💪</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Practice Self-Compassion</h3>
+                    <p class="text-gray-600 text-sm mb-4">Be patient with yourself as you build social skills and connections.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Remember:</strong> Building relationships takes time. Celebrate small progress.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loneliness Assessment -->
+    <section class="py-16 bg-gradient-to-r from-orange-100 to-yellow-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Loneliness Assessment</h2>
+                <p class="text-gray-600 mb-8">Understand your current level of loneliness and get personalized suggestions.</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="loneliness-questions" class="space-y-6">
+                        <div class="question-item">
+                            <p class="text-lg text-gray-700 mb-4">"How often do you feel that you lack companionship?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="1" data-value="1">Never</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="1" data-value="2">Rarely</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="1" data-value="3">Sometimes</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="1" data-value="4">Often</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How often do you feel left out?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="2" data-value="1">Never</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="2" data-value="2">Rarely</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="2" data-value="3">Sometimes</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="2" data-value="4">Often</button>
+                            </div>
+                        </div>
+                        
+                        <div class="question-item hidden">
+                            <p class="text-lg text-gray-700 mb-4">"How often do you feel isolated from others?"</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="3" data-value="1">Never</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="3" data-value="2">Rarely</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="3" data-value="3">Sometimes</button>
+                                <button class="loneliness-btn px-4 py-2 rounded-lg border-2 border-gray-300 hover:border-orange-500 hover:bg-orange-50 transition-colors text-sm" data-question="3" data-value="4">Often</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="loneliness-result" class="hidden mt-8 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-3">Your Loneliness Assessment</h3>
+                        <div id="loneliness-result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Activity Planner -->
+    <section id="tools" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Social Activity Planner</h2>
+                <p class="text-gray-600 mb-8">Get personalized suggestions for activities that can help you meet new people and build connections.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div id="activity-selector" class="text-center">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">What type of activities interest you?</h3>
+                        <p class="text-gray-600 mb-6">Choose your preferences to get personalized activity suggestions.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <button class="activity-type-btn bg-blue-100 hover:bg-blue-200 p-4 rounded-xl transition-colors" data-type="creative">
+                                <div class="text-3xl mb-2">🎨</div>
+                                <div class="font-semibold">Creative Activities</div>
+                                <div class="text-sm text-gray-600">Art, music, writing, crafts</div>
+                            </button>
+                            <button class="activity-type-btn bg-green-100 hover:bg-green-200 p-4 rounded-xl transition-colors" data-type="active">
+                                <div class="text-3xl mb-2">🏃</div>
+                                <div class="font-semibold">Active & Outdoors</div>
+                                <div class="text-sm text-gray-600">Sports, hiking, fitness, nature</div>
+                            </button>
+                            <button class="activity-type-btn bg-purple-100 hover:bg-purple-200 p-4 rounded-xl transition-colors" data-type="learning">
+                                <div class="text-3xl mb-2">📚</div>
+                                <div class="font-semibold">Learning & Growth</div>
+                                <div class="text-sm text-gray-600">Classes, workshops, discussions</div>
+                            </button>
+                            <button class="activity-type-btn bg-yellow-100 hover:bg-yellow-200 p-4 rounded-xl transition-colors" data-type="helping">
+                                <div class="text-3xl mb-2">🤝</div>
+                                <div class="font-semibold">Helping Others</div>
+                                <div class="text-sm text-gray-600">Volunteering, community service</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity-suggestions" class="hidden">
+                        <div class="text-center mb-6">
+                            <div id="suggestion-icon" class="text-4xl mb-2">🎨</div>
+                            <h3 id="suggestion-title" class="text-xl font-semibold text-gray-800 mb-2">Creative Activities</h3>
+                            <p class="text-gray-600">Here are some great ways to meet people through creative pursuits:</p>
+                        </div>
+                        
+                        <div id="activity-list" class="space-y-4 mb-6">
+                            <!-- Activities will be populated here -->
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="try-different" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full font-semibold transition-colors mr-3">
+                                Try Different Category
+                            </button>
+                            <button id="get-started" class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded-full font-semibold transition-colors">
+                                I'm Ready to Start!
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="getting-started" class="hidden text-center">
+                        <div class="text-6xl mb-4">🌟</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">You're Taking the First Step!</h3>
+                        <p class="text-gray-600 mb-6">Remember: Building connections takes time and patience. Start with one activity that feels comfortable and be open to new experiences.</p>
+                        <div class="bg-orange-50 p-4 rounded-lg text-left">
+                            <h4 class="font-semibold text-gray-800 mb-2">Tips for Success:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Show up consistently - relationships build over time</li>
+                                <li>• Be genuinely interested in others</li>
+                                <li>• Don't expect instant friendships - be patient</li>
+                                <li>• Focus on enjoying the activity itself</li>
+                                <li>• Be yourself - authentic connections are the strongest</li>
+                            </ul>
+                        </div>
+                        <button onclick="location.reload()" class="mt-6 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                            Explore More Activities
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connection Building Tips -->
+    <section class="py-16 bg-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Daily Connection Habits</h2>
+                <p class="text-gray-600">Small daily actions that can help reduce loneliness:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">📞</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Reach Out</h3>
+                    <p class="text-sm text-gray-600 text-center">Call or text one person daily</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">😊</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Smile & Greet</h3>
+                    <p class="text-sm text-gray-600 text-center">Make eye contact and smile at strangers</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">🏪</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Be a Regular</h3>
+                    <p class="text-sm text-gray-600 text-center">Visit the same coffee shop or store</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="text-3xl mb-3 text-center">💌</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 text-center">Send Kindness</h3>
+                    <p class="text-sm text-gray-600 text-center">Share encouraging messages online</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-semibold mb-4">You Are Not Alone</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                Loneliness is a temporary feeling, not a permanent state. With patience, self-compassion, and small consistent steps, 
+                you can build the meaningful connections you deserve.
+            </p>
+            <div class="text-4xl mb-4">🌈</div>
+            <p class="text-sm text-gray-400">
+                If loneliness is severely impacting your life, consider reaching out to a mental health professional for additional support.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Loneliness Assessment
+        let currentLonelinessQuestion = 1;
+        let lonelinessAnswers = {};
+        
+        document.querySelectorAll('.loneliness-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const value = parseInt(this.dataset.value);
+                
+                // Store answer
+                lonelinessAnswers[question] = value;
+                
+                // Remove active state from all buttons in this question
+                document.querySelectorAll(`[data-question="${question}"]`).forEach(b => {
+                    b.classList.remove('bg-orange-500', 'text-white', 'border-orange-500');
+                    b.classList.add('border-gray-300');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('bg-orange-500', 'text-white', 'border-orange-500');
+                this.classList.remove('border-gray-300');
+                
+                // Show next question or results
+                setTimeout(() => {
+                    if (currentLonelinessQuestion < 3) {
+                        document.querySelectorAll('.question-item')[currentLonelinessQuestion - 1].classList.add('hidden');
+                        document.querySelectorAll('.question-item')[currentLonelinessQuestion].classList.remove('hidden');
+                        currentLonelinessQuestion++;
+                    } else {
+                        showLonelinessResults();
+                    }
+                }, 500);
+            });
+        });
+
+        function showLonelinessResults() {
+            document.getElementById('loneliness-questions').classList.add('hidden');
+            document.getElementById('loneliness-result').classList.remove('hidden');
+            
+            const scores = Object.values(lonelinessAnswers);
+            const totalScore = scores.reduce((sum, score) => sum + score, 0);
+            
+            let resultClass, resultText, recommendations;
+            
+            if (totalScore <= 6) {
+                resultClass = 'bg-green-50 border-green-200';
+                resultText = 'Low Loneliness Level';
+                recommendations = 'You seem to have good social connections! Continue nurturing your relationships and consider helping others who might be struggling with loneliness.';
+            } else if (totalScore <= 9) {
+                resultClass = 'bg-yellow-50 border-yellow-200';
+                resultText = 'Moderate Loneliness Level';
+                recommendations = 'You experience some loneliness, which is normal. Try implementing the connection strategies above and consider joining new activities or groups.';
+            } else {
+                resultClass = 'bg-red-50 border-red-200';
+                resultText = 'High Loneliness Level';
+                recommendations = 'You may be experiencing significant loneliness. Consider reaching out to a counselor or therapist, and start with small, manageable social activities. Remember, this feeling is temporary and can improve.';
+            }
+            
+            document.getElementById('loneliness-result').className = `mt-8 p-6 rounded-xl border-2 ${resultClass}`;
+            document.getElementById('loneliness-result-content').innerHTML = `
+                <h4 class="text-lg font-semibold mb-2">${resultText}</h4>
+                <p class="text-gray-700">${recommendations}</p>
+            `;
+        }
+
+        // Social Activity Planner
+        const activitySuggestions = {
+            creative: {
+                icon: '🎨',
+                title: 'Creative Activities',
+                activities: [
+                    {
+                        name: 'Art Classes',
+                        description: 'Join painting, pottery, or drawing classes at local studios',
+                        tips: 'Great for beginners - everyone is learning together!'
+                    },
+                    {
+                        name: 'Community Theater',
+                        description: 'Audition for local plays or help with backstage work',
+                        tips: 'Theater groups are very welcoming and social'
+                    },
+                    {
+                        name: 'Writing Groups',
+                        description: 'Join book clubs or creative writing meetups',
+                        tips: 'Share your work and get supportive feedback'
+                    },
+                    {
+                        name: 'Craft Circles',
+                        description: 'Knitting, quilting, or crafting groups at libraries',
+                        tips: 'Relaxing atmosphere perfect for conversation'
+                    }
+                ]
+            },
+            active: {
+                icon: '🏃',
+                title: 'Active & Outdoor Activities',
+                activities: [
+                    {
+                        name: 'Walking Groups',
+                        description: 'Join neighborhood walking or hiking clubs',
+                        tips: 'Low pressure way to meet people while exercising'
+                    },
+                    {
+                        name: 'Recreational Sports',
+                        description: 'Join adult leagues for tennis, volleyball, or softball',
+                        tips: 'Many leagues welcome beginners and focus on fun'
+                    },
+                    {
+                        name: 'Fitness Classes',
+                        description: 'Try yoga, dance, or group fitness at gyms',
+                        tips: 'Arrive early to chat with other participants'
+                    },
+                    {
+                        name: 'Gardening Clubs',
+                        description: 'Community gardens or gardening societies',
+                        tips: 'Share knowledge and harvest together'
+                    }
+                ]
+            },
+            learning: {
+                icon: '📚',
+                title: 'Learning & Growth Activities',
+                activities: [
+                    {
+                        name: 'Language Exchange',
+                        description: 'Practice languages with native speakers',
+                        tips: 'Help each other learn - natural conversation starter'
+                    },
+                    {
+                        name: 'Book Clubs',
+                        description: 'Join discussions at libraries or bookstores',
+                        tips: 'Built-in conversation topic every meeting'
+                    },
+                    {
+                        name: 'Cooking Classes',
+                        description: 'Learn new cuisines with other food lovers',
+                        tips: 'Share meals together after cooking'
+                    },
+                    {
+                        name: 'Lecture Series',
+                        description: 'Attend talks at museums, libraries, or universities',
+                        tips: 'Chat with others during breaks about the topic'
+                    }
+                ]
+            },
+            helping: {
+                icon: '🤝',
+                title: 'Helping Others Activities',
+                activities: [
+                    {
+                        name: 'Food Banks',
+                        description: 'Volunteer at local food pantries or soup kitchens',
+                        tips: 'Work alongside regular volunteers who become friends'
+                    },
+                    {
+                        name: 'Animal Shelters',
+                        description: 'Help care for animals needing homes',
+                        tips: 'Bond with other animal lovers over shared passion'
+                    },
+                    {
+                        name: 'Mentoring',
+                        description: 'Tutor students or mentor young professionals',
+                        tips: 'Meaningful connections through helping others grow'
+                    },
+                    {
+                        name: 'Environmental Groups',
+                        description: 'Join cleanup efforts or conservation projects',
+                        tips: 'Work toward common goals with like-minded people'
+                    }
+                ]
+            }
+        };
+
+        document.querySelectorAll('.activity-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.dataset.type;
+                showActivitySuggestions(type);
+            });
+        });
+
+        document.getElementById('try-different').addEventListener('click', function() {
+            document.getElementById('activity-suggestions').classList.add('hidden');
+            document.getElementById('activity-selector').classList.remove('hidden');
+        });
+
+        document.getElementById('get-started').addEventListener('click', function() {
+            document.getElementById('activity-suggestions').classList.add('hidden');
+            document.getElementById('getting-started').classList.remove('hidden');
+        });
+
+        function showActivitySuggestions(type) {
+            const suggestions = activitySuggestions[type];
+            
+            document.getElementById('activity-selector').classList.add('hidden');
+            document.getElementById('activity-suggestions').classList.remove('hidden');
+            
+            document.getElementById('suggestion-icon').textContent = suggestions.icon;
+            document.getElementById('suggestion-title').textContent = suggestions.title;
+            
+            const activityList = document.getElementById('activity-list');
+            activityList.innerHTML = '';
+            
+            suggestions.activities.forEach(activity => {
+                const activityDiv = document.createElement('div');
+                activityDiv.className = 'bg-gray-50 p-4 rounded-lg';
+                activityDiv.innerHTML = `
+                    <h4 class="font-semibold text-gray-800 mb-2">${activity.name}</h4>
+                    <p class="text-gray-600 text-sm mb-2">${activity.description}</p>
+                    <p class="text-blue-600 text-xs"><strong>Tip:</strong> ${activity.tips}</p>
+                `;
+                activityList.appendChild(activityDiv);
+            });
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe strategy cards for animation
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fa078e65350e0c',t:'MTc1Nzk1OTI4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

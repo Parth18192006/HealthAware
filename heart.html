@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heart Disease Prevention — Credible Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'ui-sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef5ff',
+              100: '#d7e6ff',
+              200: '#b5ceff',
+              300: '#88b0ff',
+              400: '#5b90f0',
+              500: '#3470e0',
+              600: '#2456b8',
+              700: '#1c448f',
+              800: '#16356f',
+              900: '#112850'
+            },
+            accent: {
+              50: '#fff1f2',
+              200: '#fecdd3',
+              400: '#fb7185',
+              600: '#e11d48'
+            },
+            slatex: {
+              700: '#334155',
+              800: '#1f2937',
+              900: '#0f172a'
+            }
+          },
+          boxShadow: { soft: '0 14px 44px -18px rgba(17,40,80,.45)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .focus-ring:focus-visible { outline: 3px solid rgba(52,112,224,.55); outline-offset: 2px; border-radius: .75rem; }
+    .no-select { -webkit-tap-highlight-color: transparent; user-select: none; }
+    @media print {
+      #actionsBar, header { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      section { break-inside: avoid; }
+      a { color: #000 !important; text-decoration: underline; }
+      .card { border-color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-brand-900 via-brand-800 to-brand-900 text-white min-h-screen">
+  <!-- Decorative orbs -->
+  <div aria-hidden="true" class="pointer-events-none fixed -top-24 -left-28 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -bottom-28 -right-24 w-[28rem] h-[28rem] bg-brand-400/10 rounded-full blur-3xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-brand-900/75 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Heart + stethoscope emblem -->
+        <svg viewBox="0 0 64 64" class="w-8 h-8">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#fb7185"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 56s-16-9-23-20S8 12 21 12c7 0 11 6 11 6s4-6 11-6c13 0 19 14 12 24S32 56 32 56z" fill="url(#heartGrad)"/>
+          <path d="M42 20c-6 0-10 4-10 9 0 10 14 5 14 12 0 2-1 3-2 4" fill="none" stroke="#b5ceff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="font-extrabold tracking-tight text-white text-lg">Heart Disease Prevention — Scientific Guide</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="printBtn" class="no-select focus-ring bg-white text-brand-900 font-semibold px-3 py-2 rounded-lg hover:bg-brand-100 active:scale-[.98] transition">Print</button>
+        <button id="shareBtn" class="no-select focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Share</button>
+        <button id="menuBtn" class="md:hidden focus-ring p-2 rounded-lg hover:bg-white/10" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/10">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-white/10">Overview</a>
+        <a href="#causes" class="px-3 py-2 rounded-lg hover:bg-white/10">Causes</a>
+        <a href="#symptoms" class="px-3 py-2 rounded-lg hover:bg-white/10">Symptoms</a>
+        <a href="#prevention" class="px-3 py-2 rounded-lg hover:bg-white/10">Prevention Tips</a>
+        <a href="#bmi" class="px-3 py-2 rounded-lg hover:bg-white/10">BMI Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="about" class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal show">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          The #1 Killer Can Be Prevented
+        </h1>
+        <p class="mt-4 text-white/90">
+          Heart disease remains the leading cause of death worldwide. Evidence shows that better nutrition, regular activity, not smoking, and routine checkups dramatically reduce risk. Learn the causes, spot symptoms early, and take proven steps to protect your heart.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#prevention" class="no-select focus-ring inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-semibold px-5 py-3 rounded-xl shadow-soft active:scale-[.98] transition">
+            View Prevention Tips
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M12.293 5.293a1 1 0 011.414 0L18 9.586a2 2 0 010 2.828l-4.293 4.293a1 1 0 01-1.414-1.414L14.586 12H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z"/></svg>
+          </a>
+          <span class="text-xs text-white/70">Educational content — follow local clinical guidance.</span>
+        </div>
+      </div>
+
+      <!-- Illustration: Stethoscope over heart (SVG) -->
+      <div class="reveal">
+        <div class="relative w-full h-80 md:h-[26rem] rounded-3xl bg-gradient-to-tr from-brand-700/60 to-brand-800/60 border border-white/10 shadow-soft overflow-hidden">
+          <!-- Subtle grid -->
+          <svg class="absolute inset-0 opacity-15" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="white" stroke-width=".5"/></pattern></defs>
+            <rect width="100%" height="100%" fill="url(#grid)"/>
+          </svg>
+          <!-- Composition -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 360 260" class="w-[92%] h-auto">
+              <defs>
+                <linearGradient id="hfill" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#fb7185"/>
+                  <stop offset="100%" stop-color="#e11d48"/>
+                </linearGradient>
+              </defs>
+              <!-- Heart -->
+              <path d="M180 210s-62-35-89-78c-27-43 5-88 39-88 25 0 39 22 39 22s14-22 39-22c34 0 66 45 39 88-27 43-89 78-89 78z" fill="url(#hfill)" opacity=".95"/>
+              <!-- Stethoscope tubing -->
+              <path d="M230 70c-10 0-18 8-18 18 0 18 26 12 26 28 0 5-3 9-7 12" stroke="#b5ceff" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M150 60c-18 0-32 14-32 32v12c0 10-8 18-18 18s-18-8-18-18" stroke="#88b0ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <!-- Earpieces -->
+              <circle cx="230" cy="70" r="10" fill="#b5ceff"/>
+              <circle cx="82" cy="104" r="8" fill="#b5ceff"/>
+              <!-- Diaphragm -->
+              <circle cx="265" cy="145" r="22" fill="#eef5ff" stroke="#88b0ff" stroke-width="4"/>
+              <circle cx="265" cy="145" r="10" fill="#88b0ff"/>
+            </svg>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 text-sm text-white/80">
+            Prevention works: blood pressure control, lipid management, healthy lifestyle.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infographic strip -->
+  <section class="max-w-6xl mx-auto px-4 pb-8">
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Risk distribution (donut) -->
+      <div class="reveal show card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h3 class="font-bold text-lg mb-2">Key Modifiable Risks</h3>
+        <div class="flex items-center gap-4">
+          <svg viewBox="0 0 120 120" class="w-28 h-28">
+            <circle cx="60" cy="60" r="44" stroke="#1e3a8a" stroke-width="16" fill="none" opacity=".35"/>
+            <circle cx="60" cy="60" r="44" stroke="#fb7185" stroke-width="16" fill="none" stroke-dasharray="276" stroke-dashoffset="80" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="44" stroke="#34d399" stroke-width="16" fill="none" stroke-dasharray="276" stroke-dashoffset="200" stroke-linecap="round"/>
+          </svg>
+          <ul class="text-white/90 text-sm">
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#fb7185] mr-2"></span>Smoking</li>
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#34d399] mr-2"></span>Diet & inactivity</li>
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#1e3a8a] mr-2"></span>Other</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Blood pressure gauge -->
+      <div class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h3 class="font-bold text-lg mb-2">Know Your Numbers</h3>
+        <div class="flex items-center justify-center">
+          <svg viewBox="0 0 160 90" class="w-48 h-28">
+            <path d="M10 80a70 70 0 0 1 140 0" fill="none" stroke="#1c448f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M10 80a70 70 0 0 1 70-70" fill="none" stroke="#fb7185" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="6" fill="#eef5ff" stroke="#88b0ff" stroke-width="3"/>
+            <line x1="80" y1="80" x2="120" y2="40" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="text-white/80 text-sm mt-2">Track blood pressure, LDL, and glucose with regular checkups.</p>
+      </div>
+      <!-- Activity icon -->
+      <div class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <h3 class="font-bold text-lg mb-2">150+ Minutes Weekly</h3>
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <circle cx="26" cy="12" r="6" fill="#b5ceff"/>
+            <path d="M26 20l-6 10 8 6-4 12m12-18l8-6 10 12" stroke="#88b0ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p class="text-white/80 text-sm">Aim for moderate activity most days plus strength training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Causes -->
+  <section id="causes" class="max-w-6xl mx-auto px-4 pb-8">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Causes</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🫀</span>
+          <h3 class="font-bold text-xl">High cholesterol</h3>
+        </header>
+        <p class="text-white/90">Excess LDL promotes plaque buildup in arteries and raises cardiovascular risk.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🚬</span>
+          <h3 class="font-bold text-xl">Smoking</h3>
+        </header>
+        <p class="text-white/90">Tobacco damages vessel lining, elevates blood pressure, and accelerates atherosclerosis.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🪑</span>
+          <h3 class="font-bold text-xl">Sedentary lifestyle</h3>
+        </header>
+        <p class="text-white/90">Low activity is linked to higher blood pressure, weight gain, and metabolic risk.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Symptoms -->
+  <section id="symptoms" class="max-w-6xl mx-auto px-4 pb-8">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Symptoms</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">💢</span>
+          <h3 class="font-bold text-xl">Chest discomfort</h3>
+        </header>
+        <p class="text-white/90">Pressure, tightness, or pain in the chest, often with exertion.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">😮‍💨</span>
+          <h3 class="font-bold text-xl">Shortness of breath</h3>
+        </header>
+        <p class="text-white/90">Breathlessness with activity or at rest can signal heart strain.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🫨</span>
+          <h3 class="font-bold text-xl">Dizziness or fainting</h3>
+        </header>
+        <p class="text-white/90">Reduced blood flow may cause lightheadedness or syncope.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🫳</span>
+          <h3 class="font-bold text-xl">Arm, jaw, or back pain</h3>
+        </header>
+        <p class="text-white/90">Pain can radiate beyond the chest, especially during a heart attack.</p>
+      </article>
+    </div>
+    <p class="mt-3 text-white/70 text-sm">If you suspect a heart attack, seek emergency care immediately.</p>
+  </section>
+
+  <!-- Prevention Tips -->
+  <section id="prevention" class="max-w-6xl mx-auto px-4 pb-10">
+    <h2 class="reveal show text-3xl font-extrabold mb-4">Prevention Tips</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🥗</span>
+          <h3 class="font-bold text-xl">Heart-healthy diet</h3>
+        </header>
+        <p class="text-white/90">Emphasize vegetables, fruits, whole grains, legumes, nuts, and healthy fats; limit trans fats, added sugars, and excess sodium.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🏃</span>
+          <h3 class="font-bold text-xl">Regular exercise</h3>
+        </header>
+        <p class="text-white/90">Target 150–300 minutes of moderate activity weekly plus strength training on 2+ days.</p>
+      </article>
+      <article class="reveal card rounded-2xl bg-white/10 border border-white/10 p-5">
+        <header class="flex items-center gap-3 mb-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10">🩺</span>
+          <h3 class="font-bold text-xl">Routine checkups</h3>
+        </header>
+        <p class="text-white/90">Screen blood pressure, lipids, and glucose. Discuss statins, antihypertensives, and cessation support when appropriate.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BMI Calculator -->
+  <section id="bmi" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="reveal show rounded-2xl bg-white/10 border border-white/10 p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h2 class="text-2xl font-extrabold">BMI Calculator</h2>
+        <div class="text-white/70 text-sm">Body Mass Index is a screening tool — interpret with clinical advice.</div>
+      </div>
+
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-brand-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Height</label>
+          <div class="flex gap-2">
+            <input id="heightInput" type="number" step="0.1" placeholder="e.g., 170" class="w-full bg-brand-900/40 text-white placeholder-white/60 border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <select id="heightUnit" class="bg-brand-900/40 text-white border border-white/15 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-brand-400">
+              <option value="cm">cm</option>
+              <option value="m">m</option>
+              <option value="in">in</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-brand-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Weight</label>
+          <div class="flex gap-2">
+            <input id="weightInput" type="number" step="0.1" placeholder="e.g., 70" class="w-full bg-brand-900/40 text-white placeholder-white/60 border border-white/15 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            <select id="weightUnit" class="bg-brand-900/40 text-white border border-white/15 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-brand-400">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-brand-900/40 border border-white/10 p-4">
+          <label class="block text-sm text-white/80 mb-1">Action</label>
+          <div class="flex gap-2">
+            <button id="calcBtn" class="no-select focus-ring bg-white text-brand-900 font-semibold px-4 py-2 rounded-lg hover:bg-brand-100 active:scale-[.98] transition">Calculate BMI</button>
+            <button id="resetBtn" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+          <h3 class="font-bold text-xl mb-2">Your Results</h3>
+          <div class="flex items-end gap-3">
+            <div class="text-4xl font-extrabold" id="bmiValue">—</div>
+            <div class="text-white/80" id="bmiCategory"></div>
+          </div>
+          <p class="text-white/70 text-sm mt-2">Note: BMI does not directly measure body fat and may be less accurate in certain populations.</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+          <h3 class="font-bold text-xl mb-3">Reference Range</h3>
+          <ul class="space-y-1 text-white/90">
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#34d399] mr-2"></span>18.5–24.9: Healthy range</li>
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#fbbf24] mr-2"></span>25.0–29.9: Overweight</li>
+            <li><span class="inline-block w-2 h-2 rounded-full bg-[#f87171] mr-2"></span>30.0+: Obesity</li>
+          </ul>
+          <!-- Simple horizontal scale -->
+          <svg viewBox="0 0 300 20" class="w-full h-6 mt-3">
+            <rect x="0" y="2" width="300" height="16" rx="8" fill="#0b1d3b"/>
+            <rect x="0" y="2" width="120" height="16" rx="8" fill="#065f46"/>
+            <rect x="120" y="2" width="60" height="16" fill="#92400e"/>
+            <rect x="180" y="2" width="120" height="16" rx="8" fill="#7f1d1d"/>
+            <polygon id="indicator" points="0,0 6,0 3,8" fill="#b5ceff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-white/80">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p>Based on widely accepted preventive cardiology principles. For personalized care, consult your clinician.</p>
+        <div class="flex items-center gap-2">
+          <button id="backToTop" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Back to top</button>
+          <button id="copySectionLink" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Copy section link</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating actions -->
+  <div id="actionsBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+    <div class="flex items-center gap-2 bg-brand-900/85 border border-white/10 rounded-2xl px-3 py-2 shadow-soft">
+      <a href="#prevention" class="focus-ring bg-brand-500 hover:bg-brand-400 text-white font-semibold px-3 py-2 rounded-lg transition">Prevention</a>
+      <a href="#bmi" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">BMI</a>
+      <button id="printBtn2" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">Print</button>
+      <button id="shareBtn2" class="focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition text-white">Share</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    document.getElementById('menuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    // Print
+    const printAll = () => window.print();
+    document.getElementById('printBtn')?.addEventListener('click', printAll);
+    document.getElementById('printBtn2')?.addEventListener('click', printAll);
+
+    // Share
+    function copyUrl(msg='Link copied to clipboard') {
+      const url = location.href;
+      navigator.clipboard.writeText(url).then(() => toast(msg)).catch(() => alert('Link: ' + url));
+    }
+    document.getElementById('shareBtn')?.addEventListener('click', () => copyUrl());
+    document.getElementById('shareBtn2')?.addEventListener('click', () => copyUrl());
+
+    // Back to top
+    document.getElementById('backToTop')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Copy section link (closest to top)
+    document.getElementById('copySectionLink')?.addEventListener('click', async () => {
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      let topSection = sections[0]?.id || 'about';
+      let min = Infinity;
+      sections.forEach(s => {
+        const rect = s.getBoundingClientRect();
+        const distance = Math.abs(rect.top);
+        if (distance < min) { min = distance; topSection = s.id; }
+      });
+      const url = location.origin + location.pathname + '#' + topSection;
+      try { await navigator.clipboard.writeText(url); toast('Section link copied'); }
+      catch { alert('Link: ' + url); }
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // BMI calculator
+    const heightInput = document.getElementById('heightInput');
+    const weightInput = document.getElementById('weightInput');
+    const heightUnit  = document.getElementById('heightUnit');
+    const weightUnit  = document.getElementById('weightUnit');
+    const bmiValueEl  = document.getElementById('bmiValue');
+    const bmiCatEl    = document.getElementById('bmiCategory');
+    const indicator   = document.getElementById('indicator');
+
+    function toMeters(value, unit) {
+      const v = parseFloat(value);
+      if (isNaN(v) || v <= 0) return null;
+      if (unit === 'cm') return v / 100;
+      if (unit === 'm')  return v;
+      if (unit === 'in') return v * 0.0254;
+      return null;
+    }
+    function toKilograms(value, unit) {
+      const v = parseFloat(value);
+      if (isNaN(v) || v <= 0) return null;
+      if (unit === 'kg') return v;
+      if (unit === 'lb') return v * 0.45359237;
+      return null;
+    }
+    function bmiCategory(bmi) {
+      if (bmi < 18.5) return { label: 'Underweight', color: '#60a5fa' };
+      if (bmi < 25)   return { label: 'Healthy range', color: '#34d399' };
+      if (bmi < 30)   return { label: 'Overweight', color: '#f59e0b' };
+      return { label: 'Obesity', color: '#ef4444' };
+    }
+    function updateIndicator(bmi) {
+      // Scale: 15 -> x≈0, 40 -> x≈300 (clamped)
+      const min = 15, max = 40;
+      const clamped = Math.max(min, Math.min(max, bmi));
+      const x = ((clamped - min) / (max - min)) * 300;
+      indicator.setAttribute('points', `${x-3},0 ${x+3},0 ${x},8`);
+    }
+    function calculateBMI() {
+      const m = toMeters(heightInput.value, heightUnit.value);
+      const kg = toKilograms(weightInput.value, weightUnit.value);
+      if (!m || !kg) {
+        bmiValueEl.textContent = '—';
+        bmiCatEl.textContent = '';
+        return;
+      }
+      const bmi = kg / (m * m);
+      const rounded = Math.round(bmi * 10) / 10;
+      const cat = bmiCategory(rounded);
+      bmiValueEl.textContent = String(rounded);
+      bmiCatEl.textContent = `• ${cat.label}`;
+      bmiCatEl.style.color = cat.color;
+      updateIndicator(rounded);
+      toast(`BMI: ${rounded} (${cat.label})`);
+    }
+    document.getElementById('calcBtn')?.addEventListener('click', calculateBMI);
+    document.getElementById('resetBtn')?.addEventListener('click', () => {
+      heightInput.value = '';
+      weightInput.value = '';
+      bmiValueEl.textContent = '—';
+      bmiCatEl.textContent = '';
+      indicator.setAttribute('points', `0,0 6,0 3,8`);
+    });
+
+    // Toast
+    function toast(message) {
+      let t = document.getElementById('toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-white text-brand-900 px-4 py-2 rounded-xl shadow-soft';
+        document.body.appendChild(t);
+      }
+      t.textContent = message;
+      t.style.opacity = '0';
+      t.style.transition = 'opacity .2s ease, transform .2s ease';
+      t.style.transform = 'translate(-50%, 6px)';
+      requestAnimationFrame(() => {
+        t.style.opacity = '1';
+        t.style.transform = 'translate(-50%, 0)';
+      });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translate(-50%, 6px)';
+      }, 1800);
+    }
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8be8705716f00',t:'MTc1NzYxMDI2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

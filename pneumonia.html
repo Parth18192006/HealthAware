@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneumonia Awareness Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --blue:#1e3a8a;      /* Page 1 */
+    --aqua:#0ea5e9;      /* Page 2 */
+    --green:#16a34a;     /* Page 2 */
+    --soothe:#0c4a6e;    /* Page 3 */
+    --alert:#b91c1c;     /* Page 4 */
+  }
+  body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+  /* Animated droplet background for hero */
+  .droplets{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none;
+    background: radial-gradient(1200px 600px at 120% -10%, rgba(59,130,246,0.15), transparent 60%) ,
+                radial-gradient(900px 500px at -20% 120%, rgba(14,165,233,0.18), transparent 60%);
+  }
+  .drop{
+    position:absolute; width:10px; height:10px; border-radius:50%;
+    background: rgba(255,255,255,0.7); box-shadow:0 0 10px rgba(255,255,255,0.5);
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    from{ transform: translateY(-120%); opacity: 0.9;}
+    to{ transform: translateY(120vh); opacity: 0; }
+  }
+  /* Soft card shadow */
+  .card{ box-shadow: 0 10px 30px rgba(2,6,23,0.10); }
+
+  /* Simple pulse animation */
+  @keyframes pulseSoft {
+    0%,100%{ transform: scale(1); opacity:1;}
+    50%{ transform: scale(1.03); opacity:0.95;}
+  }
+
+  /* Game canvas container */
+  .game-canvas{ touch-action: manipulation; }
+
+  /* Tooltip style */
+  .tip{ position:absolute; background:#0b1020; color:white; font-size:12px; padding:6px 8px; border-radius:8px; white-space:nowrap; transform:translate(-50%,-120%); pointer-events:none }
+
+  /* Page theme helpers */
+  .theme-1{ background: linear-gradient(180deg, #0b1b4d, #0b1b4d 40%, #0a234f 100%); }
+  .theme-2{ background: linear-gradient(180deg, #052a36, #083449 40%, #0a3d4e 100%); }
+  .theme-3{ background: linear-gradient(180deg, #062235, #09344d 40%, #0a3b55 100%); }
+  .theme-4{ background: linear-gradient(180deg, #2b0b0b, #3a0e0e 40%, #4a1111 100%); }
+
+  /* Accessible focus ring improvement */
+  .focus-outline:focus{ outline: 3px solid rgba(255,255,255,0.6); outline-offset: 2px; }
+
+  /* Contagion game visuals */
+  .person{ border-radius:9999px; position:absolute; transition: transform 0.1s linear; }
+  .mask-zone{ position:absolute; border:2px dashed rgba(255,255,255,0.7); border-radius:9999px; pointer-events:none; }
+</style>
+</head>
+<body class="min-h-screen text-slate-100 bg-slate-950">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 grid place-items-center">
+          <!-- Simple lung SVG icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" class="text-white"><path fill="currentColor" d="M10 3v8.1l-2.6-2.6L6 9.9L10 14v7h2v-7l4-4.1l-1.4-1.4L12 11.1V3h-2Z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-sky-300">Pneumonia Awareness Hub</p>
+          <h1 class="text-lg font-extrabold">Pneumonia Can Be Prevented. Act Early.</h1>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2">
+        <button data-nav="page1" class="nav-btn px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 focus-outline">Understanding</button>
+        <button data-nav="page2" class="nav-btn px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 focus-outline">Prevention</button>
+        <button data-nav="page3" class="nav-btn px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 focus-outline">Treatment</button>
+        <button data-nav="page4" class="nav-btn px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 focus-outline">High-Risk</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="droplets" id="dropletField"></div>
+    <div class="mx-auto max-w-7xl px-4 py-10 grid md:grid-cols-2 gap-8 items-center">
+      <!-- Animated Lungs SVG -->
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-3xl bg-blue-600/20 blur-2xl"></div>
+        <div class="relative p-6 rounded-3xl bg-slate-900/60 border border-white/10 card">
+          <svg id="heroLungs" viewBox="0 0 260 200" class="w-full h-auto">
+            <!-- Trachea -->
+            <rect x="120" y="10" width="20" height="50" rx="8" fill="#60a5fa"/>
+            <!-- Lungs -->
+            <g id="heroLeft" class="transition-all">
+              <path d="M120,60 C60,60 40,110 50,160 C60,200 120,180 120,140 Z" fill="#93c5fd"/>
+            </g>
+            <g id="heroRight" class="transition-all">
+              <path d="M140,60 C200,60 220,110 210,160 C200,200 140,180 140,140 Z" fill="#93c5fd"/>
+            </g>
+            <!-- Infection shimmer -->
+            <g id="heroInfection" opacity="0">
+              <circle cx="95" cy="120" r="10" fill="#ef4444">
+                <animate attributeName="r" from="8" to="14" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="165" cy="120" r="10" fill="#ef4444">
+                <animate attributeName="r" from="8" to="14" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.2s" repeatCount="indefinite" />
+              </circle>
+            </g>
+          </svg>
+          <p class="text-slate-300 text-sm">Tip: Hover to see how inflamed areas can flare up, and calm down with prevention.</p>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">Understand, Prevent, and Recover with interactive tools.</h2>
+        <p class="text-slate-300">Explore four pages of games, simulations, and checklists designed to help you spot symptoms early, reduce risk, and know when to seek help.</p>
+        <div class="flex flex-wrap gap-3">
+          <button data-nav="page1" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 focus-outline">Start Learning</button>
+          <button data-nav="page2" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 focus-outline">Prevent Now</button>
+          <button id="downloadAll" class="px-4 py-2 rounded-xl border border-white/20 hover:border-white/40 focus-outline">Download Guides</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> No sign-in required</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Private to you</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Educational only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT: PAGES -->
+  <main class="mx-auto max-w-7xl px-4 pb-20">
+    <!-- PAGE 1: Understanding Pneumonia -->
+    <section id="page1" class="theme-1 rounded-3xl p-6 md:p-8 mt-8 border border-white/10">
+      <header class="mb-6">
+        <h3 class="text-2xl font-extrabold">Page 1 – Understanding Pneumonia</h3>
+        <p class="text-slate-300">What it is, how it spreads, and what to watch for.</p>
+      </header>
+
+      <!-- Sections grid -->
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- What is Pneumonia + Animated Lungs Explorer -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">What is Pneumonia?</h4>
+          <p class="text-slate-300 mb-4">An infection that inflames air sacs in one or both lungs. The air sacs may fill with fluid or pus, causing cough, fever, and breathing difficulty.</p>
+          <div class="relative">
+            <svg id="explorerLungs" viewBox="0 0 260 200" class="w-full h-auto">
+              <defs>
+                <radialGradient id="healthy" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                </radialGradient>
+                <radialGradient id="infected" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#fb7185" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0.9"/>
+                </radialGradient>
+              </defs>
+              <rect x="120" y="10" width="20" height="50" rx="8" fill="#60a5fa"/>
+              <g id="leftLobe" data-state="healthy" class="cursor-pointer">
+                <path d="M120,60 C60,60 40,110 50,160 C60,200 120,180 120,140 Z" fill="url(#healthy)"/>
+              </g>
+              <g id="rightLobe" data-state="healthy" class="cursor-pointer">
+                <path d="M140,60 C200,60 220,110 210,160 C200,200 140,180 140,140 Z" fill="url(#healthy)"/>
+              </g>
+            </svg>
+            <div class="mt-3 text-sm text-slate-300">Click left/right lung to toggle infected vs healthy. Use to visualize progression and recovery.</div>
+          </div>
+        </div>
+
+        <!-- Causes & Types -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Causes & Types</h4>
+          <div class="grid grid-cols-3 gap-4">
+            <button class="causeBtn group rounded-2xl p-4 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-300/20">
+              <div class="w-12 h-12 mx-auto rounded-xl bg-blue-500 grid place-items-center text-white">
+                <!-- Bacteria icon -->
+                <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a6 6 0 0 1 6 6v2h2v4h-2v2a6 6 0 0 1-12 0v-2H4V10h2V8a6 6 0 0 1 6-6Zm0 2a4 4 0 0 0-4 4v2h8V8a4 4 0 0 0-4-4Z"/></svg>
+              </div>
+              <p class="mt-2 font-semibold text-center">Bacterial</p>
+            </button>
+            <button class="causeBtn group rounded-2xl p-4 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-300/20">
+              <div class="w-12 h-12 mx-auto rounded-xl bg-sky-500 grid place-items-center text-white">
+                <!-- Virus icon -->
+                <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2l1.5 3l3 1.5L13.5 8L12 11l-1.5-3L7.5 6.5L11 5zM4 13l3-1.5l3 1.5l-3 1.5zM14 13l3-1.5l3 1.5l-3 1.5zM9 19l1.5-3L12 14l1.5 2l1.5 3l-3 1.5z"/></svg>
+              </div>
+              <p class="mt-2 font-semibold text-center">Viral</p>
+            </button>
+            <button class="causeBtn group rounded-2xl p-4 bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-300/20">
+              <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-500 grid place-items-center text-white">
+                <!-- Fungi icon -->
+                <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C7 2 3 5 3 8c0 2 2 3 4 3h10c2 0 4-1 4-3c0-3-4-6-9-6Zm-2 10v4H8v4h8v-4h-2v-4z"/></svg>
+              </div>
+              <p class="mt-2 font-semibold text-center">Fungal</p>
+            </button>
+          </div>
+          <div id="causeOutput" class="mt-4 text-slate-300 text-sm">Tap a type to learn typical sources and what to do.</div>
+        </div>
+
+        <!-- Symptoms with hover animation -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Symptoms</h4>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="group rounded-2xl p-4 bg-white/5 border border-white/10 hover:bg-white/10 transition relative">
+              <div class="absolute -top-4 -right-4 w-8 h-8 rounded-full bg-rose-500/70 blur"></div>
+              <div class="text-3xl">😷</div>
+              <p class="font-semibold mt-2">Cough</p>
+              <p class="text-slate-300 text-xs">Dry or productive</p>
+              <div class="mt-3 h-2 rounded bg-slate-700 overflow-hidden">
+                <div class="h-full w-0 group-hover:w-full bg-rose-400 transition-all"></div>
+              </div>
+            </div>
+            <div class="group rounded-2xl p-4 bg-white/5 border border-white/10 hover:bg-white/10 transition">
+              <div class="text-3xl">🌡️</div>
+              <p class="font-semibold mt-2">Fever</p>
+              <p class="text-slate-300 text-xs">Often >38°C</p>
+              <div class="mt-3 h-2 rounded bg-slate-700 overflow-hidden">
+                <div class="h-full w-0 group-hover:w-4/5 bg-amber-400 transition-all"></div>
+              </div>
+            </div>
+            <div class="group rounded-2xl p-4 bg-white/5 border border-white/10 hover:bg-white/10 transition">
+              <div class="text-3xl">🫁</div>
+              <p class="font-semibold mt-2">Breathlessness</p>
+              <p class="text-slate-300 text-xs">Shortness of breath</p>
+              <div class="mt-3 h-2 rounded bg-slate-700 overflow-hidden">
+                <div class="h-full w-0 group-hover:w-3/4 bg-sky-400 transition-all"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prevention -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Prevention</h4>
+          <ul class="space-y-2 text-slate-300">
+            <li>• Keep vaccinations up to date (pneumococcal, flu).</li>
+            <li>• Wash hands often and avoid touching face.</li>
+            <li>• Improve air quality; avoid smoking and smoke exposure.</li>
+            <li>• Seek early care for persistent fever or breathing difficulty.</li>
+          </ul>
+          <div class="mt-4 flex gap-3">
+            <a href="#" id="downloadChecklist" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500">Download Prevention Checklist</a>
+            <a href="#" id="downloadVax" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500">Download Vaccine Schedule</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Tools Row -->
+      <div class="grid lg:grid-cols-2 gap-6 mt-6">
+        <!-- Cough Severity Simulator -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-xl">Cough Severity Simulator</h4>
+            <span id="riskBadge" class="text-xs px-2 py-1 rounded bg-slate-800 border border-white/10">Risk: 0%</span>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm">Cough Frequency</label>
+              <input id="coughSlider" type="range" min="0" max="100" value="0" class="w-full">
+            </div>
+            <div>
+              <label class="text-sm">Fever</label>
+              <input id="feverSlider" type="range" min="0" max="100" value="0" class="w-full">
+            </div>
+            <div>
+              <label class="text-sm">Shortness of Breath</label>
+              <input id="breathSlider" type="range" min="0" max="100" value="0" class="w-full">
+            </div>
+            <div class="h-4 rounded bg-slate-800 overflow-hidden">
+              <div id="riskBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all"></div>
+            </div>
+            <p id="riskAdvice" class="text-slate-300 text-sm">Adjust sliders to see your simulated risk and advice.</p>
+          </div>
+        </div>
+
+        <!-- Contagion Spread Game -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card relative">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-xl">Contagion Spread Game</h4>
+            <button id="resetGame" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500">Reset</button>
+          </div>
+          <p class="text-slate-300 text-sm mt-1">Click inside the area to place a “mask zone”. Prevent infection spread for 20 seconds!</p>
+          <div id="gameArea" class="relative game-canvas mt-3 h-56 rounded-2xl bg-slate-800 overflow-hidden border border-white/10"></div>
+          <div class="mt-3 flex items-center justify-between">
+            <div>Time: <span id="gameTime">20</span>s</div>
+            <div>Healthy: <span id="healthyCount">0</span> | Infected: <span id="infectedCount">0</span></div>
+            <div>Score: <span id="gameScore">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptom Self-Checker -->
+      <div class="mt-6 bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+        <h4 class="font-bold text-xl mb-3">Symptom Self-Checker</h4>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="fever"><span>Fever (≥38°C)</span></label>
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="cough"><span>Persistent cough</span></label>
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="breath"><span>Shortness of breath</span></label>
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="chest"><span>Chest pain</span></label>
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="confusion"><span>Confusion/drowsiness</span></label>
+            <label class="flex items-center gap-3"><input type="checkbox" class="symp" value="bluish"><span>Bluish lips/face</span></label>
+            <div class="flex gap-3 pt-2">
+              <button id="checkSymptoms" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500">Check</button>
+              <button id="clearSymptoms" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600">Clear</button>
+            </div>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-4 border border-white/10">
+            <p class="text-sm text-slate-300">Result</p>
+            <p id="symptomResult" class="text-lg font-semibold mt-2">Select symptoms to get advice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Prevention & Vaccination -->
+    <section id="page2" class="theme-2 rounded-3xl p-6 md:p-8 mt-8 border border-white/10 hidden">
+      <header class="mb-6">
+        <h3 class="text-2xl font-extrabold">Page 2 – Prevention & Vaccination</h3>
+        <p class="text-slate-300">Stay protected with smart habits and timely shots.</p>
+      </header>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Vaccination Tracker -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Vaccination Tracker</h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm">Age</label>
+              <input id="ageInput" type="number" min="0" max="120" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10" placeholder="Years">
+            </div>
+            <div>
+              <label class="text-sm">Chronic condition</label>
+              <select id="chronicInput" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3">
+            <p class="text-sm mb-2">Previous vaccines</p>
+            <label class="flex items-center gap-2"><input type="checkbox" class="vax" value="flu"><span>Flu (this season)</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="vax" value="pcv"><span>Pneumococcal (PCV)</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="vax" value="ppsv"><span>Pneumococcal (PPSV23)</span></label>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <button id="calcVax" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500">Get Reminders</button>
+            <button id="downloadVaxPlan" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500">Download Plan</button>
+          </div>
+          <div id="vaxOutput" class="mt-4 text-slate-300 text-sm">Enter your details to see personalized recommendations.</div>
+        </div>
+
+        <!-- Hand Hygiene Game -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-xl">Hand Hygiene Game</h4>
+            <button id="resetHand" class="px-3 py-1 rounded bg-sky-600 hover:bg-sky-500">Reset</button>
+          </div>
+          <p class="text-slate-300 text-sm mt-1">Tap steps in order within 25 seconds. Complete all to score 100.</p>
+          <div class="mt-3 grid grid-cols-3 gap-3" id="handSteps"></div>
+          <div class="mt-3 flex items-center justify-between">
+            <div>Time: <span id="handTime">25</span>s</div>
+            <div>Progress: <span id="handProgress">0/6</span></div>
+            <div>Score: <span id="handScore">0</span></div>
+          </div>
+        </div>
+
+        <!-- Air Quality Simulator -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Air Quality Breathing Simulation</h4>
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="text-sm">Pollution Level</label>
+              <input id="aqiSlider" type="range" min="0" max="500" value="50" class="w-full">
+              <p class="text-sm mt-2">AQI: <span id="aqiNum">50</span></p>
+              <p id="aqiAdvice" class="text-slate-300 text-sm mt-1">Good air quality. Breathe easy.</p>
+            </div>
+            <div class="relative">
+              <svg id="aqiLungs" viewBox="0 0 260 200" class="w-full h-auto">
+                <rect x="120" y="10" width="20" height="50" rx="8" fill="#38bdf8"/>
+                <g id="aqiLeft">
+                  <path d="M120,60 C60,60 40,110 50,160 C60,200 120,180 120,140 Z" fill="#34d399"/>
+                </g>
+                <g id="aqiRight">
+                  <path d="M140,60 C200,60 220,110 210,160 C200,200 140,180 140,140 Z" fill="#34d399"/>
+                </g>
+                <g id="smog" opacity="0.1">
+                  <rect x="0" y="0" width="260" height="200" fill="#1f2937"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prevention Quiz -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Prevention Quiz: Spot the Risk</h4>
+          <div id="quizArea" class="grid md:grid-cols-2 gap-4"></div>
+          <div class="mt-4 flex items-center justify-between">
+            <div>Score: <span id="quizScore">0</span>/4</div>
+            <button id="resetQuiz" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Treatment & Recovery -->
+    <section id="page3" class="theme-3 rounded-3xl p-6 md:p-8 mt-8 border border-white/10 hidden">
+      <header class="mb-6">
+        <h3 class="text-2xl font-extrabold">Page 3 – Treatment & Recovery</h3>
+        <p class="text-slate-300">Know the steps, support recovery, and track progress.</p>
+      </header>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Treatment Timeline Simulator -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Treatment Timeline Simulator</h4>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-sm">Day of symptoms</label>
+              <input id="dayInput" type="number" min="0" max="30" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10" placeholder="e.g., 3">
+            </div>
+            <div>
+              <label class="text-sm">Fever present</label>
+              <select id="tlFever" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="genTimeline" class="w-full px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500">Generate</button>
+            </div>
+          </div>
+          <div id="timelineOut" class="mt-4 text-slate-300 text-sm">Enter details to see expected course, self-care, and red flags.</div>
+        </div>
+
+        <!-- Medication Adherence Game -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-xl">Medication Adherence Game</h4>
+            <button id="resetMed" class="px-3 py-1 rounded bg-cyan-600 hover:bg-cyan-500">Reset</button>
+          </div>
+          <p class="text-slate-300 text-sm mt-1">Drag doses (3/day) onto times. More timely doses = faster recovery.</p>
+          <div class="mt-3">
+            <div id="doseTray" class="flex gap-2 flex-wrap"></div>
+            <div id="timeSlots" class="grid grid-cols-6 gap-2 mt-3"></div>
+            <div class="mt-3">Adherence: <span id="adherencePct">0%</span> | Recovery Speed: <span id="recoverySpeed">Slow</span></div>
+          </div>
+        </div>
+
+        <!-- Oxygen Levels Monitor -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Oxygen Levels Monitor</h4>
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="text-sm">SpO₂</label>
+              <input id="spoSlider" type="range" min="70" max="100" value="96" class="w-full">
+              <p class="text-sm mt-2">Value: <span id="spoNum">96</span>%</p>
+              <p id="spoAdvice" class="text-slate-300 text-sm mt-1">Normal. Keep monitoring.</p>
+            </div>
+            <div class="relative">
+              <svg id="spoLungs" viewBox="0 0 260 200" class="w-full h-auto">
+                <rect x="120" y="10" width="20" height="50" rx="8" fill="#38bdf8"/>
+                <g id="spoLeft">
+                  <path d="M120,60 C60,60 40,110 50,160 C60,200 120,180 120,140 Z" fill="#22d3ee"/>
+                </g>
+                <g id="spoRight">
+                  <path d="M140,60 C200,60 220,110 210,160 C200,200 140,180 140,140 Z" fill="#22d3ee"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recovery Tracker -->
+        <div class="bg-slate-900/60 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Recovery Tracker</h4>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <label class="flex items-center gap-3"><input type="checkbox" class="rec" value="hydration"><span>Hydration (8 cups)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="rec" value="rest"><span>Adequate rest</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="rec" value="meds"><span>Took medications on time</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="rec" value="breathing"><span>Breathing exercises</span></label>
+              <button id="clearRecovery" class="mt-2 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600">Clear</button>
+            </div>
+            <div class="bg-slate-800 rounded-xl p-4 border border-white/10">
+              <svg id="recLungs" viewBox="0 0 260 200" class="w-full h-auto">
+                <rect x="120" y="10" width="20" height="50" rx="8" fill="#38bdf8"/>
+                <g>
+                  <path id="recLeft" d="M120,60 C60,60 40,110 50,160 C60,200 120,180 120,140 Z" fill="#ef4444"/>
+                  <path id="recRight" d="M140,60 C200,60 220,110 210,160 C200,200 140,180 140,140 Z" fill="#ef4444"/>
+                </g>
+              </svg>
+              <p class="text-slate-300 text-sm mt-2">Tick items to watch lungs improve from inflamed (red) to healthy (green).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: High-Risk & Emergency Awareness -->
+    <section id="page4" class="theme-4 rounded-3xl p-6 md:p-8 mt-8 border border-white/10 hidden">
+      <header class="mb-6">
+        <h3 class="text-2xl font-extrabold">Page 4 – High-Risk Groups & Emergency Awareness</h3>
+        <p class="text-slate-300">Know who’s at risk and when to act fast.</p>
+      </header>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Emergency Symptom Checker -->
+        <div class="bg-slate-900/70 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Emergency Symptom Checker</h4>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2"><input type="checkbox" class="emg" value="blue"><span>Bluish lips/face</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="emg" value="confused"><span>Severe confusion</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="emg" value="breath"><span>Severe shortness of breath</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="emg" value="pain"><span>Crushing chest pain</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" class="emg" value="oxygen"><span>SpO₂ ≤ 90% (if known)</span></label>
+          </div>
+          <div class="mt-3 flex gap-3">
+            <button id="checkEmergency" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500">Check Now</button>
+            <button id="downloadEmergency" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500">Download Emergency Guide</button>
+          </div>
+          <div id="emgResult" class="mt-3 text-slate-300 text-sm">Select symptoms and check for instant advice.</div>
+        </div>
+
+        <!-- Risk Factor Simulator -->
+        <div class="bg-slate-900/70 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Risk Factor Simulator</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm">Age</label>
+              <input id="rfAge" type="number" min="0" max="120" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+            </div>
+            <div>
+              <label class="text-sm">Smoker</label>
+              <select id="rfSmoke" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm">Chronic lung/heart disease</label>
+              <select id="rfChronic" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm">Immunocompromised</label>
+              <select id="rfImmune" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-3">
+            <button id="calcRisk" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500">Calculate Risk</button>
+            <div class="px-3 py-1 rounded bg-slate-800 border border-white/10">Risk Score: <span id="riskScore">0</span>/100</div>
+          </div>
+          <p id="riskMsg" class="text-slate-300 text-sm mt-2">Enter details to see your risk band and advice.</p>
+        </div>
+
+        <!-- Hospital Locator Map (Demo) -->
+        <div class="bg-slate-900/70 rounded-2xl p-5 border border-white/10 card">
+          <h4 class="font-bold text-xl mb-3">Hospital Locator Map (Demo)</h4>
+          <p class="text-slate-300 text-sm">Click a region to see a nearby center. This is a demo without live location.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <select id="citySelect" class="px-3 py-2 rounded-lg bg-slate-800 border border-white/10">
+              <option value="north">North City</option>
+              <option value="south">South City</option>
+              <option value="east">East City</option>
+              <option value="west">West City</option>
+            </select>
+            <button id="findHospital" class="px-3 py-2 rounded bg-rose-600 hover:bg-rose-500">Find Nearest</button>
+          </div>
+          <div class="mt-3 relative h-56 rounded-xl border border-white/10 overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900">
+            <!-- Simple SVG regions -->
+            <svg id="map" viewBox="0 0 300 200" class="w-full h-full">
+              <rect x="0" y="0" width="150" height="100" fill="#0ea5e9" opacity="0.3" data-region="north"></rect>
+              <rect x="150" y="0" width="150" height="100" fill="#22c55e" opacity="0.3" data-region="east"></rect>
+              <rect x="0" y="100" width="150" height="100" fill="#eab308" opacity="0.25" data-region="west"></rect>
+              <rect x="150" y="100" width="150" height="100" fill="#ef4444" opacity="0.25" data-region="south"></rect>
+              <!-- demo centers -->
+              <circle cx="60" cy="60" r="6" fill="#fff" data-name="North Med Center"></circle>
+              <circle cx="230" cy="60" r="6" fill="#fff" data-name="East Care Hub"></circle>
+              <circle cx="60" cy="160" r="6" fill="#fff" data-name="West General"></circle>
+              <circle cx="230" cy="160" r="6" fill="#fff" data-name="South Health Clinic"></circle>
+            </svg>
+            <div id="mapTip" class="tip hidden">Center</div>
+          </div>
+          <p id="hospitalOut" class="text-slate-300 text-sm mt-3">Choose a city or click a region to preview a center.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 mt-10">
+    <div class="mx-auto max-w-7xl px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-slate-400 text-sm">Educational resource only. Not a substitute for professional medical advice.</p>
+      <div class="flex gap-3">
+        <button data-nav="page1" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500">Understanding</button>
+        <button data-nav="page2" class="px-3 py-1 rounded bg-sky-600 hover:bg-sky-500">Prevention</button>
+        <button data-nav="page3" class="px-3 py-1 rounded bg-cyan-600 hover:bg-cyan-500">Treatment</button>
+        <button data-nav="page4" class="px-3 py-1 rounded bg-rose-600 hover:bg-rose-500">High-Risk</button>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Utility: make downloadable text file
+  function downloadText(filename, content){
+    const blob = new Blob([content], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove();}, 500);
+  }
+
+  // Navigation between "pages"
+  const pages = ['page1','page2','page3','page4'];
+  function showPage(id){
+    pages.forEach(p=>{
+      const el = document.getElementById(p);
+      if(!el) return;
+      if(p===id){ el.classList.remove('hidden'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      else el.classList.add('hidden');
+    });
+  }
+  document.querySelectorAll('[data-nav]').forEach(btn=>{
+    btn.addEventListener('click', ()=> showPage(btn.getAttribute('data-nav')));
+  });
+
+  // HERO droplet generator
+  const dropletField = document.getElementById('dropletField');
+  function spawnDrops(){
+    dropletField.innerHTML = '';
+    const count = 24;
+    for(let i=0;i<count;i++){
+      const d = document.createElement('div');
+      d.className = 'drop';
+      const size = 6 + Math.random()*10;
+      d.style.width = size+'px'; d.style.height = size+'px';
+      d.style.left = Math.random()*100+'%';
+      d.style.animationDuration = (6 + Math.random()*8)+'s';
+      d.style.animationDelay = (-Math.random()*8)+'s';
+      dropletField.appendChild(d);
+    }
+  }
+  spawnDrops();
+
+  // HERO lungs hover infection shimmer
+  const hero = document.getElementById('heroLungs');
+  const heroInf = document.getElementById('heroInfection');
+  hero.addEventListener('mouseenter', ()=> heroInf.setAttribute('opacity','1'));
+  hero.addEventListener('mouseleave', ()=> heroInf.setAttribute('opacity','0'));
+
+  // Page 1: Lungs Explorer toggle
+  function toggleLobe(g){
+    const state = g.getAttribute('data-state');
+    const path = g.querySelector('path');
+    if(state==='healthy'){
+      path.setAttribute('fill','url(#infected)');
+      g.setAttribute('data-state','infected');
+    }else{
+      path.setAttribute('fill','url(#healthy)');
+      g.setAttribute('data-state','healthy');
+    }
+  }
+  ['leftLobe','rightLobe'].forEach(id=>{
+    const g = document.getElementById(id);
+    g.addEventListener('click', ()=> toggleLobe(g));
+  });
+
+  // Page 1: Causes & Types info
+  const causeInfo = {
+    Bacterial: "Often from Streptococcus pneumoniae. Seek antibiotics promptly as prescribed.",
+    Viral: "Common with influenza/RSV. Supportive care; antivirals in select cases. Vaccination helps.",
+    Fungal: "Rare; risk if immunocompromised. Needs medical evaluation and specific antifungals."
+  };
+  document.querySelectorAll('.causeBtn').forEach((btn, idx)=>{
+    btn.addEventListener('click', ()=>{
+      const keys = Object.keys(causeInfo);
+      const key = keys[idx];
+      document.getElementById('causeOutput').textContent = key+": "+causeInfo[key];
+      btn.classList.add('ring-2','ring-white');
+      setTimeout(()=>btn.classList.remove('ring-2','ring-white'), 800);
+    });
+  });
+
+  // Page 1: Risk Simulator
+  const sliders = ['coughSlider','feverSlider','breathSlider'].map(id=>document.getElementById(id));
+  const riskBar = document.getElementById('riskBar');
+  const riskBadge = document.getElementById('riskBadge');
+  const riskAdvice = document.getElementById('riskAdvice');
+  function updateRisk(){
+    const [c,f,b] = sliders.map(s=>+s.value);
+    let score = Math.round( (c*0.35 + f*0.30 + b*0.35) );
+    riskBar.style.width = score+'%';
+    riskBadge.textContent = 'Risk: '+score+'%';
+    if(score < 30) riskAdvice.textContent = "Low simulated risk. Monitor at home and hydrate.";
+    else if(score < 60) riskAdvice.textContent = "Moderate simulated risk. Reduce exposure and consider consultation.";
+    else riskAdvice.textContent = "High simulated risk. Seek medical advice soon.";
+  }
+  sliders.forEach(s=>s.addEventListener('input', updateRisk));
+  updateRisk();
+
+  // Page 1: Contagion Spread Game
+  const gameArea = document.getElementById('gameArea');
+  const gameTimeEl = document.getElementById('gameTime');
+  const healthyCountEl = document.getElementById('healthyCount');
+  const infectedCountEl = document.getElementById('infectedCount');
+  const gameScoreEl = document.getElementById('gameScore');
+  const resetGameBtn = document.getElementById('resetGame');
+
+  let people=[], maskZones=[], gameTimer=null, gameTime=20, score=0, running=false;
+
+  function initGame(){
+    // cleanup
+    gameArea.innerHTML = '';
+    people = []; maskZones = []; score = 0; gameTime = 20; running=true;
+    gameTimeEl.textContent = gameTime; gameScoreEl.textContent = score;
+    // Add people
+    const w = gameArea.clientWidth, h = gameArea.clientHeight;
+    const n = 18;
+    for(let i=0;i<n;i++){
+      const el = document.createElement('div');
+      el.className = 'person';
+      const size = 10;
+      el.style.width = size+'px'; el.style.height = size+'px';
+      const x = Math.random()*(w-12), y = Math.random()*(h-12);
+      el.style.left = x+'px'; el.style.top = y+'px';
+      const infected = i < 3; // initial infected
+      el.style.background = infected ? '#f43f5e' : '#22c55e';
+      gameArea.appendChild(el);
+      people.push({el, x, y, vx:(Math.random()*1.5+0.2)*(Math.random()<0.5?-1:1), vy:(Math.random()*1.5+0.2)*(Math.random()<0.5?-1:1), infected});
+    }
+    // Timer
+    if(gameTimer) clearInterval(gameTimer);
+    gameTimer = setInterval(()=>{
+      if(!running) return;
+      gameTime--; gameTimeEl.textContent = gameTime;
+      if(gameTime<=0){ running=false; clearInterval(gameTimer); }
+    },1000);
+    // Loop
+    requestAnimationFrame(gameLoop);
+  }
+  function gameLoop(){
+    if(!running){
+      // final score
+      updateCounts();
+      return;
+    }
+    const w = gameArea.clientWidth, h = gameArea.clientHeight;
+    // Move people
+    people.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0 || p.x>w-10) p.vx *= -1;
+      if(p.y<0 || p.y>h-10) p.vy *= -1;
+      p.el.style.left = p.x+'px'; p.el.style.top = p.y+'px';
+    });
+    // Infection spread logic with mask zones
+    for(let i=0;i<people.length;i++){
+      for(let j=i+1;j<people.length;j++){
+        const a=people[i], b=people[j];
+        const dx=a.x-b.x, dy=a.y-b.y, dist=Math.hypot(dx,dy);
+        if(dist<14){
+          // base spread chance
+          let chance = 0.02;
+          // mask zones reduce chance
+          maskZones.forEach(z=>{
+            const inZoneA = Math.hypot(a.x - z.x, a.y - z.y) < z.r;
+            const inZoneB = Math.hypot(b.x - z.x, b.y - z.y) < z.r;
+            if(inZoneA || inZoneB) chance *= 0.2;
+          });
+          if(Math.random()<chance){
+            if(a.infected && !b.infected){ b.infected=true; b.el.style.background='#f43f5e'; }
+            if(b.infected && !a.infected){ a.infected=true; a.el.style.background='#f43f5e'; }
+          }
+        }
+      }
+    }
+    updateCounts();
+    requestAnimationFrame(gameLoop);
+  }
+  function updateCounts(){
+    const infected = people.filter(p=>p.infected).length;
+    const healthy = people.length - infected;
+    healthyCountEl.textContent = healthy;
+    infectedCountEl.textContent = infected;
+    // score: more healthy = higher score
+    score = Math.max(score, healthy*5 + (running?0:50));
+    gameScoreEl.textContent = score;
+  }
+  gameArea.addEventListener('click', (e)=>{
+    if(!running) return;
+    const rect = gameArea.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const r = 40;
+    const z = document.createElement('div');
+    z.className = 'mask-zone';
+    z.style.width = (r*2)+'px'; z.style.height = (r*2)+'px';
+    z.style.left = (x - r)+'px'; z.style.top = (y - r)+'px';
+    gameArea.appendChild(z);
+    maskZones.push({x,y,r,el:z});
+    setTimeout(()=>{ z.remove(); maskZones = maskZones.filter(m=>m.el!==z); }, 4000);
+  });
+  document.getElementById('resetGame').addEventListener('click', initGame);
+  // init when page loads
+  initGame();
+
+  // Page 1: Symptom Self-Checker
+  document.getElementById('checkSymptoms').addEventListener('click', ()=>{
+    const vals = [...document.querySelectorAll('.symp')].filter(c=>c.checked).map(c=>c.value);
+    const severe = vals.includes('bluish') || vals.includes('confusion') || (vals.includes('breath') && vals.includes('fever'));
+    const moderate = vals.includes('fever') || vals.includes('cough') || vals.includes('breath') || vals.includes('chest');
+    const out = document.getElementById('symptomResult');
+    if(severe){
+      out.textContent = "Seek medical attention now. Consider urgent care or ER if symptoms are worsening.";
+      out.className = "text-lg font-semibold mt-2 text-rose-400";
+    }else if(moderate){
+      out.textContent = "Monitor closely and book a medical consultation within 24–48 hours.";
+      out.className = "text-lg font-semibold mt-2 text-amber-300";
+    }else{
+      out.textContent = "Low concern symptoms. Continue prevention and self-care.";
+      out.className = "text-lg font-semibold mt-2 text-emerald-300";
+    }
+  });
+  document.getElementById('clearSymptoms').addEventListener('click', ()=>{
+    document.querySelectorAll('.symp').forEach(c=>c.checked=false);
+    const out = document.getElementById('symptomResult');
+    out.textContent = "Select symptoms to get advice.";
+    out.className = "text-lg font-semibold mt-2";
+  });
+
+  // Downloads (Page 1 and hero)
+  document.getElementById('downloadChecklist').addEventListener('click', (e)=>{
+    e.preventDefault();
+    downloadText("prevention-checklist.txt",
+`Pneumonia Prevention Checklist
+- Get vaccinated (flu, pneumococcal)
+- Wash hands frequently
+- Ventilate rooms; avoid smoke exposure
+- Wear a mask when sick or in crowded spaces
+- Seek care for persistent fever or breathing difficulty`);
+  });
+  document.getElementById('downloadVax').addEventListener('click', (e)=>{
+    e.preventDefault();
+    downloadText("vaccine-schedule.txt",
+`Pneumonia-Related Vaccines
+- Influenza: yearly (all ages)
+- PCV: infants series; adults ≥65 or with risk
+- PPSV23: adults ≥65; earlier if high risk
+Ask your clinician for a personalized plan.`);
+  });
+  document.getElementById('downloadAll').addEventListener('click', ()=>{
+    downloadText("pneumonia-guides.txt",
+`Pneumonia Awareness Hub – Quick Guides
+1) Prevention Checklist
+2) Vaccine Schedule
+3) Emergency Signs
+4) Recovery Daily Tracker
+
+Visit each page for interactive tools.`);
+  });
+
+  // Page 2: Vaccination Tracker
+  function calcVaxPlan(){
+    const age = +document.getElementById('ageInput').value || 0;
+    const chronic = document.getElementById('chronicInput').value === 'yes';
+    const got = new Set([...document.querySelectorAll('.vax')].filter(c=>c.checked).map(c=>c.value));
+    const recs = [];
+    if(age>=6 && !got.has('flu')) recs.push("Get your seasonal flu vaccine.");
+    if(age>=65){
+      if(!got.has('pcv')) recs.push("Pneumococcal PCV: recommended at ≥65.");
+      if(!got.has('ppsv')) recs.push("PPSV23: recommended at ≥65 (timing per local guidance).");
+    } else if(chronic){
+      if(!got.has('pcv')) recs.push("PCV: recommended due to chronic condition.");
+      if(!got.has('ppsv')) recs.push("PPSV23: discuss timing with your clinician.");
+    }
+    const out = document.getElementById('vaxOutput');
+    out.innerHTML = recs.length ? ("Reminders:<br>• "+recs.join("<br>• ")) : "You're up to date based on inputs. Recheck each season.";
+    return recs;
+  }
+  document.getElementById('calcVax').addEventListener('click', calcVaxPlan);
+  document.getElementById('downloadVaxPlan').addEventListener('click', ()=>{
+    const recs = calcVaxPlan();
+    downloadText("vaccination-plan.txt", "Your Vaccination Reminders:\n- " + (recs.length?recs.join("\n- "):"No pending items (based on your inputs)."));
+  });
+
+  // Page 2: Hand Hygiene Game
+  const handStepsData = [
+    "Wet hands","Apply soap","Rub palms","Rub backs","Between fingers","Rinse & dry"
+  ];
+  let handOrder = [], handProgress=0, handTimer=null, handTime=25, handScore=0;
+  const handStepsEl = document.getElementById('handSteps');
+  const handTimeEl = document.getElementById('handTime');
+  const handProgressEl = document.getElementById('handProgress');
+  const handScoreEl = document.getElementById('handScore');
+  function setupHand(){
+    handStepsEl.innerHTML = '';
+    handOrder = [...handStepsData];
+    handProgress = 0; handTime = 25; handScore = 0;
+    handTimeEl.textContent = handTime;
+    handProgressEl.textContent = '0/'+handStepsData.length;
+    handScoreEl.textContent = handScore;
+    clearInterval(handTimer);
+    handTimer = setInterval(()=>{
+      handTime--; handTimeEl.textContent = handTime;
+      if(handTime<=0){ clearInterval(handTimer); }
+    },1000);
+    handOrder.forEach((txt,i)=>{
+      const b = document.createElement('button');
+      b.className = 'rounded-xl p-3 bg-white/5 border border-white/10 hover:bg-white/10 text-left';
+      b.innerHTML = `<span class="block font-semibold">${i+1}. ${txt}</span><span class="text-xs text-slate-300">Tap in order</span>`;
+      b.addEventListener('click', ()=>{
+        if(handTime<=0) return;
+        if(i===handProgress){
+          b.classList.add('bg-emerald-600/30'); handProgress++;
+          handScore += 100/handStepsData.length | 0;
+          handProgressEl.textContent = handProgress+'/'+handStepsData.length;
+          handScoreEl.textContent = handScore;
+          if(handProgress===handStepsData.length) clearInterval(handTimer);
+        }else{
+          b.classList.add('bg-rose-600/30');
+          handScore = Math.max(0, handScore-10); handScoreEl.textContent = handScore;
+        }
+      });
+      handStepsEl.appendChild(b);
+    });
+  }
+  document.getElementById('resetHand').addEventListener('click', setupHand);
+  setupHand();
+
+  // Page 2: Air Quality Simulator
+  const aqiSlider = document.getElementById('aqiSlider');
+  const aqiNum = document.getElementById('aqiNum');
+  const aqiAdvice = document.getElementById('aqiAdvice');
+  const aqiSmog = document.getElementById('smog');
+  function aqiUpdate(){
+    const v = +aqiSlider.value; aqiNum.textContent = v;
+    let msg = "Good air quality. Breathe easy.", colorL="#34d399";
+    if(v>50 && v<=100){ msg="Moderate. Sensitive groups: limit outdoor exertion."; colorL="#f59e0b"; }
+    else if(v>100 && v<=200){ msg="Unhealthy for some. Consider a mask; purify indoor air."; colorL="#f97316"; }
+    else if(v>200){ msg="Unhealthy. Avoid outdoor activity; use filtration."; colorL="#ef4444"; }
+    aqiAdvice.textContent = msg;
+    document.querySelectorAll('#aqiLeft path, #aqiRight path').forEach(p=>p.setAttribute('fill', colorL));
+    aqiSmog.setAttribute('opacity', Math.min(0.85, v/500));
+  }
+  aqiSlider.addEventListener('input', aqiUpdate); aqiUpdate();
+
+  // Page 2: Prevention Quiz
+  const quizData = [
+    {q:"Sharing a water bottle during a cold", risk:true},
+    {q:"Washing hands for 20 seconds", risk:false},
+    {q:"Staying home when sick", risk:false},
+    {q:"Touching face after public transport", risk:true}
+  ];
+  let quizScore=0;
+  function setupQuiz(){
+    quizScore=0; document.getElementById('quizScore').textContent = quizScore;
+    const area = document.getElementById('quizArea');
+    area.innerHTML = '';
+    quizData.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'rounded-xl p-4 bg-white/5 border border-white/10';
+      card.innerHTML = `
+        <p class="font-semibold mb-2">${item.q}</p>
+        <div class="flex gap-2">
+          <button class="px-3 py-1 rounded bg-rose-600 hover:bg-rose-500">High-Risk</button>
+          <button class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500">Safe</button>
+        </div>
+        <p class="mt-2 text-sm text-slate-300"></p>
+      `;
+      const [btnRisk, btnSafe] = card.querySelectorAll('button');
+      const feedback = card.querySelector('p.mt-2');
+      btnRisk.addEventListener('click', ()=>{
+        if(item.risk){ quizScore++; feedback.textContent = "Correct: This increases risk."; feedback.className="mt-2 text-sm text-rose-300";}
+        else{ feedback.textContent = "Not quite. This is actually a good habit."; feedback.className="mt-2 text-sm text-emerald-300";}
+        document.getElementById('quizScore').textContent = quizScore;
+      });
+      btnSafe.addEventListener('click', ()=>{
+        if(!item.risk){ quizScore++; feedback.textContent = "Correct: This reduces risk."; feedback.className="mt-2 text-sm text-emerald-300";}
+        else{ feedback.textContent = "Not quite. That's risky behavior."; feedback.className="mt-2 text-sm text-rose-300";}
+        document.getElementById('quizScore').textContent = quizScore;
+      });
+      area.appendChild(card);
+    });
+  }
+  setupQuiz();
+  document.getElementById('resetQuiz').addEventListener('click', setupQuiz);
+
+  // Page 3: Treatment Timeline
+  document.getElementById('genTimeline').addEventListener('click', ()=>{
+    const day = +document.getElementById('dayInput').value || 0;
+    const fever = document.getElementById('tlFever').value==='yes';
+    const milestones = [];
+    if(day<=1) milestones.push("Start rest, fluids, and fever control.");
+    if(day<=3) milestones.push("If symptoms persist or worsen, seek medical advice.");
+    if(fever) milestones.push("Fever present: consider earlier consultation, especially if high-risk.");
+    if(day>=5) milestones.push("Day 5+: Evaluate recovery. No improvement → medical review.");
+    if(day>=10) milestones.push("Prolonged symptoms: follow-up and possible imaging.");
+    const out = document.getElementById('timelineOut');
+    out.innerHTML = milestones.map((m,i)=>`<div class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-cyan-400"></span><p>${m}</p></div>`).join('') || "Add details for guidance.";
+  });
+
+  // Page 3: Medication Adherence Game (drag & drop)
+  const doseTray = document.getElementById('doseTray');
+  const timeSlots = document.getElementById('timeSlots');
+  const adherencePct = document.getElementById('adherencePct');
+  const recoverySpeed = document.getElementById('recoverySpeed');
+  let doses = [], slots = [];
+  function setupMed(){
+    doseTray.innerHTML = ''; timeSlots.innerHTML=''; doses=[]; slots=[];
+    // create 6 doses
+    for(let i=0;i<6;i++){
+      const d = document.createElement('div');
+      d.className = 'px-3 py-2 rounded-lg bg-cyan-600 cursor-move select-none';
+      d.draggable = true; d.textContent = 'Dose';
+      d.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain','dose'); e.dataTransfer.dropEffect='move'; e.target.classList.add('opacity-70'); });
+      d.addEventListener('dragend', e=>{ e.target.classList.remove('opacity-70'); });
+      doseTray.appendChild(d); doses.push(d);
+    }
+    // create 6 time slots
+    const times = ['6AM','9AM','12PM','3PM','6PM','9PM'];
+    times.forEach(t=>{
+      const slot = document.createElement('div');
+      slot.className = 'h-16 rounded-lg bg-slate-800 border border-white/10 grid place-items-center text-sm';
+      slot.innerHTML = `<span>${t}</span>`;
+      slot.addEventListener('dragover', e=>{ e.preventDefault(); slot.classList.add('bg-slate-700'); });
+      slot.addEventListener('dragleave', ()=> slot.classList.remove('bg-slate-700'));
+      slot.addEventListener('drop', e=>{
+        e.preventDefault(); slot.classList.remove('bg-slate-700');
+        if(slot.querySelector('.px-3')) return; // one dose per slot
+        const d = doses.find(x=>x.parentElement===doseTray);
+        if(d){ slot.appendChild(d); updateAdherence(); }
+      });
+      timeSlots.appendChild(slot); slots.push(slot);
+    });
+    updateAdherence();
+  }
+  function updateAdherence(){
+    const placed = doses.filter(d=>d.parentElement!==doseTray).length;
+    const pct = Math.round((placed / doses.length)*100);
+    adherencePct.textContent = pct+'%';
+    recoverySpeed.textContent = pct>=80 ? 'Fast' : (pct>=40 ? 'Moderate' : 'Slow');
+  }
+  document.getElementById('resetMed').addEventListener('click', setupMed);
+  setupMed();
+
+  // Page 3: Oxygen Monitor
+  const spoSlider = document.getElementById('spoSlider');
+  const spoNum = document.getElementById('spoNum');
+  const spoAdvice = document.getElementById('spoAdvice');
+  const spoLeft = document.getElementById('spoLeft'); const spoRight = document.getElementById('spoRight');
+  function spoUpdate(){
+    const v = +spoSlider.value; spoNum.textContent = v;
+    let col = '#22d3ee', msg = 'Normal. Keep monitoring.';
+    if(v<94 && v>=90){ col='#f59e0b'; msg='Low. Rest, monitor closely, consider medical advice.'; }
+    else if(v<90){ col='#ef4444'; msg='Concerning. Seek urgent medical attention.'; }
+    spoLeft.setAttribute('fill', col); spoRight.setAttribute('fill', col);
+    spoAdvice.textContent = msg;
+  }
+  spoSlider.addEventListener('input', spoUpdate); spoUpdate();
+
+  // Page 3: Recovery Tracker
+  const recChecks = document.querySelectorAll('.rec');
+  const recLeft = document.getElementById('recLeft'); const recRight = document.getElementById('recRight');
+  function recUpdate(){
+    const count = [...recChecks].filter(c=>c.checked).length;
+    const ratio = count / recChecks.length;
+    // interpolate color from red to green
+    const r = Math.round(239 - (239-52)*ratio);
+    const g = Math.round(68 + (211-68)*ratio);
+    const b = Math.round(68 + (153-68)*ratio);
+    const col = `rgb(${r},${g},${b})`;
+    recLeft.setAttribute('fill', col); recRight.setAttribute('fill', col);
+  }
+  recChecks.forEach(c=>c.addEventListener('change', recUpdate));
+  document.getElementById('clearRecovery').addEventListener('click', ()=>{
+    recChecks.forEach(c=>c.checked=false); recUpdate();
+  });
+  recUpdate();
+
+  // Page 4: Emergency Checker
+  document.getElementById('checkEmergency').addEventListener('click', ()=>{
+    const vals = [...document.querySelectorAll('.emg')].filter(c=>c.checked).map(c=>c.value);
+    const critical = vals.includes('blue') || vals.includes('confused') || vals.includes('breath') || vals.includes('pain') || vals.includes('oxygen');
+    const msg = critical
+      ? "Immediate care recommended: call emergency services or go to the nearest ER."
+      : "No critical red flags selected. If worried or symptoms worsen, contact a clinician.";
+    const el = document.getElementById('emgResult');
+    el.textContent = msg;
+    el.className = "mt-3 text-sm " + (critical ? "text-rose-300" : "text-emerald-300");
+  });
+  document.getElementById('downloadEmergency').addEventListener('click', ()=>{
+    downloadText("emergency-guide.txt",
+`Emergency Signs (Act Fast)
+- Bluish lips/face
+- Severe shortness of breath
+- Severe chest pain
+- Confusion
+- SpO₂ ≤ 90%
+
+Call emergency services or go to the nearest ER.`);
+  });
+
+  // Page 4: Risk Factor Simulator
+  function calcRiskScore(){
+    const age = +document.getElementById('rfAge').value || 0;
+    const smoke = document.getElementById('rfSmoke').value==='yes';
+    const chronic = document.getElementById('rfChronic').value==='yes';
+    const immune = document.getElementById('rfImmune').value==='yes';
+    let score = 0;
+    score += Math.min(40, Math.max(0, age-50)); // age weight
+    if(smoke) score += 20;
+    if(chronic) score += 25;
+    if(immune) score += 25;
+    score = Math.min(100, score);
+    document.getElementById('riskScore').textContent = score;
+    let msg = "Low risk band. Keep up prevention.";
+    if(score>=30 && score<60) msg = "Moderate risk. Stay current with vaccines and early care.";
+    if(score>=60) msg = "High risk. Discuss prevention plan with your clinician.";
+    document.getElementById('riskMsg').textContent = msg;
+  }
+  document.getElementById('calcRisk').addEventListener('click', calcRiskScore);
+
+  // Page 4: Hospital Locator Map (Demo)
+  const regionCenters = {
+    north: "North Med Center",
+    east: "East Care Hub",
+    west: "West General",
+    south: "South Health Clinic"
+  };
+  const map = document.getElementById('map');
+  const mapTip = document.getElementById('mapTip');
+  map.addEventListener('mousemove', (e)=>{
+    const target = e.target;
+    if(target.tagName==='circle'){
+      mapTip.textContent = target.getAttribute('data-name');
+      mapTip.classList.remove('hidden');
+      const rect = map.getBoundingClientRect();
+      mapTip.style.left = (e.clientX - rect.left)+'px';
+      mapTip.style.top = (e.clientY - rect.top)+'px';
+    }else{
+      mapTip.classList.add('hidden');
+    }
+  });
+  map.addEventListener('click', (e)=>{
+    const region = e.target.getAttribute('data-region');
+    if(region){
+      document.getElementById('hospitalOut').textContent = "Nearest center (demo): "+regionCenters[region];
+    }
+  });
+  document.getElementById('findHospital').addEventListener('click', ()=>{
+    const city = document.getElementById('citySelect').value;
+    document.getElementById('hospitalOut').textContent = "Nearest center (demo): "+regionCenters[city];
+  });
+
+  // Accessibility keyboard nav for top buttons
+  document.querySelectorAll('.nav-btn').forEach(btn=>{
+    btn.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); btn.click(); }
+    });
+  });
+
+  // Initial page
+  showPage('page1');
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f0f55061293a48',t:'MTc1Nzg2NDE2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

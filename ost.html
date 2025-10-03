@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Osteoporosis Awareness & Self‑Help</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --beige:#f5efe3;
+      --beige-2:#f1e8d9;
+      --ink:#2c2a27;
+      --accent:#8c6a3f; /* warm bone-gold */
+      --accent-2:#a07b4f;
+      --calm:#2e7d66;   /* trust green */
+      --soft:#d5c5aa;   /* light bone line */
+      --rose:#d94f4f;   /* alert */
+    }
+    body{
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(800px 500px at 100% -10%, rgba(160,123,79,.10), transparent 60%),
+        radial-gradient(700px 500px at -10% 0%, rgba(46,125,102,.07), transparent 55%),
+        linear-gradient(180deg, var(--beige), var(--beige-2));
+    }
+    .title{font-family:'Spectral', Georgia, 'Times New Roman', serif;}
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.35));
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(140,106,63,.20);
+    }
+    .badge{
+      padding:.28rem .6rem; border-radius:.6rem; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+    }
+    .bone-bg{
+      /* subtle bone pattern */
+      background-image:
+        radial-gradient(circle at 14px 14px, rgba(140,106,63,.12) 2px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 44px 24px, rgba(140,106,63,.10) 1.5px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 24px 44px, rgba(140,106,63,.08) 1.5px, rgba(0,0,0,0) 3px);
+      background-size: 58px 58px;
+    }
+    .underline-accent{
+      background-image: linear-gradient(120deg, rgba(140,106,63,.35), rgba(46,125,102,.35));
+      background-repeat:no-repeat;
+      background-size:100% .28em;
+      background-position:0 95%;
+    }
+    .ring-glow{
+      box-shadow: 0 0 0 3px rgba(140,106,63,.18), 0 14px 30px -12px rgba(140,106,63,.35);
+    }
+    /* Density animation (hero) */
+    .density-cell{
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    /* Risk dots */
+    .risk-dot{transition:transform .2s ease, background-color .2s ease;}
+    .risk-dot.active{transform:scale(1.12)}
+    /* Slider */
+    input[type="range"]{accent-color: var(--accent);}
+  </style>
+</head>
+<body class="bone-bg">
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <!-- soft grid overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8c6a3f25" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-6 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white/50 border border-[#c8b699] flex items-center justify-center ring-glow">
+          <!-- simple bone mark -->
+          <svg viewBox="0 0 64 64" class="w-6 h-6 text-[color:var(--accent)]" fill="currentColor" aria-hidden="true">
+            <path d="M23 18c0-4 3-7 7-7s7 3 7 7l7 7-19 19-7-7c-4 0-7-3-7-7s3-7 7-7l5-5z" opacity=".9"/>
+          </svg>
+        </div>
+        <span class="title text-xl font-bold tracking-wide">Osteoporosis Guide</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#what" class="hover:text-[color:var(--accent)]">What</a>
+        <a href="#risk" class="hover:text-[color:var(--accent)]">Risk Factors</a>
+        <a href="#symptoms" class="hover:text-[color:var(--accent)]">Symptoms</a>
+        <a href="#prevention" class="hover:text-[color:var(--accent)]">Prevention</a>
+        <a href="#quiz" class="px-3 py-1 rounded-full bg-[color:var(--accent)] hover:bg-[color:var(--accent-2)] text-white transition">Self‑Test</a>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 pt-10 pb-16 md:pt-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 badge bg-[color:var(--calm)]/10 text-[color:var(--calm)] border border-[color:var(--calm)]/30">Science‑backed & empowering</div>
+          <h1 class="title text-4xl md:text-6xl font-bold leading-tight">
+            Strong Bones for Life: <span class="underline-accent">Awareness & Self‑Help</span>
+          </h1>
+          <p class="text-[color:var(--ink)]/80 text-lg max-w-xl">
+            Osteoporosis weakens bones and raises fracture risk. Learn what it is, check your personal risk, and boost bone health with daily choices.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#visualizer" class="px-5 py-3 rounded-lg bg-[color:var(--accent)] text-white font-semibold hover:bg-[color:var(--accent-2)] transition">See Bone Visualizer</a>
+            <a href="#calc" class="px-5 py-3 rounded-lg border border-[color:var(--accent)]/50 text-[color:var(--accent-2)] hover:bg-white/50 transition">Calcium & Vitamin D Score</a>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-[color:var(--ink)]/70">
+            <div class="w-2 h-2 rounded-full bg-[color:var(--accent)] animate-pulse"></div>
+            <span>Small, steady habits build stronger bones.</span>
+          </div>
+        </div>
+
+        <!-- Hero visual: Strong vs Fragile bones + density animation -->
+        <div class="relative">
+          <div class="relative rounded-2xl glass p-6 md:p-8 overflow-hidden">
+            <div class="absolute -right-20 -top-24 w-80 h-80 rounded-full bg-[color:var(--accent)]/20 blur-3xl"></div>
+            <svg viewBox="0 0 640 280" class="w-full">
+              <defs>
+                <linearGradient id="bone" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f6f1e6"/>
+                  <stop offset="100%" stop-color="#e6dcc9"/>
+                </linearGradient>
+                <linearGradient id="shade" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#cdbda2"/>
+                  <stop offset="100%" stop-color="#e8decb"/>
+                </linearGradient>
+              </defs>
+              <!-- Titles -->
+              <text x="160" y="26" text-anchor="middle" fill="#8c6a3f" font-size="16" font-family="Spectral" font-weight="700">Strong Bone</text>
+              <text x="480" y="26" text-anchor="middle" fill="#8c6a3f" font-size="16" font-family="Spectral" font-weight="700">Fragile Bone</text>
+
+              <!-- Strong bone column -->
+              <g transform="translate(60,40)">
+                <rect x="0" y="0" width="200" height="220" rx="18" fill="url(#bone)" stroke="#c8b699" stroke-width="2"/>
+                <!-- dense trabecular "cells" -->
+                <g id="dense">
+                  <!-- 6x4 cells -->
+                  <script type="text/plain">density</script>
+                </g>
+                <!-- draw cells via JS -->
+              </g>
+
+              <!-- Fragile bone column -->
+              <g transform="translate(380,40)">
+                <rect x="0" y="0" width="200" height="220" rx="18" fill="url(#bone)" stroke="#c8b699" stroke-width="2"/>
+                <g id="fragile"></g>
+              </g>
+            </svg>
+            <p class="text-sm text-[color:var(--ink)]/70 text-center mt-2">Left: thicker, connected structure. Right: larger pores, thinner struts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- What is Osteoporosis -->
+  <section id="what" class="max-w-7xl mx-auto px-6 py-14">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <h2 class="title text-3xl md:text-4xl font-bold underline-accent">What is Osteoporosis?</h2>
+        <p class="leading-relaxed text-[color:var(--ink)]/85">
+          Osteoporosis is a condition where bones lose mineral density and structural strength. Over time, bones become more fragile and are more likely to break—especially the hip, spine, and wrist. It often has no symptoms until a fracture happens, which is why awareness and prevention matter.
+        </p>
+        <ul class="space-y-2 text-[color:var(--ink)]/80">
+          <li class="flex items-start gap-3"><span class="badge bg-[color:var(--calm)]/15 text-[color:var(--calm)] border border-[color:var(--calm)]/30">Key</span> Bone density peaks in early adulthood; maintaining it is essential.</li>
+          <li class="flex items-start gap-3"><span class="badge bg-[color:var(--accent)]/15 text-[color:var(--accent)] border border-[color:var(--accent)]/30">Note</span> Screening (e.g., DXA scans) helps detect low bone density.</li>
+        </ul>
+      </div>
+      <!-- Bone density micro-animation -->
+      <div class="rounded-2xl glass p-6 md:p-8">
+        <p class="mb-3 font-semibold text-[color:var(--accent)]">Bone Density Animation</p>
+        <svg id="densityAnim" viewBox="0 0 360 160" class="w-full">
+          <rect x="0" y="0" width="360" height="160" rx="14" fill="#f6f1e6" stroke="#d9ccb4" />
+          <!-- grid cells -->
+        </svg>
+        <p class="text-sm text-[color:var(--ink)]/70 mt-3">Healthy bone shows tighter, connected patterns. Osteoporotic bone shows larger, darker gaps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Factors -->
+  <section id="risk" class="bg-[color:var(--beige-2)]/50">
+    <div class="max-w-7xl mx-auto px-6 py-14">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="title text-3xl md:text-4xl font-bold">Risk Factors</h2>
+        <span class="text-sm text-[color:var(--ink)]/70">Know what increases risk.</span>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+              <span class="text-xl">🎂</span>
+            </div>
+            <h3 class="title text-xl font-semibold">Age</h3>
+          </div>
+          <p class="mt-3 text-[color:var(--ink)]/80">Risk rises with age as bone turnover shifts.</p>
+        </div>
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+              <span class="text-xl">♀️ ♂️</span>
+            </div>
+            <h3 class="title text-xl font-semibold">Gender</h3>
+          </div>
+          <p class="mt-3 text-[color:var(--ink)]/80">More common in women, especially post‑menopause.</p>
+        </div>
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+              <span class="text-xl">👪</span>
+            </div>
+            <h3 class="title text-xl font-semibold">Family History</h3>
+          </div>
+          <p class="mt-3 text-[color:var(--ink)]/80">Parental hip fracture or osteoporosis increases risk.</p>
+        </div>
+        <div class="rounded-2xl glass p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+              <span class="text-xl">🏃‍♀️🥛</span>
+            </div>
+            <h3 class="title text-xl font-semibold">Lifestyle</h3>
+          </div>
+          <p class="mt-3 text-[color:var(--ink)]/80">Low calcium/vitamin D, inactivity, smoking, heavy alcohol.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Symptoms & Complications -->
+  <section id="symptoms" class="max-w-7xl mx-auto px-6 py-14">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="title text-3xl md:text-4xl font-bold">Symptoms & Complications</h2>
+      <span class="text-sm text-[color:var(--ink)]/70">Often silent until a fracture.</span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+            <span class="text-xl">🦴</span>
+          </div>
+          <h3 class="title text-xl font-semibold">Fractures</h3>
+        </div>
+        <p class="mt-3 text-[color:var(--ink)]/80">Hip, spine, and wrist fractures after minor falls.</p>
+      </div>
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+            <span class="text-xl">🧍‍♀️</span>
+          </div>
+        <h3 class="title text-xl font-semibold">Posture Changes</h3>
+        </div>
+        <p class="mt-3 text-[color:var(--ink)]/80">Height loss, stooped posture from vertebral compression.</p>
+      </div>
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/60 border border-[#d7c9b0] flex items-center justify-center">
+            <span class="text-xl">⚠️</span>
+          </div>
+          <h3 class="title text-xl font-semibold">Pain & Mobility</h3>
+        </div>
+        <p class="mt-3 text-[color:var(--ink)]/80">Back pain, reduced mobility, increased fall risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prevention & Lifestyle -->
+  <section id="prevention" class="bg-[color:var(--beige-2)]/50">
+    <div class="max-w-7xl mx-auto px-6 py-14">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="title text-3xl md:text-4xl font-bold mb-4">Prevention & Lifestyle</h2>
+          <div class="rounded-2xl glass p-6 space-y-4">
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <span class="badge bg-[color:var(--calm)]/15 text-[color:var(--calm)] border border-[color:var(--calm)]/30">Calcium</span>
+                Aim for ~1000–1200 mg/day from food and supplements if needed.
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="badge bg-[color:var(--accent)]/15 text-[color:var(--accent)] border border-[color:var(--accent)]/30">Vitamin D</span>
+                Supports calcium absorption; many adults need 600–800 IU/day.
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="badge bg-[color:var(--calm)]/15 text-[color:var(--calm)] border border-[color:var(--calm)]/30">Exercise</span>
+                Weight‑bearing and strength training 2–3×/week improves bone and balance.
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="badge bg-[color:var(--accent)]/15 text-[color:var(--accent)] border border-[color:var(--accent)]/30">Lifestyle</span>
+                Stop smoking, moderate alcohol, reduce fall hazards at home.
+              </li>
+            </ul>
+            <p class="text-xs text-[color:var(--ink)]/60">This information supports, not replaces, medical advice. Talk to your clinician about screening and treatment.</p>
+          </div>
+        </div>
+
+        <!-- Interactive: Bone Visualizer -->
+        <div id="visualizer" class="rounded-2xl glass p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="title text-2xl font-bold">3D Bone Visualizer</h3>
+            <span class="text-sm text-[color:var(--ink)]/70">Healthy ↔️ Osteoporotic</span>
+          </div>
+          <div class="relative w-full aspect-[16/9] rounded-xl border border-[#d9ccb4] overflow-hidden bg-[#f6f1e6]">
+            <!-- pseudo 3D trabecular field -->
+            <svg id="boneViz" viewBox="0 0 800 450" class="w-full h-full">
+              <defs>
+                <linearGradient id="light" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#e8decb"/>
+                  <stop offset="100%" stop-color="#f6f1e6"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="800" height="450" fill="url(#light)"/>
+              <g id="struts"></g>
+              <g id="pores"></g>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <input id="vizSlider" type="range" min="0" max="100" value="25" class="w-full">
+            <div class="flex justify-between text-xs text-[color:var(--ink)]/70 mt-1">
+              <span>More porous</span><span>Denser</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive: Self‑Test Quiz + Calcium & Vit D Calculator -->
+  <section id="quiz" class="max-w-7xl mx-auto px-6 py-14">
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Bone Strength Self‑Test Quiz -->
+      <div class="rounded-2xl glass p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="title text-2xl font-bold">Bone Strength Self‑Test</h3>
+          <button id="quizReset" class="px-3 py-2 rounded-lg bg-[color:var(--accent)] text-white font-semibold hover:bg-[color:var(--accent-2)]">Reset</button>
+        </div>
+        <p class="text-sm text-[color:var(--ink)]/70 mb-4">Answer a few quick questions to estimate your risk. This is informational, not diagnostic.</p>
+
+        <div class="space-y-4" id="quizForm">
+          <!-- Age -->
+          <div>
+            <p class="font-semibold mb-2">Age</p>
+            <div class="grid sm:grid-cols-4 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="age" value="0" checked> <span>< 50</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="age" value="1"> <span>50–64</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="age" value="2"> <span>65–74</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="age" value="3"> <span>75+</span></label>
+            </div>
+          </div>
+          <!-- Sex/hormonal -->
+          <div>
+            <p class="font-semibold mb-2">Sex/Hormonal status</p>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="sex" value="1" checked> <span>Female (post‑menopause)</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="sex" value="0"> <span>Female (pre‑menopause)</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="sex" value="1"> <span>Male</span></label>
+            </div>
+          </div>
+          <!-- Family history -->
+          <div>
+            <p class="font-semibold mb-2">Family history of osteoporosis/hip fracture</p>
+            <div class="flex gap-3">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="fam" value="2"> <span>Yes</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="fam" value="0" checked> <span>No</span></label>
+            </div>
+          </div>
+          <!-- Activity -->
+          <div>
+            <p class="font-semibold mb-2">Activity level (weight‑bearing / strength)</p>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="act" value="0" checked> <span>3+ days/week</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="act" value="1"> <span>1–2 days/week</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="act" value="2"> <span>Rarely</span></label>
+            </div>
+          </div>
+          <!-- Smoking -->
+          <div>
+            <p class="font-semibold mb-2">Smoking</p>
+            <div class="flex gap-3">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="smoke" value="2"> <span>Current</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="smoke" value="1"> <span>Former</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="smoke" value="0" checked> <span>Never</span></label>
+            </div>
+          </div>
+          <!-- Calcium intake -->
+          <div>
+            <p class="font-semibold mb-2">Daily calcium from diet/supplement</p>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="calc" value="2"> <span>< 600 mg</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="calc" value="1"> <span>600–999 mg</span></label>
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-white/60 border border-[#d7c9b0] cursor-pointer"><input type="radio" name="calc" value="0" checked> <span>1000–1200+ mg</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl p-4 bg-white/60 border border-[#d7c9b0]">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-1">
+                <div id="qdot1" class="risk-dot w-3 h-3 rounded-full bg-[#2e7d66]/40"></div>
+                <div id="qdot2" class="risk-dot w-3 h-3 rounded-full bg-[#d4a017]/40"></div>
+                <div id="qdot3" class="risk-dot w-3 h-3 rounded-full bg-[#d94f4f]/40"></div>
+              </div>
+              <span class="text-sm text-[color:var(--ink)]/80">Estimated Risk</span>
+            </div>
+            <span id="quizBadge" class="badge bg-[#2e7d66] text-white">Low</span>
+          </div>
+          <p id="quizAdvice" class="mt-3 text-sm text-[color:var(--ink)]/80">Great start. Keep up calcium/vitamin D and regular weight‑bearing exercise.</p>
+        </div>
+      </div>
+
+      <!-- Calcium & Vitamin D Calculator -->
+      <div id="calc" class="rounded-2xl glass p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="title text-2xl font-bold">Calcium & Vitamin D Calculator</h3>
+          <button id="calcReset" class="px-3 py-2 rounded-lg bg-[color:var(--accent)] text-white font-semibold hover:bg-[color:var(--accent-2)]">Reset</button>
+        </div>
+        <p class="text-sm text-[color:var(--ink)]/70 mb-4">Enter your typical day. You’ll get a simple Bone Health Score.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Milk (cup)</span>
+            <input id="milk" type="number" min="0" step="1" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Yogurt (cup)</span>
+            <input id="yogurt" type="number" min="0" step="1" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Cheese (slice)</span>
+            <input id="cheese" type="number" min="0" step="1" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Leafy greens (cup)</span>
+            <input id="greens" type="number" min="0" step="1" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Fortified foods (serving)</span>
+            <input id="fortified" type="number" min="0" step="1" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+          <label class="flex flex-col p-3 rounded-lg bg-white/60 border border-[#d7c9b0]">
+            <span class="text-sm font-semibold mb-1">Sun exposure (minutes)</span>
+            <input id="sun" type="number" min="0" step="5" value="0" class="px-3 py-2 rounded border border-[#d7c9b0] bg-white">
+          </label>
+        </div>
+
+        <div class="mt-5 rounded-xl p-4 bg-white/60 border border-[#d7c9b0]">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <p class="text-xs text-[color:var(--ink)]/60">Estimated Calcium</p>
+              <p id="calciumOut" class="text-xl font-bold">0 mg</p>
+            </div>
+            <div>
+              <p class="text-xs text-[color:var(--ink)]/60">Estimated Vitamin D</p>
+              <p id="vitdOut" class="text-xl font-bold">0 IU</p>
+            </div>
+            <div>
+              <p class="text-xs text-[color:var(--ink)]/60">Bone Health Score</p>
+              <p id="boneScore" class="text-xl font-bold">0 / 100</p>
+            </div>
+          </div>
+          <p id="calcAdvice" class="mt-3 text-sm text-[color:var(--ink)]/80">Add foods or safe sunlight to lift your score toward 80–100.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white/60 border-t border-[#d9ccb4]">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="title text-xl font-bold">Osteoporosis Guide</p>
+          <p class="text-sm text-[color:var(--ink)]/70 mt-1">Built for awareness. For personal medical advice, see your clinician.</p>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-[color:var(--ink)]/70">
+          <span>Stay steady: nourish, move, and check your risk.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero: build strong vs fragile cells
+    (function(){
+      const makeCells = (parentId, cols, rows, gap, porous=false) => {
+        const parent = document.querySelector('#'+parentId);
+        if(!parent) return;
+        const startX=16, startY=16, w=200-32, h=220-32;
+        const cw = (w - (cols-1)*gap)/cols;
+        const ch = (h - (rows-1)*gap)/rows;
+        for(let r=0;r<rows;r++){
+          for(let c=0;c<cols;c++){
+            const x = startX + c*(cw+gap);
+            const y = startY + r*(ch+gap);
+            const radius = porous ? Math.min(cw,ch)*0.34 : Math.min(cw,ch)*0.22;
+            const hole = document.createElementNS('http://www.w3.org/2000/svg','rect');
+            hole.setAttribute('x', x);
+            hole.setAttribute('y', y);
+            hole.setAttribute('width', cw);
+            hole.setAttribute('height', ch);
+            hole.setAttribute('rx', 6);
+            hole.setAttribute('fill', '#eadfc9');
+            hole.setAttribute('stroke', '#d2c3a8');
+            hole.setAttribute('stroke-width', '1.5');
+            parent.appendChild(hole);
+
+            const pore = document.createElementNS('http://www.w3.org/2000/svg','circle');
+            pore.setAttribute('cx', x+cw/2);
+            pore.setAttribute('cy', y+ch/2);
+            pore.setAttribute('r', radius);
+            pore.setAttribute('fill', porous ? '#c9b796' : '#d9ccb4');
+            pore.setAttribute('opacity', porous ? .55 : .35);
+            pore.classList.add('density-cell');
+            parent.appendChild(pore);
+          }
+        }
+        // gentle shimmering to suggest turnover
+        let t=0;
+        setInterval(()=> {
+          t+=0.2;
+          parent.querySelectorAll('.density-cell').forEach((el,i)=>{
+            const o = porous ? 0.45 + 0.15*Math.sin(t + i*0.15) : 0.3 + 0.1*Math.sin(t + i*0.12);
+            el.setAttribute('opacity', o.toFixed(2));
+          });
+        }, 240);
+      };
+      makeCells('dense', 4, 5, 6, false);
+      makeCells('fragile', 3, 4, 10, true);
+    })();
+
+    // "What is" density animation grid
+    (function(){
+      const svg = document.getElementById('densityAnim');
+      if(!svg) return;
+      const cols=12, rows=6, w=360, h=160, pad=16;
+      const cellW=(w-2*pad)/cols, cellH=(h-2*pad)/rows;
+      const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+      svg.appendChild(group);
+      for(let r=0;r<rows;r++){
+        for(let c=0;c<cols;c++){
+          const x = pad + c*cellW + 2;
+          const y = pad + r*cellH + 2;
+          const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+          rect.setAttribute('x', x);
+          rect.setAttribute('y', y);
+          rect.setAttribute('width', cellW-4);
+          rect.setAttribute('height', cellH-4);
+          rect.setAttribute('rx', 4);
+          rect.setAttribute('fill', '#e6dcc9');
+          rect.setAttribute('stroke', '#d2c3a8');
+          group.appendChild(rect);
+
+          const circ = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          circ.setAttribute('cx', x + (cellW-4)/2);
+          circ.setAttribute('cy', y + (cellH-4)/2);
+          circ.setAttribute('r', Math.min(cellW,cellH)*0.12);
+          circ.setAttribute('fill', '#cdbda2');
+          circ.setAttribute('opacity', .3);
+          circ.classList.add('density-cell');
+          group.appendChild(circ);
+        }
+      }
+      let t=0; let wide=false;
+      setInterval(()=>{
+        t+=0.2;
+        svg.querySelectorAll('.density-cell').forEach((el,i)=>{
+          const base = 0.28 + 0.06*Math.sin(t+i*0.12);
+          el.setAttribute('opacity', base.toFixed(2));
+        });
+        // every few seconds, toggle to "wider gaps" briefly to illustrate change
+        if(Math.sin(t/2) > 0.98){
+          if(!wide){
+            svg.querySelectorAll('.density-cell').forEach(el=>{
+              el.setAttribute('r', parseFloat(el.getAttribute('r'))*1.35);
+              el.style.transition = 'r .6s ease';
+            }); wide=true;
+          }
+        } else if(wide){
+          svg.querySelectorAll('.density-cell').forEach(el=>{
+            el.setAttribute('r', parseFloat(el.getAttribute('r'))/1.35);
+          }); wide=false;
+        }
+      }, 200);
+    })();
+
+    // 3D Bone Visualizer: slider morphs porosity and strut density
+    (function(){
+      const svg = document.getElementById('boneViz');
+      if(!svg) return;
+      const pores = svg.querySelector('#pores');
+      const struts = svg.querySelector('#struts');
+      const slider = document.getElementById('vizSlider');
+
+      function draw(level){ // level 0 (porous) -> 100 (dense)
+        pores.innerHTML = '';
+        struts.innerHTML = '';
+
+        const density = 0.12 + 0.88*(level/100); // strut density factor
+        const poreCount = Math.round(120 - 0.9*level); // fewer pores as level increases
+        const maxR = 26 - 0.18*level; // pore radius shrinks
+
+        // draw trabecular struts (lines)
+        const baseGap = 60 - 0.28*level; // closer spacing when dense
+        for(let x=40; x<800; x+=baseGap){
+          const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+          const off = (x%120===0)? 18:0;
+          path.setAttribute('d', `M ${x} 0 C ${x-20} 120, ${x+20} 260, ${x-off} 450`);
+          path.setAttribute('stroke', '#d2c3a8');
+          path.setAttribute('stroke-width', (2.2*density).toFixed(2));
+          path.setAttribute('opacity', 0.45 + 0.35*(level/100));
+          path.setAttribute('fill', 'none');
+          struts.appendChild(path);
+        }
+        for(let y=40; y<450; y+=baseGap){
+          const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+          const off = (y%120===0)? 18:0;
+          path.setAttribute('d', `M 0 ${y} C 220 ${y-20}, 580 ${y+20}, 800 ${y-off}`);
+          path.setAttribute('stroke', '#d2c3a8');
+          path.setAttribute('stroke-width', (2.2*density).toFixed(2));
+          path.setAttribute('opacity', 0.42 + 0.34*(level/100));
+          path.setAttribute('fill', 'none');
+          struts.appendChild(path);
+        }
+
+        // draw pores
+        for(let i=0;i<poreCount;i++){
+          const cx = Math.random()*800;
+          const cy = Math.random()*450;
+          const r = Math.max(3, maxR*Math.random());
+          const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          c.setAttribute('cx', cx.toFixed(1));
+          c.setAttribute('cy', cy.toFixed(1));
+          c.setAttribute('r', r.toFixed(1));
+          c.setAttribute('fill', '#c9b796');
+          c.setAttribute('opacity', 0.35 + 0.2*Math.random());
+          pores.appendChild(c);
+        }
+      }
+      slider.addEventListener('input', ()=> draw(parseInt(slider.value,10)));
+      draw(parseInt(slider.value,10));
+    })();
+
+    // Self‑Test Quiz scoring
+    (function(){
+      const form = document.getElementById('quizForm');
+      const badge = document.getElementById('quizBadge');
+      const advice = document.getElementById('quizAdvice');
+      const dots = [document.getElementById('qdot1'), document.getElementById('qdot2'), document.getElementById('qdot3')];
+      const resetBtn = document.getElementById('quizReset');
+
+      function scoreQuiz(){
+        const getVal = (name)=> {
+          const el = form.querySelector(`input[name="${name}"]:checked`);
+          return el ? parseInt(el.value,10) : 0;
+        };
+        const total =
+          getVal('age') +
+          getVal('sex') +
+          getVal('fam') +
+          getVal('act') +
+          getVal('smoke') +
+          getVal('calc');
+
+        // thresholds: 0–3 Low, 4–6 Medium, >=7 High
+        let level='Low';
+        if(total>=7) level='High';
+        else if(total>=4) level='Medium';
+
+        if(level==='Low'){
+          badge.textContent='Low';
+          badge.className='badge bg-[#2e7d66] text-white';
+          advice.textContent='Great start. Keep calcium 1000–1200 mg/day, vitamin D 600–800 IU/day, and stay active with weight‑bearing and strength exercises.';
+          dots[0].classList.add('active'); dots[0].style.backgroundColor='#2e7d66';
+          dots[1].classList.remove('active'); dots[1].style.backgroundColor='rgba(212,160,23,.4)';
+          dots[2].classList.remove('active'); dots[2].style.backgroundColor='rgba(217,79,79,.4)';
+        } else if(level==='Medium'){
+          badge.textContent='Medium';
+          badge.className='badge bg-[#d4a017] text-white';
+          advice.textContent='You may benefit from boosting calcium/vitamin D and adding 2–3 sessions/week of strength and balance training. Consider discussing screening with your clinician.';
+          dots[0].classList.remove('active'); dots[0].style.backgroundColor='rgba(46,125,102,.4)';
+          dots[1].classList.add('active'); dots[1].style.backgroundColor='#d4a017';
+          dots[2].classList.remove('active'); dots[2].style.backgroundColor='rgba(217,79,79,.4)';
+        } else {
+          badge.textContent='High';
+          badge.className='badge bg-[#d94f4f] text-white';
+          advice.textContent='Prioritize fall prevention, nutrition (1200 mg calcium, 800 IU vitamin D), and speak to your clinician about bone density testing and treatment options.';
+          dots[0].classList.remove('active'); dots[0].style.backgroundColor='rgba(46,125,102,.4)';
+          dots[1].classList.remove('active'); dots[1].style.backgroundColor='rgba(212,160,23,.4)';
+          dots[2].classList.add('active'); dots[2].style.backgroundColor='#d94f4f';
+        }
+      }
+
+      form.querySelectorAll('input[type="radio"]').forEach(r=>{
+        r.addEventListener('change', scoreQuiz);
+        r.addEventListener('keypress', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); r.checked=true; scoreQuiz(); }});
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        form.querySelectorAll('input[type="radio"]').forEach((r,i)=>{
+          // set first option checked for each group
+          const name = r.getAttribute('name');
+          if(!name) return;
+        });
+        // explicitly reset to defaults:
+        form.querySelector('input[name="age"][value="0"]').checked = true;
+        form.querySelector('input[name="sex"][value="1"]').checked = true; // post-menopause/male risk default
+        form.querySelector('input[name="fam"][value="0"]').checked = true;
+        form.querySelector('input[name="act"][value="0"]').checked = true;
+        form.querySelector('input[name="smoke"][value="0"]').checked = true;
+        form.querySelector('input[name="calc"][value="0"]').checked = true;
+        scoreQuiz();
+      });
+
+      scoreQuiz();
+    })();
+
+    // Calcium & Vitamin D Calculator
+    (function(){
+      const ids = ['milk','yogurt','cheese','greens','fortified','sun'];
+      const els = Object.fromEntries(ids.map(id=>[id, document.getElementById(id)]));
+      const calciumOut = document.getElementById('calciumOut');
+      const vitdOut = document.getElementById('vitdOut');
+      const scoreOut = document.getElementById('boneScore');
+      const advice = document.getElementById('calcAdvice');
+      const resetBtn = document.getElementById('calcReset');
+
+      function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+      function compute(){
+        const milk = parseFloat(els.milk.value||0);      // 300 mg / cup, 100 IU if fortified
+        const yogurt = parseFloat(els.yogurt.value||0);  // 250 mg / cup
+        const cheese = parseFloat(els.cheese.value||0);  // 200 mg / slice
+        const greens = parseFloat(els.greens.value||0);  // 100 mg / cup (avg)
+        const fortified = parseFloat(els.fortified.value||0);// 150 mg + 100 IU / serving
+        const sunMin = parseFloat(els.sun.value||0);     // rough IU estimate
+
+        const calcium = milk*300 + yogurt*250 + cheese*200 + greens*100 + fortified*150;
+        // Vitamin D: assume milk and fortified foods add IU; sun 5–15 min ~ 200–600 IU (highly variable)
+        const vitd = milk*100 + fortified*100 + Math.round(clamp(sunMin,0,30)*15); // 15 IU per minute up to 30 min
+
+        calciumOut.textContent = `${Math.round(calcium)} mg`;
+        vitdOut.textContent = `${Math.round(vitd)} IU`;
+
+        // Build a simple score out of 100: 60% from calcium target (1200 mg), 40% from vitamin D target (800 IU)
+        const cPart = clamp(calcium/1200, 0, 1);
+        const dPart = clamp(vitd/800, 0, 1);
+        const score = Math.round(cPart*60 + dPart*40);
+        scoreOut.textContent = `${score} / 100`;
+
+        if(score >= 80){
+          advice.textContent = 'Excellent intake pattern. Keep it up and pair with regular strength and balance training.';
+        } else if(score >= 60){
+          advice.textContent = 'Good foundation. Add one calcium‑rich food or a bit more safe sunlight/fortified foods to reach 80+.';
+        } else {
+          advice.textContent = 'Consider adding dairy/fortified options or supplements (as advised) and brief safe sunlight to lift your daily totals.';
+        }
+      }
+
+      Object.values(els).forEach(el=>{
+        el.addEventListener('input', compute);
+        el.addEventListener('change', compute);
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        Object.values(els).forEach(el=> el.value = 0);
+        compute();
+      });
+
+      compute();
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd5fc4e1d187ee',t:'MTc1NzY1ODgxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

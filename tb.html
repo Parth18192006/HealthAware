@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tuberculosis (TB) – Urgent Awareness & Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Subtle animated alert glow for urgent elements */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+    }
+    .glow-alert { animation: pulseGlow 2.5s infinite; }
+    /* Decorative diagonal texture */
+    .diag {
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.04) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.04) 75%, transparent 75%, transparent);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-neutral-900 text-neutral-100 antialiased selection:bg-red-500 selection:text-white">
+  <!-- Top Bar -->
+  <header class="bg-red-700/95 backdrop-blur sticky top-0 z-50 border-b border-red-600">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 ring-1 ring-white/20">
+          <!-- Medical cross icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" class="text-white">
+            <path fill="currentColor" d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>
+          </svg>
+        </span>
+        <h1 class="text-xl font-bold tracking-wide">Tuberculosis (TB) – Act Early</h1>
+      </div>
+      <a href="#tools" class="text-sm font-semibold bg-white text-red-700 px-4 py-2 rounded-md hover:bg-red-50 transition focus:outline-none focus:ring-2 focus:ring-white/70">Use the Tools</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 diag opacity-40 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-12 lg:py-16 grid lg:grid-cols-2 gap-8 items-center">
+      <!-- Text -->
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 bg-red-800/50 text-red-100 px-3 py-1 rounded-full ring-1 ring-red-500/40 mb-4">
+          <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+          Urgent but hopeful
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          TB is <span class="text-red-400">Curable</span> if Caught Early
+        </h2>
+        <p class="mt-4 text-neutral-200/90 text-lg leading-relaxed">
+          Tuberculosis is a serious lung infection—but with early detection and the right treatment, most people recover fully. Don’t wait on symptoms.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#symptoms" class="bg-red-600 hover:bg-red-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-red-400">Check Symptoms</a>
+          <a href="#med-reminder" class="bg-neutral-800 hover:bg-neutral-700 text-white px-5 py-3 rounded-md border border-white/10 font-semibold transition focus:outline-none focus:ring-2 focus:ring-white/30">Make Med Schedule</a>
+        </div>
+        <p class="text-xs text-neutral-400 mt-4">Information only. Not a diagnosis. Please seek medical advice if unsure.</p>
+      </div>
+
+      <!-- X-ray Lung Imagery (SVG) -->
+      <div class="relative">
+        <div class="relative mx-auto w-full max-w-md aspect-[4/5] rounded-2xl bg-gradient-to-b from-neutral-800 to-neutral-900 border border-white/10 shadow-2xl overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(244,63,94,0.15),transparent_60%)]"></div>
+          <!-- SVG X-ray style lungs -->
+          <svg viewBox="0 0 400 500" class="w-full h-full">
+            <!-- Chest frame -->
+            <rect x="20" y="20" width="360" height="460" rx="24" fill="url(#xrayGrad)" stroke="rgba(255,255,255,0.15)" />
+            <!-- Spine -->
+            <rect x="195" y="80" width="10" height="340" fill="rgba(255,255,255,0.25)"/>
+            <!-- Ribs -->
+            <g stroke="rgba(255,255,255,0.18)" stroke-width="6" stroke-linecap="round">
+              <path d="M50 120 C150 90, 250 90, 350 120"/>
+              <path d="M50 160 C150 130, 250 130, 350 160"/>
+              <path d="M50 200 C150 170, 250 170, 350 200"/>
+              <path d="M50 240 C150 210, 250 210, 350 240"/>
+              <path d="M50 280 C150 250, 250 250, 350 280"/>
+              <path d="M50 320 C150 290, 250 290, 350 320"/>
+              <path d="M50 360 C150 330, 250 330, 350 360"/>
+            </g>
+            <!-- Lungs -->
+            <g>
+              <defs>
+                <linearGradient id="xrayGrad" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#262626"/>
+                  <stop offset="100%" stop-color="#111111"/>
+                </linearGradient>
+                <radialGradient id="lungRed" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="rgba(239,68,68,0.7)"/>
+                  <stop offset="70%" stop-color="rgba(239,68,68,0.18)"/>
+                  <stop offset="100%" stop-color="rgba(239,68,68,0)"/>
+                </radialGradient>
+              </defs>
+              <!-- Glow -->
+              <circle cx="150" cy="230" r="110" fill="url(#lungRed)"/>
+              <circle cx="250" cy="230" r="110" fill="url(#lungRed)"/>
+              <!-- Left lung shape -->
+              <path d="M180,120 C120,140 80,190 80,250 C80,330 120,370 180,380 C195,330 195,230 180,120 Z"
+                    fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.24)" />
+              <!-- Right lung shape -->
+              <path d="M220,120 C280,140 320,190 320,250 C320,330 280,370 220,380 C205,330 205,230 220,120 Z"
+                    fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.24)" />
+              <!-- Trachea -->
+              <rect x="190" y="60" width="20" height="60" fill="rgba(255,255,255,0.2)"/>
+            </g>
+            <!-- Warning badge -->
+            <g>
+              <circle cx="330" cy="70" r="22" fill="rgba(239,68,68,0.95)"/>
+              <text x="330" y="76" text-anchor="middle" fill="white" font-size="20" font-weight="bold">!</text>
+            </g>
+          </svg>
+          <!-- Label -->
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/50 to-transparent">
+            <p class="text-center text-sm font-semibold tracking-wide text-white">“TB is Curable if Caught Early”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTIONS -->
+  <main class="max-w-6xl mx-auto px-4 pb-20 space-y-12" id="info">
+    <!-- What is TB -->
+    <section id="what" class="rounded-2xl bg-neutral-800/60 border border-white/10 p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/30 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="text-red-400">
+            <path fill="currentColor" d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm1 14h-2v-2h2v2zm0-4h-2V6h2v6z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">1. What is TB?</h3>
+          <p class="text-neutral-200/90">
+            Tuberculosis (TB) is an infection caused by Mycobacterium tuberculosis, usually affecting the lungs. It spreads slowly and can be life‑threatening if untreated, but it’s curable with the right medicines taken consistently.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Causes & Transmission -->
+    <section id="causes" class="rounded-2xl bg-neutral-800/60 border border-white/10 p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/30 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="text-red-400">
+            <path fill="currentColor" d="M12 3l3 6 6 .9-4.5 4.4 1 6.3L12 17l-5.5 3.6 1-6.3L3 9.9 9 9z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">2. Causes & Transmission</h3>
+          <p class="text-neutral-200/90">
+            TB spreads through the air when someone with active TB disease coughs, speaks, or sneezes. Breathing in these tiny droplets can lead to infection, especially in crowded, poorly ventilated places.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symptoms -->
+    <section id="symptoms" class="rounded-2xl bg-neutral-800/60 border border-white/10 p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/30 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="text-red-400">
+            <path fill="currentColor" d="M12 21q-3.95-3.3-6.475-6.312Q3 11.675 3 9a9 9 0 0 1 18 0q0 2.675-2.525 5.688Q15.95 17.7 12 21zm0-9.5q.825 0 1.413-.588Q14 10.325 14 9.5t-.587-1.413Q12.825 7.5 12 7.5t-1.412.587Q10 8.675 10 9.5t.588 1.412Q11.175 11.5 12 11.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">3. Symptoms</h3>
+          <p class="text-neutral-200/90">
+            Be alert for a persistent cough (especially 2–3+ weeks), fever, night sweats, weight loss, chest pain, or coughing up blood. If you’re unsure—get checked.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnosis & Treatment -->
+    <section id="diagnosis" class="rounded-2xl bg-neutral-800/60 border border-white/10 p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/30 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" class="text-red-400">
+            <path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold mb-2">4. Diagnosis & Treatment</h3>
+          <p class="text-neutral-200/90">
+            Diagnosis may include a chest X‑ray, sputum tests, or skin/blood tests. Treatment uses antibiotics for 6+ months. BCG vaccine can help protect infants and children. Sticking to the full course is essential to prevent resistance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLS -->
+    <section id="tools" class="space-y-10">
+      <!-- Symptom Checker -->
+      <div class="rounded-2xl bg-neutral-800/70 border border-white/10 p-6 lg:p-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <h3 class="text-2xl font-bold">Symptom Checker</h3>
+          <span class="text-xs text-neutral-400">Not a diagnosis. For guidance only.</span>
+        </div>
+        <p class="mt-2 text-neutral-200/90">Select what you’re experiencing:</p>
+
+        <form id="symptomForm" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Each checkbox -->
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="cough" class="w-5 h-5 accent-red-600">
+            <span>Persistent cough</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="weeks2" class="w-5 h-5 accent-red-600">
+            <span>Coughing 2–3+ weeks</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="blood" class="w-5 h-5 accent-red-600">
+            <span>Coughing up blood</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="weight" class="w-5 h-5 accent-red-600">
+            <span>Weight loss</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="sweats" class="w-5 h-5 accent-red-600">
+            <span>Night sweats</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="fever" class="w-5 h-5 accent-red-600">
+            <span>Fever</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="chest" class="w-5 h-5 accent-red-600">
+            <span>Chest pain</span>
+          </label>
+          <label class="flex items-center gap-3 bg-neutral-900/60 border border-white/10 rounded-lg px-4 py-3 hover:border-red-500/40 transition">
+            <input type="checkbox" name="symptom" value="contact" class="w-5 h-5 accent-red-600">
+            <span>Close contact with TB</span>
+          </label>
+        </form>
+
+        <div class="mt-5 flex gap-3 flex-wrap">
+          <button id="checkBtn" class="bg-red-600 hover:bg-red-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-red-400">Check Risk</button>
+          <button id="clearSymptoms" class="bg-neutral-800 hover:bg-neutral-700 text-white px-5 py-3 rounded-md border border-white/10 font-semibold transition focus:outline-none focus:ring-2 focus:ring-white/30">Clear</button>
+        </div>
+
+        <div id="symptomResult" class="mt-6 hidden rounded-xl p-5 border">
+          <div class="flex items-center gap-3">
+            <div id="symptomIcon" class="w-10 h-10 rounded-full flex items-center justify-center"></div>
+            <div>
+              <p id="symptomTitle" class="text-lg font-bold"></p>
+              <p id="symptomAdvice" class="text-neutral-200/90"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cough Duration Timer -->
+      <div class="rounded-2xl bg-neutral-800/70 border border-white/10 p-6 lg:p-8">
+        <h3 class="text-2xl font-bold">Cough Duration Timer</h3>
+        <p class="mt-2 text-neutral-200/90">Enter how long you’ve had a cough:</p>
+
+        <div class="mt-4 grid sm:grid-cols-[1fr_auto] gap-3 items-end">
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Weeks</label>
+            <input id="coughWeeks" type="number" min="0" step="1" placeholder="e.g., 3" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white" />
+          </div>
+          <button id="assessCough" class="bg-red-600 hover:bg-red-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-red-400">Show Risk</button>
+        </div>
+
+        <div id="coughResult" class="mt-6 hidden rounded-xl p-5 border">
+          <div class="flex items-center gap-3">
+            <div id="coughBadge" class="w-10 h-10 rounded-full flex items-center justify-center"></div>
+            <div>
+              <p id="coughTitle" class="text-lg font-bold"></p>
+              <p id="coughAdvice" class="text-neutral-200/90"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medication Reminder Tool -->
+      <div id="med-reminder" class="rounded-2xl bg-neutral-800/70 border border-white/10 p-6 lg:p-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <h3 class="text-2xl font-bold">Medication Reminder Tool</h3>
+          <span class="text-xs text-neutral-400">For treatment adherence. You can download your schedule.</span>
+        </div>
+        <p class="mt-2 text-neutral-200/90">Create a simple schedule for the next months. Always follow your clinician’s plan.</p>
+
+        <form id="reminderForm" class="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Start date</label>
+            <input type="date" id="startDate" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+          </div>
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Duration (months)</label>
+            <select id="durationMonths" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+              <option>9</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Doses per day</label>
+            <select id="dosesPerDay" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+              <option value="1">1 (once daily)</option>
+              <option value="2">2 (morning & evening)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Morning time</label>
+            <input type="time" id="timeMorning" value="08:00" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+          </div>
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Evening time</label>
+            <input type="time" id="timeEvening" value="20:00" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+          </div>
+          <div>
+            <label class="block text-sm text-neutral-300 mb-2">Schedule name</label>
+            <input type="text" id="scheduleName" placeholder="My TB Treatment" class="w-full bg-neutral-900/60 border border-white/10 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-white">
+          </div>
+        </form>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button id="previewSchedule" class="bg-neutral-800 hover:bg-neutral-700 text-white px-5 py-3 rounded-md border border-white/10 font-semibold transition focus:outline-none focus:ring-2 focus:ring-white/30">Preview</button>
+          <button id="downloadICS" class="bg-red-600 hover:bg-red-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-red-400">Download Calendar (.ics)</button>
+          <button id="downloadCSV" class="bg-white text-red-700 hover:bg-red-50 px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-white/70">Download CSV</button>
+        </div>
+
+        <div id="schedulePreview" class="mt-6 hidden rounded-xl p-5 border border-white/10 bg-neutral-900/50">
+          <p class="font-bold mb-3">Preview (first 10 days)</p>
+          <div id="previewList" class="grid sm:grid-cols-2 gap-3"></div>
+          <p class="mt-4 text-xs text-neutral-400">Tip: Import the .ics file into your calendar app to get daily reminders.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Callout -->
+  <section class="bg-gradient-to-r from-red-800 to-red-600 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-10">
+      <div class="rounded-2xl bg-white/10 border border-white/20 p-6 lg:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h4 class="text-2xl font-extrabold">Don’t delay. Early testing saves lives.</h4>
+          <p class="mt-2 text-white/90">If your cough lasts 2–3+ weeks or you have multiple symptoms, arrange a checkup as soon as possible.</p>
+        </div>
+        <button class="glow-alert bg-white text-red-700 hover:bg-red-50 font-semibold px-6 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-white/70" onclick="scrollToTop()">Back to Top</button>
+      </div>
+      <p class="mt-4 text-xs text-white/80">This page is informational and not a substitute for professional medical advice.</p>
+    </div>
+  </section>
+
+  <script>
+    // Utility: smooth scroll to top
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    // Helper: set result UI styles
+    function setResult(container, badge, titleEl, adviceEl, level, title, advice) {
+      const styles = {
+        low:   { border: 'border-green-500/40', bg: 'bg-green-900/30', dot: 'bg-green-500', icon: 'check' },
+        mid:   { border: 'border-yellow-500/40', bg: 'bg-yellow-900/30', dot: 'bg-yellow-400', icon: 'warn' },
+        high:  { border: 'border-red-500/50', bg: 'bg-red-900/30', dot: 'bg-red-500', icon: 'alert' }
+      };
+      const s = styles[level] || styles.mid;
+
+      // Reset classes
+      container.className = "mt-6 rounded-xl p-5 border " + s.border + " " + s.bg;
+      badge.className = "w-10 h-10 rounded-full flex items-center justify-center " + s.dot + " text-white";
+      titleEl.textContent = title;
+      adviceEl.textContent = advice;
+
+      // Icon setup
+      badge.innerHTML = '';
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('width', '20');
+      svg.setAttribute('height', '20');
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('fill', 'currentColor');
+      if (s.icon === 'check') path.setAttribute('d', 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z');
+      if (s.icon === 'warn')  path.setAttribute('d', 'M1 21h22L12 2 1 21zm12-3h-2v2h2v-2zm0-8h-2v6h2V10z');
+      if (s.icon === 'alert') path.setAttribute('d', 'M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z');
+      svg.appendChild(path);
+      badge.appendChild(svg);
+
+      container.classList.remove('hidden');
+    }
+
+    // Symptom Checker logic
+    const symptomForm = document.getElementById('symptomForm');
+    const checkBtn = document.getElementById('checkBtn');
+    const clearSymptoms = document.getElementById('clearSymptoms');
+    const symptomResult = document.getElementById('symptomResult');
+    const symptomIcon = document.getElementById('symptomIcon');
+    const symptomTitle = document.getElementById('symptomTitle');
+    const symptomAdvice = document.getElementById('symptomAdvice');
+
+    function evaluateSymptoms() {
+      const values = Array.from(symptomForm.querySelectorAll('input[name="symptom"]:checked')).map(i => i.value);
+      const has = (k) => values.includes(k);
+
+      let level = 'low';
+      let title = 'Probably not TB';
+      let advice = 'Your selected symptoms suggest low likelihood. If symptoms persist or worsen, consider a checkup.';
+
+      const redFlags = has('blood');
+      const weeks2 = has('weeks2');
+      const coreCombo = has('cough') && (has('weight') || has('sweats') || has('fever') || has('chest'));
+      const contact = has('contact');
+
+      if (redFlags || (weeks2 && coreCombo) || (coreCombo && contact)) {
+        level = 'high';
+        title = 'See Doctor Urgently';
+        advice = 'Your answers suggest higher risk. Please arrange a TB evaluation as soon as possible.';
+      } else if (weeks2 || coreCombo || contact) {
+        level = 'mid';
+        title = 'Possible TB';
+        advice = 'There are signs worth checking. Book a medical visit and ask about TB testing.';
+      }
+
+      setResult(symptomResult, symptomIcon, symptomTitle, symptomAdvice, level, title, advice);
+    }
+
+    checkBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      evaluateSymptoms();
+      document.getElementById('symptomResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    clearSymptoms.addEventListener('click', (e) => {
+      e.preventDefault();
+      symptomForm.reset();
+      symptomResult.classList.add('hidden');
+    });
+
+    // Cough Duration Timer
+    const coughWeeks = document.getElementById('coughWeeks');
+    const assessCough = document.getElementById('assessCough');
+    const coughResult = document.getElementById('coughResult');
+    const coughBadge = document.getElementById('coughBadge');
+    const coughTitle = document.getElementById('coughTitle');
+    const coughAdvice = document.getElementById('coughAdvice');
+
+    assessCough.addEventListener('click', (e) => {
+      e.preventDefault();
+      const weeks = parseInt(coughWeeks.value, 10);
+      if (isNaN(weeks) || weeks < 0) {
+        setResult(coughResult, coughBadge, coughTitle, coughAdvice, 'mid', 'Please enter a valid number', 'Enter weeks you have been coughing (0 or more).');
+        return;
+      }
+
+      if (weeks >= 3) {
+        setResult(coughResult, coughBadge, coughTitle, coughAdvice, 'high', 'High Risk – Get Checked', 'A cough lasting 3+ weeks needs medical evaluation urgently. Please arrange a checkup.');
+      } else if (weeks >= 2) {
+        setResult(coughResult, coughBadge, coughTitle, coughAdvice, 'mid', 'Moderate Risk – Book a Visit', 'Two weeks of cough is a concern. Book a checkup soon to rule out TB.');
+      } else {
+        setResult(coughResult, coughBadge, coughTitle, coughAdvice, 'low', 'Low Risk – Monitor', 'Under 2 weeks. Monitor your symptoms and seek care if they persist or worsen.');
+      }
+      coughResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Medication Reminder Tool
+    const startDateEl = document.getElementById('startDate');
+    const durationMonthsEl = document.getElementById('durationMonths');
+    const dosesPerDayEl = document.getElementById('dosesPerDay');
+    const timeMorningEl = document.getElementById('timeMorning');
+    const timeEveningEl = document.getElementById('timeEvening');
+    const scheduleNameEl = document.getElementById('scheduleName');
+    const previewBtn = document.getElementById('previewSchedule');
+    const previewWrap = document.getElementById('schedulePreview');
+    const previewList = document.getElementById('previewList');
+    const downloadICSBtn = document.getElementById('downloadICS');
+    const downloadCSVBtn = document.getElementById('downloadCSV');
+
+    // Set sensible defaults
+    (function initDefaults(){
+      const today = new Date();
+      const iso = today.toISOString().slice(0,10);
+      startDateEl.value = iso;
+      if (!scheduleNameEl.value) scheduleNameEl.value = 'My TB Treatment';
+    })();
+
+    function addMonths(date, months) {
+      const d = new Date(date.getTime());
+      const day = d.getDate();
+      d.setMonth(d.getMonth() + months);
+      // Handle month overflow (e.g., adding to Jan 31)
+      if (d.getDate() < day) d.setDate(0);
+      return d;
+    }
+
+    function parseHHMM(str) {
+      const [h, m] = (str || '08:00').split(':').map(n => parseInt(n, 10));
+      return { h: isNaN(h) ? 8 : h, m: isNaN(m) ? 0 : m };
+    }
+
+    function buildSchedule() {
+      const startDate = new Date(startDateEl.value || new Date());
+      const months = parseInt(durationMonthsEl.value, 10) || 6;
+      const endDate = addMonths(startDate, months);
+      const doses = parseInt(dosesPerDayEl.value, 10) || 1;
+      const tM = parseHHMM(timeMorningEl.value);
+      const tE = parseHHMM(timeEveningEl.value);
+      const name = scheduleNameEl.value.trim() || 'TB Treatment';
+
+      // Generate daily entries
+      const days = [];
+      for (let d = new Date(startDate); d <= endDate; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+        const y = d.getFullYear();
+        const m = (d.getMonth()+1).toString().padStart(2,'0');
+        const da = d.getDate().toString().padStart(2,'0');
+        const dateStr = `${y}-${m}-${da}`;
+
+        const items = [];
+        // Morning
+        items.push({ date: new Date(d.getFullYear(), d.getMonth(), d.getDate(), tM.h, tM.m), label: 'Dose' + (doses>1 ? ' – Morning' : '') });
+        // Evening if needed
+        if (doses > 1) items.push({ date: new Date(d.getFullYear(), d.getMonth(), d.getDate(), tE.h, tE.m), label: 'Dose – Evening' });
+
+        days.push({ dateStr, items });
+      }
+      return { name, startDate, endDate, doses, days };
+    }
+
+    function renderPreview() {
+      const { days } = buildSchedule();
+      previewList.innerHTML = '';
+      const first = days.slice(0, 10);
+      first.forEach(day => {
+        day.items.forEach(it => {
+          const time = it.date.toTimeString().slice(0,5);
+          const card = document.createElement('div');
+          card.className = 'rounded-lg bg-neutral-800/80 border border-white/10 p-3';
+          card.innerHTML = `<p class="font-semibold">${day.dateStr} • ${time}</p><p class="text-sm text-neutral-300">Take medication ${it.label.replace('Dose – ', '')}</p>`;
+          previewList.appendChild(card);
+        });
+      });
+      previewWrap.classList.remove('hidden');
+      previewWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    previewBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      renderPreview();
+    });
+
+    function downloadFile(filename, content, mime='text/plain') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function toICSDateLocal(dt) {
+      // Floating time (no timezone) for simplicity: YYYYMMDDTHHMMSS
+      const y = dt.getFullYear();
+      const m = (dt.getMonth()+1).toString().padStart(2,'0');
+      const d = dt.getDate().toString().padStart(2,'0');
+      const h = dt.getHours().toString().padStart(2,'0');
+      const mi = dt.getMinutes().toString().padStart(2,'0');
+      const s = '00';
+      return `${y}${m}${d}T${h}${mi}${s}`;
+    }
+
+    function generateICS() {
+      const { name, startDate, endDate, doses, days } = buildSchedule();
+
+      // Use RRULE to keep file compact
+      const totalDays = days.length;
+      const now = toICSDateLocal(new Date());
+      const uidBase = Math.random().toString(36).slice(2);
+
+      const tM = parseHHMM(timeMorningEl.value);
+      const tE = parseHHMM(timeEveningEl.value);
+      const firstMorning = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), tM.h, tM.m);
+      const firstEvening = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), tE.h, tE.m);
+
+      let ics = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Canva Code//TB Medication Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+`;
+
+      // Morning event (or single dose)
+      ics += `BEGIN:VEVENT
+UID:${uidBase}-AM@canvacode
+DTSTAMP:${now}
+SUMMARY:${name} – Daily Dose${doses>1 ? " (Morning)" : ""}
+DESCRIPTION:Take your TB medication as prescribed. Adherence is critical.
+DTSTART:${toICSDateLocal(firstMorning)}
+DURATION:PT5M
+RRULE:FREQ=DAILY;COUNT=${totalDays}
+END:VEVENT
+`;
+
+      // Evening if needed
+      if (doses > 1) {
+        ics += `BEGIN:VEVENT
+UID:${uidBase}-PM@canvacode
+DTSTAMP:${now}
+SUMMARY:${name} – Daily Dose (Evening)
+DESCRIPTION:Take your TB medication as prescribed. Adherence is critical.
+DTSTART:${toICSDateLocal(firstEvening)}
+DURATION:PT5M
+RRULE:FREQ=DAILY;COUNT=${totalDays}
+END:VEVENT
+`;
+      }
+
+      ics += `END:VCALENDAR`;
+      return ics.replace(/\n/g, '\r\n');
+    }
+
+    function generateCSV() {
+      const { name, startDate, endDate, doses, days } = buildSchedule();
+      let rows = [['Schedule Name', name], ['Start Date', startDate.toISOString().slice(0,10)], ['End Date', endDate.toISOString().slice(0,10)], [], ['Date', 'Time', 'Task']];
+      days.forEach(day => {
+        day.items.forEach(it => {
+          const time = it.date.toTimeString().slice(0,5);
+          rows.push([day.dateStr, time, 'Take medication']);
+        });
+      });
+      return rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    }
+
+    downloadICSBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const ics = generateICS();
+      const base = (scheduleNameEl.value.trim() || 'TB_Treatment').replace(/\s+/g,'_');
+      downloadFile(`${base}.ics`, ics, 'text/calendar');
+    });
+
+    downloadCSVBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const csv = generateCSV();
+      const base = (scheduleNameEl.value.trim() || 'TB_Treatment').replace(/\s+/g,'_');
+      downloadFile(`${base}.csv`, csv, 'text/csv');
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd5f29a11247b3',t:'MTc1NzY1ODc4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

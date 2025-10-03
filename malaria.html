@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stop Malaria — Urgent Awareness</title>
+  <meta name="description" content="Learn about malaria: cause, symptoms, and prevention. Explore an endemic regions map and take simple steps to protect your community." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b1220;
+      --urgent: #ef4444;
+      --accent: #22c55e;
+      --amber: #f59e0b;
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"; }
+    .focus-ring { outline: 0; box-shadow: 0 0 0 3px rgba(239,68,68,0.4), 0 0 0 1px rgba(255,255,255,0.2) inset; border-radius: 0.75rem; }
+
+    /* Subtle hero pulse */
+    @keyframes pulse-soft {
+      0% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.04); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 0.65; }
+    }
+    .pulse-soft { animation: pulse-soft 7s ease-in-out infinite; }
+
+    /* Tooltip */
+    .tip { pointer-events: none; transform: translate(-50%, -120%); }
+
+    /* Simple sparkle for CTA */
+    @keyframes shimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+    .shimmer:before {
+      content: "";
+      position: absolute; top: 0; left: 0; height: 100%; width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transform: translateX(-120%); animation: shimmer 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#101a2f] to-[#111827] text-white selection:bg-red-300 selection:text-[#0b1220]">
+  <!-- Urgency strip -->
+  <div class="w-full bg-gradient-to-r from-red-700 via-red-600 to-rose-600 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-2 text-center text-sm sm:text-base font-semibold tracking-wide">
+      Urgent: A child dies of malaria nearly every minute. Prevention saves lives.
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-red-500/20 grid place-items-center ring-1 ring-red-400/30">
+        <span aria-hidden="true">🦟</span>
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Stop Malaria</h1>
+        <p class="text-red-300/90 text-xs sm:text-sm">Protect families. Protect futures.</p>
+      </div>
+    </div>
+    <a href="#prevention" class="hidden sm:inline-flex items-center gap-2 relative shimmer bg-emerald-500 hover:bg-emerald-400 active:scale-[.98] text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">
+      Take Action <span aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <!-- Hero: Mosquito silhouette on red map -->
+  <section class="px-6">
+    <div class="max-w-7xl mx-auto rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-r from-[#2a0f13] via-[#3c0f14] to-[#1a0b0d] shadow-2xl">
+      <div class="grid md:grid-cols-2">
+        <!-- Visual -->
+        <div class="relative p-8 sm:p-10 md:p-12">
+          <div class="absolute inset-0 pointer-events-none">
+            <!-- soft vignette -->
+            <div class="absolute inset-0 bg-gradient-to-br from-red-900/20 via-rose-900/10 to-transparent"></div>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-red-300">Malaria: A Preventable Emergency</h2>
+          <p class="mt-3 text-white/85 max-w-md">Spread by Anopheles mosquitoes carrying the Plasmodium parasite. Early action and proven tools stop transmission.</p>
+
+          <div class="mt-6 aspect-[16/10] rounded-xl overflow-hidden ring-1 ring-white/10">
+            <svg viewBox="0 0 900 560" class="w-full h-full">
+              <defs>
+                <linearGradient id="mapRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7f1d1d"/>
+                  <stop offset="100%" stop-color="#991b1b"/>
+                </linearGradient>
+                <radialGradient id="glow" cx="70%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Background -->
+              <rect width="900" height="560" fill="url(#mapRed)"/>
+              <rect width="900" height="560" fill="url(#glow)"/>
+              <!-- Stylized world map (simplified silhouettes) -->
+              <g fill="#fecaca" opacity="0.25">
+                <!-- Africa -->
+                <path d="M460,200 L500,180 L560,210 L580,260 L560,320 L520,360 L480,330 L470,300 L455,260 Z"/>
+                <!-- Arabian peninsula / SW Asia -->
+                <path d="M575,210 L610,220 L620,250 L590,265 Z"/>
+                <!-- India -->
+                <path d="M640,260 L660,300 L640,320 L620,300 Z"/>
+                <!-- SE Asia -->
+                <path d="M670,300 L700,310 L690,340 L660,330 Z"/>
+                <!-- Madagascar -->
+                <path d="M590,360 L605,390 L595,410 L580,385 Z"/>
+                <!-- South America -->
+                <path d="M260,250 L300,230 L340,260 L330,320 L300,360 L270,330 Z"/>
+                <!-- Central America -->
+                <path d="M220,240 L245,245 L240,260 L215,255 Z"/>
+                <!-- Oceania (PNG) -->
+                <path d="M760,330 L790,340 L780,360 L750,350 Z"/>
+              </g>
+
+              <!-- Mosquito silhouette -->
+              <g transform="translate(250,140) scale(1.2)" class="pulse-soft">
+                <!-- body -->
+                <ellipse cx="160" cy="190" rx="16" ry="26" fill="#fca5a5" opacity="0.9"/>
+                <ellipse cx="175" cy="190" rx="10" ry="18" fill="#fecaca" opacity="0.9"/>
+                <!-- head -->
+                <circle cx="190" cy="190" r="9" fill="#fee2e2" />
+                <!-- proboscis -->
+                <path d="M198,191 L230,184" stroke="#fee2e2" stroke-width="2" stroke-linecap="round"/>
+                <!-- legs -->
+                <path d="M162,196 L120,220" stroke="#fecaca" stroke-width="2"/>
+                <path d="M162,184 L118,176" stroke="#fecaca" stroke-width="2"/>
+                <path d="M170,200 L140,240" stroke="#fecaca" stroke-width="2"/>
+                <path d="M176,180 L150,150" stroke="#fecaca" stroke-width="2"/>
+                <!-- wings -->
+                <ellipse cx="160" cy="170" rx="36" ry="14" fill="#fde2e2" opacity="0.65" />
+                <ellipse cx="176" cy="166" rx="34" ry="12" fill="#ffe4e6" opacity="0.55" />
+              </g>
+
+              <!-- Label -->
+              <g>
+                <rect x="24" y="24" rx="10" ry="10" width="260" height="70" fill="rgba(0,0,0,0.35)" />
+                <text x="44" y="58" fill="#fff" style="font-weight:800; font-size:24px;">Mosquito-borne disease</text>
+                <text x="44" y="78" fill="#fecaca" style="font-weight:600; font-size:14px;">Plasmodium parasites via Anopheles bites</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-4 text-sm text-white/70">
+            Most deaths occur in young children and pregnant people in endemic regions.
+          </div>
+        </div>
+
+        <!-- Callout -->
+        <div class="p-8 sm:p-10 md:p-12 bg-gradient-to-b from-red-900/10 to-transparent">
+          <div class="inline-flex items-center gap-2 bg-red-500/15 text-red-300 border border-red-400/30 px-3 py-1.5 rounded-full text-xs font-semibold">
+            <span aria-hidden="true">⚠️</span> Preventable. Treatable. Still deadly.
+          </div>
+          <p class="mt-4 text-white/85">Malaria is caused by Plasmodium parasites transmitted through the bites of infected female Anopheles mosquitoes. Rapid testing, treatment, and prevention measures can save lives today.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#map" class="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-400 text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">See endemic regions</a>
+            <a href="#prevention" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">Protect your family</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sections: Cause | Symptoms | Prevention -->
+  <section class="max-w-7xl mx-auto px-6 mt-14 grid lg:grid-cols-3 gap-8">
+    <!-- Cause -->
+    <div class="rounded-2xl bg-[#0c1524] border border-white/10 p-6">
+      <div class="inline-flex items-center gap-2 bg-rose-500/15 text-rose-300 border border-rose-400/30 px-3 py-1.5 rounded-full text-xs font-semibold">
+        Cause
+      </div>
+      <h3 class="mt-4 text-xl font-extrabold">Plasmodium parasite</h3>
+      <p class="mt-3 text-white/80 text-sm">Infected female Anopheles mosquitoes transmit Plasmodium parasites (e.g., P. falciparum, P. vivax) into the bloodstream, infecting the liver and red blood cells.</p>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="rounded-2xl bg-[#0c1524] border border-white/10 p-6">
+      <div class="inline-flex items-center gap-2 bg-amber-500/15 text-amber-300 border border-amber-400/30 px-3 py-1.5 rounded-full text-xs font-semibold">
+        Symptoms
+      </div>
+      <h3 class="mt-4 text-xl font-extrabold">What to watch for</h3>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <li class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">🤒</span>
+          Fever and chills
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">🩸</span>
+          Sweats, headache
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">😵</span>
+          Fatigue, body aches
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center">🚑</span>
+          Severe: confusion, breathing problems, anemia
+        </li>
+      </ul>
+      <p class="text-white/70 text-sm mt-3">Symptoms can appear 7–30 days after a bite. Seek testing early, especially after travel to endemic areas.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div id="prevention" class="rounded-2xl bg-[#0c1524] border border-white/10 p-6">
+      <div class="inline-flex items-center gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-3 py-1.5 rounded-full text-xs font-semibold">
+        Prevention
+      </div>
+      <h3 class="mt-4 text-xl font-extrabold">Proven protection</h3>
+      <ul class="mt-4 space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-emerald-500/20 grid place-items-center ring-1 ring-emerald-400/30">🛏️</div>
+          <div>
+            <p class="font-semibold">Insecticide-treated nets</p>
+            <p class="text-white/70 text-sm">Sleep under a long-lasting treated net every night.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-cyan-500/20 grid place-items-center ring-1 ring-cyan-400/30">🧴</div>
+          <div>
+            <p class="font-semibold">Repellents & clothing</p>
+            <p class="text-white/70 text-sm">Use repellents and cover arms and legs, especially from dusk to dawn.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="shrink-0 w-10 h-10 rounded-lg bg-indigo-500/20 grid place-items-center ring-1 ring-indigo-400/30">💊</div>
+          <div>
+            <p class="font-semibold">Preventive medicines</p>
+            <p class="text-white/70 text-sm">Take recommended chemoprevention or travel prophylaxis as advised.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button id="downloadChecklist" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">
+          Download a simple checklist
+        </button>
+        <a href="#map" class="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-400 text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">Check local risk</a>
+      </div>
+      <p id="dlMsg" class="mt-2 text-emerald-300/90 text-sm hidden">Checklist saved! Look for “malaria-prep-checklist.txt”.</p>
+    </div>
+  </section>
+
+  <!-- Endemic Map -->
+  <section id="map" class="max-w-7xl mx-auto px-6 mt-14">
+    <div class="mb-6">
+      <h3 class="text-2xl sm:text-3xl font-extrabold">Malaria-Endemic Regions</h3>
+      <p class="text-white/80 mt-2">Hover or tap the highlighted areas to see quick notes. This is a simplified illustration for awareness, not a precise classification.</p>
+    </div>
+
+    <div class="rounded-2xl bg-[#0c1524] border border-white/10 p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row gap-6">
+        <!-- Map SVG -->
+        <div class="flex-1">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden ring-1 ring-white/10 bg-[#0f172a]">
+            <svg viewBox="0 0 1200 675" class="w-full h-full" aria-labelledby="malariaMapTitle malariaMapDesc" role="img">
+              <title id="malariaMapTitle">Simplified malaria-endemic world map</title>
+              <desc id="malariaMapDesc">Highlighted regions indicate broad endemic zones for public awareness.</desc>
+
+              <!-- Ocean -->
+              <rect width="1200" height="675" fill="#0b1220"/>
+              <!-- Land (base, subtle) -->
+              <g fill="#1f2937" opacity="0.5">
+                <!-- Rough continents silhouettes -->
+                <path d="M160,240 L340,200 L420,230 L430,260 L360,300 L280,300 Z"/>
+                <path d="M420,230 L520,200 L600,230 L620,260 L580,290 L520,270 Z"/>
+                <path d="M620,260 L700,260 L760,300 L740,340 L680,330 L620,300 Z"/>
+                <path d="M780,330 L900,320 L1000,350 L980,380 L900,390 L820,360 Z"/>
+                <path d="M260,320 L320,320 L360,360 L340,420 L280,440 L240,380 Z"/>
+                <path d="M560,340 L600,330 L640,360 L610,400 L560,380 Z"/>
+              </g>
+
+              <!-- Endemic zones (interactive) -->
+              <g fill="#ef4444">
+                <!-- Sub-Saharan Africa -->
+                <path data-region="Sub-Saharan Africa"
+                      data-note="Highest burden; children and pregnant people most at risk."
+                      d="M520,310 L560,290 L620,320 L640,370 L620,420 L560,450 L520,420 L510,380 Z"
+                      opacity="0.75" class="cursor-pointer" />
+                <!-- South Asia -->
+                <path data-region="South Asia"
+                      data-note="Transmission varies; prevention and access to care are key."
+                      d="M700,310 L740,320 L760,360 L740,380 L700,360 L680,340 Z"
+                      opacity="0.6" class="cursor-pointer" />
+                <!-- Southeast Asia -->
+                <path data-region="Southeast Asia"
+                      data-note="Forested and rural areas; nighttime bites common."
+                      d="M760,360 L820,370 L840,400 L820,420 L760,400 Z"
+                      opacity="0.6" class="cursor-pointer" />
+                <!-- Papua New Guinea / Melanesia -->
+                <path data-region="Papua New Guinea"
+                      data-note="Persistent transmission; bed nets and treatment crucial."
+                      d="M880,405 L920,415 L910,440 L870,430 Z"
+                      opacity="0.6" class="cursor-pointer" />
+                <!-- Amazon Basin -->
+                <path data-region="Amazon Basin"
+                      data-note="Focal transmission; forest and river communities."
+                      d="M280,420 L340,410 L360,440 L340,470 L290,480 L260,450 Z"
+                      opacity="0.5" class="cursor-pointer" />
+                <!-- Central America/Northern South America -->
+                <path data-region="Central America"
+                      data-note="Localized transmission; prevention still important."
+                      d="M220,360 L260,360 L270,380 L240,390 L210,380 Z"
+                      opacity="0.5" class="cursor-pointer" />
+              </g>
+
+              <!-- Tooltip -->
+              <g id="tooltip" class="opacity-0 transition-opacity duration-200">
+                <rect id="tipBox" x="0" y="0" width="260" height="72" rx="10" ry="10" fill="rgba(0,0,0,0.7)"></rect>
+                <text id="tipTitle" x="14" y="26" fill="#fff" style="font-weight:800; font-size:16px;">Region</text>
+                <text id="tipNote" x="14" y="48" fill="#fecaca" style="font-weight:600; font-size:12px;">Details</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Legend and details -->
+        <div class="w-full lg:w-80 shrink-0">
+          <div class="rounded-xl border border-white/10 bg-[#0f172a] p-4">
+            <h4 class="font-extrabold">Legend</h4>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li class="flex items-center gap-3">
+                <span class="w-4 h-4 rounded bg-red-500 inline-block"></span> Endemic zone (illustrative)
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-4 h-4 rounded bg-rose-400 inline-block"></span> Moderate/variable transmission
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span> Prevention focus: nets, repellents, medicines
+              </li>
+            </ul>
+            <div class="mt-4 rounded-lg bg-[#0b1220] border border-white/10 p-3">
+              <p class="text-white/80 text-sm">Tip: Move your cursor or tap areas on the map to view quick notes.</p>
+            </div>
+            <button id="resetMap" class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-400 text-[#0b1220] font-semibold px-4 py-2 rounded-lg transition">Reset highlights</button>
+          </div>
+
+          <div class="mt-4 rounded-xl border border-white/10 bg-[#0f172a] p-4">
+            <h4 class="font-extrabold">Get help fast</h4>
+            <p class="text-white/80 text-sm mt-2">Fever after travel to an endemic area? Seek testing and treatment immediately.</p>
+            <a href="https://www.who.int/teams/global-malaria-programme" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#0b1220] font-semibold px-3 py-2 rounded-lg transition">WHO Malaria Programme</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-6 mt-16 mb-10">
+    <div class="rounded-2xl bg-[#0c1524] border border-white/10 p-6 sm:p-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h5 class="font-extrabold">Why it matters</h5>
+          <p class="text-white/70 mt-2">Malaria disrupts families, education, and economies. With the right tools, communities can drive cases toward zero.</p>
+        </div>
+        <div>
+          <h5 class="font-extrabold">Resources</h5>
+          <ul class="mt-2 space-y-2 text-emerald-300">
+            <li><a class="hover:underline" href="https://www.who.int/teams/global-malaria-programme" target="_blank" rel="noopener">WHO: Global Malaria Programme</a></li>
+            <li><a class="hover:underline" href="https://www.cdc.gov/malaria/" target="_blank" rel="noopener">CDC: Malaria</a></li>
+            <li><a class="hover:underline" href="https://www.rollbackmalaria.org/" target="_blank" rel="noopener">Roll Back Malaria</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-6 text-xs text-white/50">This page is educational and not medical advice. Follow local guidance and consult a health professional for diagnosis and treatment.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Map tooltip + interaction
+    (function(){
+      const svg = document.querySelector('#map svg');
+      const regions = svg.querySelectorAll('[data-region]');
+      const tip = svg.querySelector('#tooltip');
+      const tipBox = svg.querySelector('#tipBox');
+      const tipTitle = svg.querySelector('#tipTitle');
+      const tipNote = svg.querySelector('#tipNote');
+      const resetBtn = document.getElementById('resetMap');
+
+      function showTip(evt, title, note) {
+        tipTitle.textContent = title;
+        tipNote.textContent = note;
+        const bbox = tipBox.getBBox();
+        let x = evt.offsetX + 18;
+        let y = evt.offsetY - 10;
+        // keep inside view
+        x = Math.max(12, Math.min(x, 1200 - bbox.width - 12));
+        y = Math.max(12, Math.min(y, 675 - bbox.height - 12));
+        tip.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        tip.style.opacity = 1;
+      }
+      function hideTip() { tip.style.opacity = 0; }
+
+      regions.forEach(r => {
+        r.setAttribute('tabindex', '0');
+        r.addEventListener('mouseenter', (e)=> {
+          r.style.opacity = 0.95;
+          showTip(e, r.dataset.region, r.dataset.note);
+        });
+        r.addEventListener('mousemove', (e)=> showTip(e, r.dataset.region, r.dataset.note));
+        r.addEventListener('mouseleave', ()=> { r.style.opacity = r.dataset.baseOpacity || r.getAttribute('opacity') || 0.6; hideTip(); });
+        r.addEventListener('focus', (e)=> { r.classList.add('focus-ring'); r.style.opacity = 0.95; showTip(e, r.dataset.region, r.dataset.note); });
+        r.addEventListener('blur', ()=> { r.classList.remove('focus-ring'); r.style.opacity = r.dataset.baseOpacity || r.getAttribute('opacity') || 0.6; hideTip(); });
+        r.addEventListener('click', (e)=> {
+          regions.forEach(o => { o.style.filter = 'grayscale(70%) brightness(0.8)'; o.style.opacity = (o===r)? 1 : 0.35; });
+          showTip(e, r.dataset.region, r.dataset.note);
+        });
+        r.dataset.baseOpacity = r.getAttribute('opacity') || '0.6';
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        regions.forEach(o => { o.style.filter = 'none'; o.style.opacity = o.dataset.baseOpacity; });
+        hideTip();
+      });
+    })();
+
+    // Checklist download (simple text file)
+    (function(){
+      const btn = document.getElementById('downloadChecklist');
+      const msg = document.getElementById('dlMsg');
+      const lines = [
+        'Malaria Prevention Checklist',
+        '--------------------------------',
+        '[ ] Sleep under an insecticide-treated net every night',
+        '[ ] Use repellent from dusk to dawn',
+        '[ ] Wear long sleeves and trousers after sunset',
+        '[ ] Take recommended preventive medicines if advised',
+        '[ ] Seek testing promptly for fever or chills',
+        '[ ] Clear standing water near your home'
+      ];
+      btn.addEventListener('click', ()=>{
+        const blob = new Blob([lines.join('\n')], {type: 'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'malaria-prep-checklist.txt';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        msg.classList.remove('hidden');
+        setTimeout(()=> msg.classList.add('hidden'), 4000);
+      });
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8d99f759047d4',t:'MTc1NzYxMTM3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

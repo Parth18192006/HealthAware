@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaxInfo - Your Complete Vaccination Guide</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            background: #FF5722;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background: #E64A19;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2E7D32;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .importance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .importance-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .importance-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .importance-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .importance-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2E7D32;
+        }
+        
+        .age-groups-section {
+            background: #f8f9fa;
+        }
+        
+        .age-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .age-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .age-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .age-header {
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .age-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .age-content {
+            padding: 30px;
+        }
+        
+        .vaccine-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .vaccine-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .vaccine-list li:before {
+            content: "💉";
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .why-important {
+            background: #E8F5E8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .why-important h4 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .myths-section {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+        
+        .myths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .myth-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .myth-card h4 {
+            color: #FFCDD2;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .fact-card h4 {
+            color: #C8E6C9;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .side-effects-section {
+            background: #FFF3E0;
+        }
+        
+        .side-effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .side-effect-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .severity-mild {
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .severity-moderate {
+            border-left: 5px solid #FF9800;
+        }
+        
+        .severity-rare {
+            border-left: 5px solid #F44336;
+        }
+        
+        .footer {
+            background: #2E7D32;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #C8E6C9;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #E8F5E8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #C8E6C9;
+        }
+        
+        .disclaimer {
+            background: #FFEB3B;
+            color: #333;
+            padding: 20px;
+            margin: 40px 0;
+            border-radius: 10px;
+            border-left: 5px solid #FFC107;
+        }
+        
+        .disclaimer h4 {
+            margin-bottom: 10px;
+            color: #F57F17;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .importance-grid,
+            .age-timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>💉 Vaccine Information</h1>
+            <p>Your comprehensive guide to understanding vaccines, their importance at different life stages, and making informed health decisions for you and your family.</p>
+            <button class="cta-button" onclick="scrollToSection('age-groups')">Find Your Age Group</button>
+        </div>
+    </section>
+
+    <!-- Why Vaccines Are Important -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Vaccines Are Crucial</h2>
+            <p class="section-subtitle">Vaccines are one of the most important tools we have to prevent serious diseases and protect public health.</p>
+            
+            <div class="importance-grid">
+                <div class="importance-card">
+                    <div class="importance-icon">🛡️</div>
+                    <h3>Individual Protection</h3>
+                    <p>Vaccines train your immune system to recognize and fight specific diseases before they can make you seriously ill.</p>
+                </div>
+                
+                <div class="importance-card">
+                    <div class="importance-icon">👥</div>
+                    <h3>Community Immunity</h3>
+                    <p>When most people are vaccinated, it creates "herd immunity" that protects those who cannot be vaccinated due to medical conditions.</p>
+                </div>
+                
+                <div class="importance-card">
+                    <div class="importance-icon">🌍</div>
+                    <h3>Disease Eradication</h3>
+                    <p>Vaccines have successfully eliminated diseases like smallpox and nearly eradicated polio worldwide.</p>
+                </div>
+                
+                <div class="importance-card">
+                    <div class="importance-icon">💰</div>
+                    <h3>Cost-Effective</h3>
+                    <p>Prevention through vaccination is much more cost-effective than treating diseases after they occur.</p>
+                </div>
+                
+                <div class="importance-card">
+                    <div class="importance-icon">👶</div>
+                    <h3>Protect Vulnerable</h3>
+                    <p>Vaccines protect infants, elderly, and immunocompromised individuals who are at highest risk for complications.</p>
+                </div>
+                
+                <div class="importance-card">
+                    <div class="importance-icon">📊</div>
+                    <h3>Proven Safety</h3>
+                    <p>Vaccines undergo rigorous testing and continuous monitoring to ensure they are safe and effective.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Age Groups Section -->
+    <section class="section age-groups-section" id="age-groups">
+        <div class="container">
+            <h2 class="section-title">Vaccination by Age Group</h2>
+            <p class="section-subtitle">Different vaccines are recommended at different life stages to provide optimal protection when you need it most.</p>
+            
+            <div class="age-timeline">
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>👶 Infants (0-12 months)</h3>
+                        <p>Building Early Protection</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>Hepatitis B (birth, 1-2 months, 6-18 months)</li>
+                            <li>DTaP - Diphtheria, Tetanus, Pertussis (2, 4, 6 months)</li>
+                            <li>Hib - Haemophilus influenzae type b (2, 4, 6 months)</li>
+                            <li>Polio (2, 4, 6-18 months)</li>
+                            <li>PCV13 - Pneumococcal (2, 4, 6, 12-15 months)</li>
+                            <li>Rotavirus (2, 4, 6 months)</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>Infants have immature immune systems and are most vulnerable to serious complications from diseases. Early vaccination provides protection when maternal antibodies fade.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>🧒 Toddlers (1-3 years)</h3>
+                        <p>Completing Primary Series</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>MMR - Measles, Mumps, Rubella (12-15 months)</li>
+                            <li>Varicella - Chickenpox (12-15 months)</li>
+                            <li>Hepatitis A (12-23 months, 2 doses)</li>
+                            <li>DTaP booster (15-18 months)</li>
+                            <li>Hib booster (12-15 months)</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>Toddlers become more mobile and social, increasing disease exposure. This age completes the primary vaccination series for long-term protection.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>🎒 School Age (4-10 years)</h3>
+                        <p>School Entry Requirements</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>DTaP booster (4-6 years)</li>
+                            <li>MMR booster (4-6 years)</li>
+                            <li>Varicella booster (4-6 years)</li>
+                            <li>Polio booster (4-6 years)</li>
+                            <li>Annual Influenza vaccine</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>School environments increase disease transmission risk. Booster shots ensure continued immunity as the immune system matures and antibody levels may decline.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>🧑‍🎓 Adolescents (11-18 years)</h3>
+                        <p>Teen-Specific Protection</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>Tdap booster (11-12 years)</li>
+                            <li>HPV - Human Papillomavirus (11-12 years, 2-3 doses)</li>
+                            <li>Meningococcal ACWY (11-12 years, booster at 16)</li>
+                            <li>Annual Influenza vaccine</li>
+                            <li>COVID-19 vaccine and boosters</li>
+                            <li>COVID-19  Shield</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>Adolescents face increased risk of meningitis and HPV-related cancers. This is the optimal age for HPV vaccination before potential exposure.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>👨‍💼 Adults (19-64 years)</h3>
+                        <p>Maintaining Protection</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>Tdap (every 10 years or during pregnancy)</li>
+                            <li>Annual Influenza vaccine</li>
+                            <li>HPV (up to age 26, sometimes up to 45)</li>
+                            <li>Shingles/Zoster (age 50+)</li>
+                            <li>COVID-19 vaccine and boosters</li>
+                            <li>COVID-19 Shield</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>Adults need boosters to maintain immunity. Pregnant women need specific vaccines to protect themselves and their babies. Work and travel may require additional vaccines.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header">
+                        <h3>👴 Seniors (65+ years)</h3>
+                        <p>Enhanced Protection</p>
+                    </div>
+                    <div class="age-content">
+                        <ul class="vaccine-list">
+                            <li>High-dose Influenza vaccine (annual)</li>
+                            <li>Pneumococcal vaccines (PCV13, PPSV23)</li>
+                            <li>Shingles/Zoster vaccine</li>
+                            <li>Tdap booster (every 10 years)</li>
+                            <li>COVID-19 vaccine and boosters</li>
+                            <li>COVID-19 Shield</li>
+                        </ul>
+                        <div class="why-important">
+                            <h4>Why Critical at This Age:</h4>
+                            <p>Aging immune systems become less effective. Seniors face higher risk of complications from infections and may need higher-dose vaccines for better protection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Myths vs Facts -->
+    <section class="section myths-section">
+        <div class="container">
+            <h2 class="section-title">Common Myths vs Facts</h2>
+            <p class="section-subtitle">Let's address common misconceptions about vaccines with scientific facts.</p>
+            
+            <div class="myths-grid">
+                <div class="myth-card">
+                    <h4>❌ MYTH: Vaccines cause autism</h4>
+                    <p>This claim has been thoroughly debunked by numerous large-scale studies involving millions of children. There is no link between vaccines and autism.</p>
+                </div>
+                
+                <div class="myth-card fact-card">
+                    <h4>✅ FACT: Vaccines are rigorously tested</h4>
+                    <p>Vaccines undergo years of clinical trials involving thousands of participants before approval, followed by continuous safety monitoring.</p>
+                </div>
+                
+                <div class="myth-card">
+                    <h4>❌ MYTH: Natural immunity is better</h4>
+                    <p>While natural infection can provide immunity, it comes with serious risks of complications, hospitalization, and death that vaccines avoid.</p>
+                </div>
+                
+                <div class="myth-card fact-card">
+                    <h4>✅ FACT: Vaccines contain safe ingredients</h4>
+                    <p>Vaccine ingredients are present in tiny amounts and are either naturally occurring in the body or safely eliminated. They're much safer than the diseases they prevent.</p>
+                </div>
+                
+                <div class="myth-card">
+                    <h4>❌ MYTH: Too many vaccines overwhelm the immune system</h4>
+                    <p>Children's immune systems can handle thousands of antigens daily. Modern vaccines contain fewer antigens than older versions while providing better protection.</p>
+                </div>
+                
+                <div class="myth-card fact-card">
+                    <h4>✅ FACT: Vaccines save millions of lives</h4>
+                    <p>The WHO estimates that vaccines prevent 2-3 million deaths annually and have eliminated or controlled many deadly diseases worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side Effects -->
+    <section class="section side-effects-section">
+        <div class="container">
+            <h2 class="section-title">Understanding Side Effects</h2>
+            <p class="section-subtitle">Most vaccine side effects are mild and temporary. Serious side effects are extremely rare.</p>
+            
+            <div class="side-effects-grid">
+                <div class="side-effect-card severity-mild">
+                    <h3>🟢 Common & Mild (Very Common)</h3>
+                    <ul>
+                        <li>Pain, redness, or swelling at injection site</li>
+                        <li>Low-grade fever</li>
+                        <li>Mild fatigue or irritability</li>
+                        <li>Headache</li>
+                        <li>Muscle aches</li>
+                    </ul>
+                    <p><strong>Duration:</strong> Usually resolve within 1-3 days</p>
+                    <p><strong>Treatment:</strong> Rest, fluids, over-the-counter pain relievers</p>
+                </div>
+                
+                <div class="side-effect-card severity-moderate">
+                    <h3>🟡 Moderate (Uncommon)</h3>
+                    <ul>
+                        <li>High fever (over 101°F)</li>
+                        <li>Significant swelling at injection site</li>
+                        <li>Persistent crying in infants</li>
+                        <li>Temporary joint pain</li>
+                        <li>Mild rash</li>
+                    </ul>
+                    <p><strong>Duration:</strong> Usually resolve within a few days</p>
+                    <p><strong>Action:</strong> Contact healthcare provider if concerned</p>
+                </div>
+                
+                <div class="side-effect-card severity-rare">
+                    <h3>🔴 Serious (Very Rare)</h3>
+                    <ul>
+                        <li>Severe allergic reaction (anaphylaxis)</li>
+                        <li>Febrile seizures</li>
+                        <li>Shoulder injury (SIRVA)</li>
+                        <li>Intussusception (rotavirus vaccine)</li>
+                    </ul>
+                    <p><strong>Frequency:</strong> Less than 1 in 100,000 to 1 in 1,000,000</p>
+                    <p><strong>Action:</strong> Seek immediate medical attention</p>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <h4>⚠️ Important Medical Disclaimer</h4>
+                <p>This information is for educational purposes only and should not replace professional medical advice. Always consult with your healthcare provider about vaccines and any concerns you may have. They can provide personalized recommendations based on your medical history and current health status.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Vaccine Information</h4>
+                    <ul>
+                        <li><a href="#" onclick="showInfo('Schedule')">Vaccination Schedule</a></li>
+                        <li><a href="#" onclick="showInfo('Travel')">Travel Vaccines</a></li>
+                        <li><a href="#" onclick="showInfo('Pregnancy')">Vaccines in Pregnancy</a></li>
+                        <li><a href="#" onclick="showInfo('Immunocompromised')">Special Populations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#" onclick="showResource('CDC')">CDC Guidelines</a></li>
+                        <li><a href="#" onclick="showResource('WHO')">WHO Information</a></li>
+                        <li><a href="#" onclick="showResource('Research')">Scientific Studies</a></li>
+                        <li><a href="#" onclick="showResource('VIS')">Vaccine Information Statements</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Find Care</h4>
+                    <ul>
+                        <li><a href="#" onclick="showCare('Locator')">Vaccine Provider Locator</a></li>
+                        <li><a href="#" onclick="showCare('Insurance')">Insurance Coverage</a></li>
+                        <li><a href="#" onclick="showCare('Free')">Free/Low-Cost Vaccines</a></li>
+                        <li><a href="#" onclick="showCare('Records')">Vaccination Records</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" onclick="showSupport('FAQ')">Frequently Asked Questions</a></li>
+                        <li><a href="#" onclick="showSupport('Concerns')">Address Concerns</a></li>
+                        <li><a href="#" onclick="showSupport('Reactions')">Report Side Effects</a></li>
+                        <li><a href="#" onclick="showSupport('Contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p>&copy; 2024 VaxInfo. All rights reserved. | Information based on CDC, WHO, and peer-reviewed medical research.</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        function showInfo(topic) {
+            const messages = {
+                'Schedule': 'The CDC provides detailed vaccination schedules for all ages. Your healthcare provider can help create a personalized schedule based on your needs.',
+                'Travel': 'Travel vaccines depend on your destination, activities, and health status. Consult a travel medicine specialist 4-6 weeks before departure.',
+                'Pregnancy': 'Certain vaccines like Tdap and flu are recommended during pregnancy to protect both mother and baby. Others should be avoided.',
+                'Immunocompromised': 'People with weakened immune systems may need modified vaccine schedules and should avoid live vaccines. Consult your specialist.'
+            };
+            alert(messages[topic]);
+        }
+        
+        function showResource(resource) {
+            const messages = {
+                'CDC': 'The CDC provides the most up-to-date vaccine recommendations and safety information for the United States.',
+                'WHO': 'The World Health Organization offers global vaccination guidelines and disease surveillance data.',
+                'Research': 'Thousands of peer-reviewed studies confirm vaccine safety and effectiveness. PubMed is a great resource for scientific literature.',
+                'VIS': 'Vaccine Information Statements explain benefits and risks of each vaccine in easy-to-understand language.'
+            };
+            alert(messages[resource]);
+        }
+        
+        function showCare(service) {
+            const messages = {
+                'Locator': 'Use the CDC\'s vaccine finder tool or contact your local health department to find vaccination providers near you.',
+                'Insurance': 'Most insurance plans cover recommended vaccines at no cost. Check with your provider about coverage details.',
+                'Free': 'The Vaccines for Children program provides free vaccines to eligible children. Many health departments offer low-cost adult vaccines.',
+                'Records': 'Keep vaccination records safe and up-to-date. Many states have immunization registries to track your vaccines.'
+            };
+            alert(messages[service]);
+        }
+        
+        function showSupport(support) {
+            const messages = {
+                'FAQ': 'Common questions about vaccine safety, effectiveness, and scheduling are answered by medical experts.',
+                'Concerns': 'It\'s normal to have questions about vaccines. Discuss any concerns with your healthcare provider for personalized advice.',
+                'Reactions': 'Report any adverse events to VAERS (Vaccine Adverse Event Reporting System) to help monitor vaccine safety.',
+                'Contact': 'For medical questions, contact your healthcare provider. For general information, consult CDC or WHO resources.'
+            };
+            alert(messages[support]);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98869c0fc2ea1daf',t:'MTc1OTQzMzM3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

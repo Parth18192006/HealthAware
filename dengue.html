@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stop Dengue Before It Bites</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --danger:#ef4444; /* red-500 */
+      --danger-700:#b91c1c;
+      --hazard:#f59e0b; /* amber-500 */
+      --ink:#0b0f14;
+      --ink-2:#0f172a; /* slate-900-ish */
+      --acid:#fde047; /* yellow-300 for accents */
+      --success:#22c55e;
+    }
+    html,body{height:100%;}
+    body{font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: radial-gradient(1200px 600px at 80% -10%, rgba(239,68,68,.12), transparent 60%), linear-gradient(180deg, #0b0f14 0%, #0f172a 100%);}
+    .title{font-family:'Montserrat', system-ui, sans-serif;}
+    /* Flip card */
+    .flip{
+      perspective:1000px;
+    }
+    .flip-inner{
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+      transform-style:preserve-3d;
+    }
+    .flip.flipped .flip-inner{
+      transform: rotateY(180deg);
+    }
+    .flip-face{
+      backface-visibility:hidden;
+    }
+    .flip-back{transform: rotateY(180deg);}
+    /* Hazard stripe divider */
+    .hazard{
+      background-image: repeating-linear-gradient(-45deg, #f59e0b 0 16px, #0b0f14 16px 32px);
+    }
+    /* Game styles */
+    .game-item.cleanable:hover{filter:brightness(1.1);}
+    .pulse{
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{transform:scale(1); opacity:1}
+      50%{transform:scale(1.06); opacity:.9}
+      100%{transform:scale(1); opacity:1}
+    }
+    .glow{
+      box-shadow: 0 0 0 3px rgba(239,68,68,.25), 0 10px 30px -10px rgba(239,68,68,.35);
+    }
+    .card-glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+    }
+    .accent-underline{
+      background-image: linear-gradient(120deg, rgba(245,158,11,.5), rgba(239,68,68,.5));
+      background-repeat:no-repeat;
+      background-size: 100% .3em;
+      background-position: 0 95%;
+    }
+  </style>
+</head>
+<body class="text-slate-100">
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <!-- subtle grid -->
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff15" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+      </svg>
+    </div>
+
+    <nav class="max-w-7xl mx-auto px-6 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Mosquito hazard mark -->
+        <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-400/40 flex items-center justify-center glow">
+          <svg viewBox="0 0 64 64" class="w-6 h-6 text-red-400" fill="currentColor" aria-hidden="true">
+            <!-- simplified mosquito silhouette -->
+            <path d="M32 26c-3 0-5-2-5-5s2-5 5-5 5 2 5 5-2 5-5 5zM29 28l-9-6c-1-.7-2.3-.4-3 .6s-.4 2.3.6 3l8.5 5.7-10.7 1.5c-1.2.2-2 1.2-1.8 2.4.2 1.2 1.2 2 2.4 1.8l12.5-1.7 5.5 3.7V54c0 1.1.9 2 2 2s2-.9 2-2V38.8l5.5-3.7 12.5 1.7c1.2.2 2.2-.7 2.4-1.8.2-1.2-.7-2.2-1.8-2.4l-10.7-1.5 8.5-5.7c1-.7 1.2-2 .6-3s-2-1.2-3-.6l-9 6-6 4-6-4z"/>
+            <path d="M12 56c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2s2 .9 2 2v6c0 1.1-.9 2-2 2zm40 0c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2s2 .9 2 2v6c0 1.1-.9 2-2 2z"/>
+          </svg>
+        </div>
+        <span class="title text-xl font-extrabold tracking-wide">Dengue Alert</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#what" class="hover:text-yellow-300">What</a>
+        <a href="#symptoms" class="hover:text-yellow-300">Symptoms</a>
+        <a href="#prevention" class="hover:text-yellow-300">Prevention</a>
+        <a href="#treatment" class="hover:text-yellow-300">Treatment & Myths</a>
+        <a href="#game" class="px-3 py-1 rounded-full bg-red-600 hover:bg-red-700 text-white transition glow">Play Game</a>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 pt-12 pb-16 md:pt-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-300 text-xs uppercase tracking-widest">Public Health Warning</div>
+          <h1 class="title text-4xl md:text-6xl font-extrabold leading-tight">
+            <span class="text-red-500">Stop Dengue</span> Before It Bites
+          </h1>
+          <p class="text-slate-300 text-lg max-w-xl">
+            Dengue Fever spreads fast through Aedes mosquitoes. Act now: know the signs, prevent bites, and eliminate stagnant water.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#prevention" class="px-5 py-3 rounded-lg bg-yellow-500 text-black font-semibold hover:bg-yellow-400 transition">How to Prevent</a>
+            <a href="#game" class="px-5 py-3 rounded-lg border border-red-500/50 text-red-300 hover:bg-red-600/15 transition">End Breeding Game</a>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-400">
+            <div class="w-2 h-2 rounded-full bg-red-500 pulse"></div>
+            <span>Urgent: Remove standing water weekly.</span>
+          </div>
+        </div>
+        <div class="relative">
+          <!-- Hero visual: mosquito silhouette + alert text -->
+          <div class="relative rounded-2xl card-glass p-6 md:p-8 overflow-hidden">
+            <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-red-600/20 blur-3xl"></div>
+            <div class="relative">
+              <svg viewBox="0 0 320 220" class="w-full">
+                <!-- hazard tape backdrop -->
+                <defs>
+                  <pattern id="haz" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+                    <rect width="24" height="24" fill="#0b0f14"/>
+                    <path d="M0 0 L24 0 L0 24 Z" fill="#f59e0b90"/>
+                    <path d="M24 24 L0 24 L24 0 Z" fill="#f59e0b90"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="320" height="220" fill="url(#haz)"/>
+                <!-- mosquito -->
+                <g transform="translate(40,10)" fill="#ef4444" opacity="0.9">
+                  <path d="M120 70c-12 0-22-10-22-22s10-22 22-22 22 10 22 22-10 22-22 22z"/>
+                  <path d="M116 78l-54-36c-6-4-14-2-18 4-4 6-2 14 4 18l51 34-64 9c-7 1-12 7-11 14 1 7 7 12 14 11l75-10 33 22v70c0 7 6 12 12 12s12-6 12-12v-70l33-22 75 10c7 1 13-4 14-11 1-7-4-13-11-14l-64-9 51-34c6-4 8-12 4-18-4-6-12-8-18-4l-54 36-36 24-36-24z"/>
+                </g>
+                <!-- alert text -->
+                <text x="160" y="200" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="800" font-size="22">STOP DENGUE</text>
+              </svg>
+              <div class="mt-4 text-center">
+                <p class="text-sm text-slate-300">A single mosquito can spread dengue to your whole family.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="hazard h-3 w-full"></div>
+  </header>
+
+  <!-- What is Dengue -->
+  <section id="what" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <h2 class="title text-3xl md:text-4xl font-extrabold accent-underline">What is Dengue?</h2>
+        <p class="text-slate-300 leading-relaxed">
+          Dengue is a mosquito-borne viral infection caused by the dengue virus, spread mainly by Aedes aegypti mosquitoes. It can cause high fever, severe aches, and in some cases dangerous complications. There’s no specific antiviral cure — prevention and early medical care are critical.
+        </p>
+        <ul class="text-slate-300 space-y-2">
+          <li class="flex items-start gap-3"><span class="text-yellow-400">•</span> Bites during daytime, especially early morning and late afternoon.</li>
+          <li class="flex items-start gap-3"><span class="text-yellow-400">•</span> Breeds in clean, stagnant water in and around homes.</li>
+          <li class="flex items-start gap-3"><span class="text-yellow-400">•</span> If symptoms worsen, seek care immediately.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl card-glass p-6 md:p-8">
+        <div class="grid grid-cols-3 gap-4">
+          <div class="text-center p-4 rounded-xl bg-red-600/10 border border-red-500/30">
+            <div class="mx-auto w-10 h-10 rounded-full bg-red-600/30 flex items-center justify-center">
+              <span class="text-xl">🦟</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Mosquito-borne</p>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-yellow-500/10 border border-yellow-400/30">
+            <div class="mx-auto w-10 h-10 rounded-full bg-yellow-500/30 flex items-center justify-center">
+              <span class="text-xl">⏰</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Daytime biter</p>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+            <div class="mx-auto w-10 h-10 rounded-full bg-emerald-500/30 flex items-center justify-center">
+              <span class="text-xl">💧</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">Stagnant water</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Symptoms flip cards -->
+  <section id="symptoms" class="bg-[#0e1420]">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="title text-3xl md:text-4xl font-extrabold">Symptoms</h2>
+        <p class="text-sm text-slate-400">Tap a card to flip between mild symptoms and severe warning signs.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <button class="flip group relative rounded-2xl card-glass p-0 text-left focus:outline-none focus:ring-2 focus:ring-red-500/60" aria-label="Flip symptom card 1">
+          <div class="flip-inner rounded-2xl">
+            <div class="flip-face p-6 min-h-[200px] flex flex-col justify-between">
+              <div>
+                <div class="text-yellow-300 text-sm mb-3">Mild</div>
+                <h3 class="title text-xl font-bold">High Fever</h3>
+                <p class="text-slate-300 mt-2">40°C/104°F, sudden onset.</p>
+              </div>
+              <div class="text-slate-400 text-xs">Tap to see warning signs →</div>
+            </div>
+            <div class="flip-face flip-back p-6 min-h-[200px] bg-red-600/10 border-t border-red-500/20 rounded-2xl">
+              <div class="text-red-400 text-sm mb-3">Severe Warning</div>
+              <h3 class="title text-xl font-bold">Persistent Vomiting</h3>
+              <p class="text-slate-300 mt-2">Or severe abdominal pain — seek care.</p>
+            </div>
+          </div>
+        </button>
+        <!-- Card 2 -->
+        <button class="flip group relative rounded-2xl card-glass p-0 text-left focus:outline-none focus:ring-2 focus:ring-red-500/60" aria-label="Flip symptom card 2">
+          <div class="flip-inner rounded-2xl">
+            <div class="flip-face p-6 min-h-[200px] flex flex-col justify-between">
+              <div>
+                <div class="text-yellow-300 text-sm mb-3">Mild</div>
+                <h3 class="title text-xl font-bold">Severe Aches</h3>
+                <p class="text-slate-300 mt-2">Muscle, bone, and joint pain.</p>
+              </div>
+              <div class="text-slate-400 text-xs">Tap to see warning signs →</div>
+            </div>
+            <div class="flip-face flip-back p-6 min-h-[200px] bg-red-600/10 border-t border-red-500/20 rounded-2xl">
+              <div class="text-red-400 text-sm mb-3">Severe Warning</div>
+              <h3 class="title text-xl font-bold">Bleeding</h3>
+              <p class="text-slate-300 mt-2">Nose/gums bleeding or black stools.</p>
+            </div>
+          </div>
+        </button>
+        <!-- Card 3 -->
+        <button class="flip group relative rounded-2xl card-glass p-0 text-left focus:outline-none focus:ring-2 focus:ring-red-500/60" aria-label="Flip symptom card 3">
+          <div class="flip-inner rounded-2xl">
+            <div class="flip-face p-6 min-h-[200px] flex flex-col justify-between">
+              <div>
+                <div class="text-yellow-300 text-sm mb-3">Mild</div>
+                <h3 class="title text-xl font-bold">Headache & Retro-orbital Pain</h3>
+                <p class="text-slate-300 mt-2">Pain behind the eyes.</p>
+              </div>
+              <div class="text-slate-400 text-xs">Tap to see warning signs →</div>
+            </div>
+            <div class="flip-face flip-back p-6 min-h-[200px] bg-red-600/10 border-t border-red-500/20 rounded-2xl">
+              <div class="text-red-400 text-sm mb-3">Severe Warning</div>
+              <h3 class="title text-xl font-bold">Drowsiness or Restlessness</h3>
+              <p class="text-slate-300 mt-2">Signs of shock — urgent care needed.</p>
+            </div>
+          </div>
+        </button>
+        <!-- Card 4 -->
+        <button class="flip group relative rounded-2xl card-glass p-0 text-left focus:outline-none focus:ring-2 focus:ring-red-500/60" aria-label="Flip symptom card 4">
+          <div class="flip-inner rounded-2xl">
+            <div class="flip-face p-6 min-h-[200px] flex flex-col justify-between">
+              <div>
+                <div class="text-yellow-300 text-sm mb-3">Mild</div>
+                <h3 class="title text-xl font-bold">Rash & Nausea</h3>
+                <p class="text-slate-300 mt-2">With fatigue and low appetite.</p>
+              </div>
+              <div class="text-slate-400 text-xs">Tap to see warning signs →</div>
+            </div>
+            <div class="flip-face flip-back p-6 min-h-[200px] bg-red-600/10 border-t border-red-500/20 rounded-2xl">
+              <div class="text-red-400 text-sm mb-3">Severe Warning</div>
+              <h3 class="title text-xl font-bold">Cold, Clammy Skin</h3>
+              <p class="text-slate-300 mt-2">With rapid, weak pulse — emergency.</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="hazard h-3 w-full"></div>
+  </section>
+
+  <!-- Prevention -->
+  <section id="prevention" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Prevention</h2>
+      <span class="text-sm text-slate-400">Simple steps that save lives.</span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Nets -->
+      <div class="rounded-2xl card-glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+              <path fill="#f59e0b" d="M8 18h48v4H8zm0 8h48v4H8zm0 8h48v4H8zm0 8h48v4H8z"/>
+              <rect x="10" y="14" width="44" height="36" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="title text-xl font-bold">Use Nets & Screens</h3>
+        </div>
+        <p class="text-slate-300 mt-3">Sleep under insecticide-treated nets and install window/door screens.</p>
+      </div>
+      <!-- Repellents -->
+      <div class="rounded-2xl card-glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+              <rect x="24" y="10" width="16" height="30" rx="4" fill="#f59e0b"/>
+              <rect x="22" y="38" width="20" height="16" rx="3" fill="#f59e0b80"/>
+              <circle cx="32" cy="46" r="2" fill="#0b0f14"/>
+            </svg>
+          </div>
+          <h3 class="title text-xl font-bold">Apply Repellents</h3>
+        </div>
+        <p class="text-slate-300 mt-3">Use repellents with DEET, picaridin, or IR3535. Wear long sleeves.</p>
+      </div>
+      <!-- Clean Water Storage -->
+      <div class="rounded-2xl card-glass p-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="currentColor">
+              <path d="M20 20h24v24a12 12 0 0 1-24 0V20z" fill="#f59e0b"/>
+              <path d="M20 20h24v6H20z" fill="#f59e0b90"/>
+            </svg>
+          </div>
+          <h3 class="title text-xl font-bold">Clean Water Storage</h3>
+        </div>
+        <p class="text-slate-300 mt-3">Cover containers, scrub weekly, and drain stagnant water around your home.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatment & Myths -->
+  <section id="treatment" class="bg-[#0e1420]">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid lg:grid-cols-2 gap-10">
+        <!-- Treatment facts -->
+        <div>
+          <h2 class="title text-3xl md:text-4xl font-extrabold mb-4">Treatment</h2>
+          <div class="rounded-2xl card-glass p-6 space-y-4">
+            <p class="text-slate-300">Rest, fluids, and fever control are key. Seek care if symptoms worsen. Avoid aspirin/NSAIDs unless advised by a clinician.</p>
+            <ul class="text-slate-300 space-y-2">
+              <li class="flex items-start gap-3"><span class="text-green-400">✓</span> Drink oral rehydration solutions (ORS) or water frequently.</li>
+              <li class="flex items-start gap-3"><span class="text-green-400">✓</span> Paracetamol/acetaminophen for fever and pain.</li>
+              <li class="flex items-start gap-3"><span class="text-red-400">!</span> Go to a clinic if you see warning signs: bleeding, severe pain, vomiting, confusion, extreme weakness.</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Myth-busting slider -->
+        <div>
+          <h2 class="title text-3xl md:text-4xl font-extrabold mb-4">Myth‑Busting</h2>
+          <div class="rounded-2xl card-glass p-0 overflow-hidden">
+            <div class="flex items-center justify-between px-6 pt-6">
+              <div class="text-sm text-slate-400">Swipe or use arrows</div>
+              <div class="flex items-center gap-2">
+                <button id="mythPrev" class="p-2 rounded-lg bg-slate-800/60 hover:bg-slate-700/60">←</button>
+                <button id="mythNext" class="p-2 rounded-lg bg-slate-800/60 hover:bg-slate-700/60">→</button>
+              </div>
+            </div>
+            <div class="relative">
+              <div id="mythTrack" class="whitespace-nowrap transition-transform duration-500 ease-out">
+                <!-- Slide 1: Papaya leaf -->
+                <div class="inline-block align-top w-full">
+                  <div class="p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                      <span class="px-2 py-1 text-xs rounded bg-red-600/20 border border-red-500/40 text-red-300">Myth</span>
+                      <span class="text-slate-300">“Papaya leaf juice cures dengue.”</span>
+                    </div>
+                    <div class="rounded-xl p-4 bg-red-600/10 border border-red-500/30">
+                      <p class="text-slate-200 font-semibold">Fact</p>
+                      <p class="text-slate-300">There’s no proven cure. Some small studies suggest platelet effects, but evidence is limited and inconsistent. Do not rely on home remedies; seek medical advice.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Slide 2: Antibiotics -->
+                <div class="inline-block align-top w-full">
+                  <div class="p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                      <span class="px-2 py-1 text-xs rounded bg-red-600/20 border border-red-500/40 text-red-300">Myth</span>
+                      <span class="text-slate-300">“Antibiotics can treat dengue.”</span>
+                    </div>
+                    <div class="rounded-xl p-4 bg-red-600/10 border border-red-500/30">
+                      <p class="text-slate-200 font-semibold">Fact</p>
+                      <p class="text-slate-300">Dengue is viral, not bacterial. Antibiotics don’t work. Supportive care and monitoring for complications are essential.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Slide 3: Mosquito breeding -->
+                <div class="inline-block align-top w-full">
+                  <div class="p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                      <span class="px-2 py-1 text-xs rounded bg-red-600/20 border border-red-500/40 text-red-300">Myth</span>
+                      <span class="text-slate-300">“Only dirty water breeds mosquitoes.”</span>
+                    </div>
+                    <div class="rounded-xl p-4 bg-red-600/10 border border-red-500/30">
+                      <p class="text-slate-200 font-semibold">Fact</p>
+                      <p class="text-slate-300">Aedes mosquitoes prefer clean, stagnant water like in buckets, flower pots, tires, and gutters.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Dots -->
+              <div class="flex items-center justify-center gap-2 pb-6">
+                <button class="myth-dot w-2.5 h-2.5 rounded-full bg-slate-600" aria-label="Slide 1"></button>
+                <button class="myth-dot w-2.5 h-2.5 rounded-full bg-slate-700" aria-label="Slide 2"></button>
+                <button class="myth-dot w-2.5 h-2.5 rounded-full bg-slate-700" aria-label="Slide 3"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hazard h-3 w-full"></div>
+  </section>
+
+  <!-- End Mosquito Breeding Game -->
+  <section id="game" class="max-w-7xl mx-auto px-6 py-16">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">End Mosquito Breeding Game</h2>
+      <div class="text-sm text-slate-400 hidden md:block">Tap the water to “clean up” containers. Learn while you play.</div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Game panel -->
+      <div class="lg:col-span-2 rounded-2xl card-glass p-4 md:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-4">
+            <div class="px-3 py-1 rounded-lg bg-slate-800/60 text-slate-200">Time: <span id="time">30</span>s</div>
+            <div class="px-3 py-1 rounded-lg bg-slate-800/60 text-slate-200">Score: <span id="score">0</span></div>
+            <div class="px-3 py-1 rounded-lg bg-slate-800/60 text-slate-200">Cleaned: <span id="cleaned">0</span>/<span id="total">0</span></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="startBtn" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 font-semibold">Start</button>
+            <button id="resetBtn" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600">Reset</button>
+          </div>
+        </div>
+
+        <div id="board" class="relative w-full aspect-[16/9] overflow-hidden rounded-xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800">
+          <!-- Decorative yard -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#0b0f14"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect width="1600" height="900" fill="url(#sky)"/>
+            <rect y="700" width="1600" height="200" fill="#0a121e"/>
+            <g fill="#101827" opacity="0.8">
+              <rect x="100" y="720" width="1400" height="12" rx="6"/>
+              <rect x="100" y="760" width="1400" height="12" rx="6"/>
+              <rect x="100" y="800" width="1400" height="12" rx="6"/>
+            </g>
+          </svg>
+          <!-- Items will be injected here -->
+        </div>
+
+        <div id="gameMsg" class="mt-4 text-sm text-slate-300"></div>
+      </div>
+
+      <!-- How it teaches -->
+      <div class="rounded-2xl card-glass p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+            <span class="text-xl">🎯</span>
+          </div>
+          <h3 class="title text-xl font-bold">How to Play</h3>
+        </div>
+        <ol class="list-decimal list-inside text-slate-300 space-y-2">
+          <li>Press Start. Stagnant water appears in buckets, tires, pots, and gutters.</li>
+          <li>Tap the blue water to clean it up before time runs out.</li>
+          <li>Clear them all to boost your score and protect your home!</li>
+        </ol>
+        <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <p class="text-emerald-300 font-semibold">Tip</p>
+          <p class="text-slate-300">Do a 10‑minute weekly check: buckets, trays, tires, flower pots, gutters, and pet bowls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b0f14]">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="title text-xl font-extrabold">Dengue Alert</p>
+          <p class="text-slate-400 text-sm mt-1">Share with family and neighbors. Prevention starts at home.</p>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-slate-400">
+          <span>In an emergency, contact local health services.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Flip cards interaction
+    document.querySelectorAll('.flip').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        card.classList.toggle('flipped');
+      });
+      card.addEventListener('keypress', (e)=>{
+        if(e.key===' '|| e.key==='Enter'){ e.preventDefault(); card.click(); }
+      });
+    });
+
+    // Myth slider
+    (function(){
+      const track = document.getElementById('mythTrack');
+      const prev = document.getElementById('mythPrev');
+      const next = document.getElementById('mythNext');
+      const dots = Array.from(document.querySelectorAll('.myth-dot'));
+      let index = 0;
+      const total = 3;
+
+      function update(){
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d,i)=> d.style.backgroundColor = i===index ? '#94a3b8' : '#334155');
+      }
+      prev.addEventListener('click', ()=>{ index = (index-1+total)%total; update(); });
+      next.addEventListener('click', ()=>{ index = (index+1)%total; update(); });
+      dots.forEach((d,i)=> d.addEventListener('click', ()=>{ index=i; update(); }));
+      // Swipe support
+      let startX=null;
+      track.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
+      track.addEventListener('touchmove', e=>{
+        if(startX===null) return;
+        const dx = e.touches[0].clientX - startX;
+        if(Math.abs(dx)>60){
+          if(dx<0) next.click(); else prev.click();
+          startX=null;
+        }
+      }, {passive:true});
+      update();
+    })();
+
+    // Game logic
+    (function(){
+      const board = document.getElementById('board');
+      const startBtn = document.getElementById('startBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const timeEl = document.getElementById('time');
+      const scoreEl = document.getElementById('score');
+      const cleanedEl = document.getElementById('cleaned');
+      const totalEl = document.getElementById('total');
+      const msgEl = document.getElementById('gameMsg');
+
+      let timer = null;
+      let time = 30;
+      let score = 0;
+      let cleaned = 0;
+      let total = 0;
+      let items = [];
+      let running = false;
+
+      const TYPES = [
+        {name:'Bucket', make: makeBucket},
+        {name:'Tire', make: makeTire},
+        {name:'Flower Pot', make: makePot},
+        {name:'Gutter', make: makeGutter}
+      ];
+
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+
+      function clearBoard(){
+        items.forEach(it=> it.el.remove());
+        items = [];
+        cleaned = 0; total = 0;
+        cleanedEl.textContent = cleaned; totalEl.textContent = total;
+      }
+
+      function spawnSet(count=6){
+        clearBoard();
+        const boardRect = board.getBoundingClientRect();
+        const padding = 40;
+        for(let i=0;i<count;i++){
+          const t = TYPES[Math.floor(Math.random()*TYPES.length)];
+          const x = rand(padding, boardRect.width - 160);
+          const y = rand(padding+80, boardRect.height - 140);
+          const el = t.make(x,y);
+          board.appendChild(el);
+          items.push({el, cleaned:false, type:t.name});
+        }
+        total = items.length;
+        totalEl.textContent = total;
+      }
+
+      function start(){
+        if(running) return;
+        running = true;
+        score = 0; cleaned = 0; time = 30;
+        scoreEl.textContent = score;
+        cleanedEl.textContent = cleaned;
+        timeEl.textContent = time;
+        msgEl.textContent = 'Clean all the stagnant water you can!';
+        spawnSet(7);
+        timer = setInterval(tick, 1000);
+      }
+
+      function reset(){
+        running = false;
+        clearInterval(timer);
+        timer = null;
+        time = 30; score = 0; cleaned = 0; total = 0;
+        timeEl.textContent = time;
+        scoreEl.textContent = score;
+        cleanedEl.textContent = cleaned;
+        totalEl.textContent = total;
+        clearBoard();
+        msgEl.textContent = 'Press Start to begin.';
+      }
+
+      function tick(){
+        time--;
+        timeEl.textContent = time;
+        if(time<=0){
+          endGame();
+        } else {
+          // small chance to add a new item, to keep it lively
+          if(Math.random()<0.25 && items.length<10){
+            const t = TYPES[Math.floor(Math.random()*TYPES.length)];
+            const boardRect = board.getBoundingClientRect();
+            const x = rand(30, boardRect.width - 160);
+            const y = rand(90, boardRect.height - 140);
+            const el = t.make(x,y);
+            board.appendChild(el);
+            items.push({el, cleaned:false, type:t.name});
+            total++; totalEl.textContent = total;
+          }
+        }
+      }
+
+      function endGame(){
+        running = false;
+        clearInterval(timer);
+        timer = null;
+        const percent = total ? Math.round((cleaned/total)*100) : 0;
+        msgEl.innerHTML = percent>=80
+          ? `Excellent cleanup! You removed ${cleaned}/${total} breeding spots. ✅`
+          : `You cleaned ${cleaned}/${total}. Keep checking weekly to protect your family.`;
+      }
+
+      // Factory functions for SVG containers with clickable water
+      function makeBucket(x,y){
+        const wrap = makeWrap(x,y,140,120);
+        // bucket
+        const svg = s(`
+          <svg viewBox="0 0 140 120" class="w-[140px] h-[120px]">
+            <defs>
+              <linearGradient id="bucketBody" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1f2937"/>
+                <stop offset="100%" stop-color="#111827"/>
+              </linearGradient>
+            </defs>
+            <rect x="18" y="20" width="104" height="84" rx="10" fill="url(#bucketBody)" stroke="#334155" stroke-width="2"/>
+            <rect x="14" y="16" width="112" height="12" rx="6" fill="#0b0f14" stroke="#334155" stroke-width="2"/>
+            <ellipse cx="70" cy="52" rx="42" ry="10" fill="#38bdf866" class="water"></ellipse>
+            <ellipse cx="70" cy="50" rx="44" ry="12" fill="#60a5fa33"></ellipse>
+          </svg>
+        `);
+        wrap.appendChild(svg);
+        attachWaterLogic(wrap);
+        return wrap;
+      }
+
+      function makeTire(x,y){
+        const wrap = makeWrap(x,y,140,120);
+        const svg = s(`
+          <svg viewBox="0 0 140 120" class="w-[140px] h-[120px]">
+            <circle cx="70" cy="60" r="46" fill="#0b0f14" stroke="#334155" stroke-width="3"/>
+            <circle cx="70" cy="60" r="34" fill="#111827"/>
+            <ellipse cx="70" cy="60" rx="28" ry="10" fill="#38bdf888" class="water"></ellipse>
+          </svg>
+        `);
+        wrap.appendChild(svg);
+        attachWaterLogic(wrap);
+        return wrap;
+      }
+
+      function makePot(x,y){
+        const wrap = makeWrap(x,y,130,120);
+        const svg = s(`
+          <svg viewBox="0 0 130 120" class="w-[130px] h-[120px]">
+            <path d="M20 30h90l-12 70H32L20 30z" fill="#1f2937" stroke="#334155" stroke-width="2"/>
+            <rect x="16" y="22" width="98" height="12" rx="6" fill="#0b0f14" stroke="#334155" stroke-width="2"/>
+            <ellipse cx="65" cy="36" rx="40" ry="8" fill="#38bdf866" class="water"></ellipse>
+          </svg>
+        `);
+        wrap.appendChild(svg);
+        attachWaterLogic(wrap);
+        return wrap;
+      }
+
+      function makeGutter(x,y){
+        const wrap = makeWrap(x,y,200,90);
+        const svg = s(`
+          <svg viewBox="0 0 200 90" class="w-[200px] h-[90px]">
+            <rect x="10" y="30" width="180" height="30" rx="6" fill="#111827" stroke="#334155" stroke-width="2"/>
+            <rect x="10" y="24" width="180" height="10" rx="5" fill="#0b0f14" stroke="#334155" stroke-width="2"/>
+            <rect x="16" y="36" width="168" height="18" rx="4" fill="#38bdf866" class="water"></rect>
+          </svg>
+        `);
+        wrap.appendChild(svg);
+        attachWaterLogic(wrap);
+        return wrap;
+      }
+
+      function makeWrap(x,y,w,h){
+        const div = document.createElement('div');
+        div.className = 'game-item cleanable absolute cursor-pointer transition-transform';
+        div.style.left = x+'px';
+        div.style.top = y+'px';
+        div.style.width = w+'px';
+        div.style.height = h+'px';
+        div.setAttribute('tabindex','0');
+        return div;
+      }
+
+      function s(html){
+        const t = document.createElement('template');
+        t.innerHTML = html.trim();
+        return t.content.firstChild;
+      }
+
+      function attachWaterLogic(wrap){
+        const water = wrap.querySelector('.water');
+        water.style.transition = 'opacity .25s ease, transform .25s ease';
+        const clickClean = ()=>{
+          if(wrap.dataset.cleaned === '1' || !running) return;
+          wrap.dataset.cleaned = '1';
+          water.style.opacity = '0';
+          water.style.transform = 'scale(.7)';
+          cleaned++; cleanedEl.textContent = cleaned;
+          score += 10;
+          scoreEl.textContent = score;
+          wrap.classList.add('scale-95');
+          setTimeout(()=>wrap.classList.remove('scale-95'), 150);
+          // small chance to "refill" if time remains
+          if(Math.random()<0.15 && parseInt(timeEl.textContent)>5){
+            setTimeout(()=>{
+              if(!running) return;
+              water.style.opacity = '1';
+              water.style.transform = 'scale(1)';
+              wrap.dataset.cleaned = '0';
+              total++; totalEl.textContent = total;
+              msgEl.textContent = 'Rain refilled a container — keep checking!';
+            }, 1500);
+          }
+        };
+        wrap.addEventListener('click', clickClean);
+        wrap.addEventListener('keypress', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); clickClean(); }});
+      }
+
+      startBtn.addEventListener('click', start);
+      resetBtn.addEventListener('click', reset);
+
+      // Initialize
+      msgEl.textContent = 'Press Start to begin.';
+      totalEl.textContent = '0';
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd3df522e248d4',t:'MTc1NzY1NzQyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

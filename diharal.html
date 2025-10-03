@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diarrheal Diseases — Causes, Symptoms, Impact, Cure & Prevention</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'ui-sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eaf4ff',
+              100: '#d7e9ff',
+              200: '#a9cbff',
+              300: '#77a9ff',
+              400: '#4b86f0',
+              500: '#2c63d8',
+              600: '#1e4fb4',
+              700: '#183f8f',
+              800: '#142f6f',
+              900: '#0f2254'
+            },
+            accent: {
+              50: '#e6fffb',
+              100: '#bafdf3',
+              200: '#8bf6ea',
+              300: '#57e7de',
+              400: '#2fd0cc',
+              500: '#16b3b7',
+              600: '#0f8f93',
+              700: '#0c6d71',
+              800: '#0a5458',
+              900: '#083e41'
+            }
+          },
+          boxShadow: { soft: '0 10px 30px -12px rgba(44, 99, 216, 0.35)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .focus-ring:focus-visible { outline: 3px solid rgba(47,208,204,.6); outline-offset: 2px; border-radius: .75rem; }
+    .no-select { -webkit-tap-highlight-color: transparent; user-select: none; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 text-white min-h-screen">
+  <!-- Decorative orbs -->
+  <div aria-hidden="true" class="pointer-events-none fixed -top-24 -left-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -bottom-24 -right-24 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-brand-900/70 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Droplet + shield logo -->
+        <svg viewBox="0 0 64 64" class="w-8 h-8">
+          <defs>
+            <linearGradient id="dropGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#2c63d8"/>
+              <stop offset="100%" stop-color="#16b3b7"/>
+            </linearGradient>
+          </defs>
+        <path d="M32 6c8 10 16 18 16 28a16 16 0 1 1-32 0c0-10 8-18 16-28z" fill="url(#dropGrad)" opacity=".95"/>
+        <path d="M48 36c0 5-3 10-8 12-5-2-8-7-8-12 0-6 3-10 8-12 5 2 8 6 8 12z" fill="#7fdde0" opacity=".35"/>
+        </svg>
+        <span class="font-extrabold tracking-tight text-white text-lg">Diarrheal Diseases Guide</span>
+      </div>
+
+      <nav class="hidden md:flex gap-2">
+        <a href="#about" class="focus-ring px-3 py-2 rounded-lg hover:bg-white/10">About</a>
+        <a href="#learn" class="focus-ring px-3 py-2 rounded-lg hover:bg-white/10">Learn</a>
+        <a href="#care" class="focus-ring px-3 py-2 rounded-lg hover:bg-white/10">Care at Home</a>
+        <a href="#more" class="focus-ring px-3 py-2 rounded-lg hover:bg-white/10">More info</a>
+        <a href="#faq" class="focus-ring px-3 py-2 rounded-lg hover:bg-white/10">FAQs</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="printBtn" class="no-select focus-ring bg-white text-brand-900 font-semibold px-3 py-2 rounded-lg hover:bg-brand-100 active:scale-[.98] transition">
+          Print
+        </button>
+        <button id="shareBtn" class="no-select focus-ring px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">
+          Share
+        </button>
+        <button id="menuBtn" class="md:hidden focus-ring p-2 rounded-lg hover:bg-white/10" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/10">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-white/10">About</a>
+        <a href="#learn" class="px-3 py-2 rounded-lg hover:bg-white/10">Learn</a>
+        <a href="#care" class="px-3 py-2 rounded-lg hover:bg-white/10">Care at Home</a>
+        <a href="#more" class="px-3 py-2 rounded-lg hover:bg-white/10">More info</a>
+        <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-white/10">FAQs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="about" class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal show">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          Understanding Diarrheal Diseases
+        </h1>
+        <p class="mt-4 text-white/90">
+          Diarrheal diseases cause frequent loose stools and fluid loss, often from contaminated food or water. They can lead to dehydration quickly, especially in young children and older adults.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#learn" class="no-select focus-ring inline-flex items-center gap-2 bg-accent-500 hover:bg-accent-400 text-white font-semibold px-5 py-3 rounded-xl shadow-soft active:scale-[.98] transition">
+            Explore the guide
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path d="M12.293 5.293a1 1 0 011.414 0L18 9.586a2 2 0 010 2.828l-4.293 4.293a1 1 0 01-1.414-1.414L14.586 12H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z"/></svg>
+          </a>
+          <button id="quickHelpBtn" class="no-select focus-ring inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 px-5 py-3 rounded-xl active:scale-[.98] transition">
+            Quick red flags
+          </button>
+        </div>
+        <p id="quickHelp" class="hidden mt-4 bg-white/10 text-white rounded-lg p-4">
+          Seek urgent care if there’s severe dehydration (very dry mouth, no tears, sunken eyes, little or no urine), blood in stools, persistent vomiting, high fever, lethargy, or confusion.
+        </p>
+        <div class="mt-6 text-xs text-white/70">
+          Educational only — not a diagnosis. Always follow local medical advice.
+        </div>
+      </div>
+
+      <!-- Illustration Panel -->
+      <div class="reveal">
+        <div class="relative w-full h-80 md:h-[26rem] rounded-3xl bg-gradient-to-tr from-brand-700/60 to-brand-800/60 border border-white/10 shadow-soft overflow-hidden">
+          <!-- Decorative grid -->
+          <svg class="absolute inset-0 opacity-20" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0v40" fill="none" stroke="white" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)"/>
+          </svg>
+
+          <!-- Droplet composition -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 300 300" class="w-72 h-72">
+              <defs>
+                <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#77a9ff" stop-opacity=".85"/>
+                  <stop offset="100%" stop-color="#16b3b7" stop-opacity=".15"/>
+                </radialGradient>
+                <linearGradient id="fillGrad" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#2c63d8"/>
+                  <stop offset="100%" stop-color="#16b3b7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="150" cy="150" r="120" fill="url(#glow)"/>
+              <g opacity="0.95">
+                <path d="M150 60c30 36 60 65 60 103a60 60 0 1 1-120 0c0-38 30-67 60-103z" fill="url(#fillGrad)"/>
+                <circle cx="135" cy="130" r="6" fill="#e6fbff"/>
+                <circle cx="168" cy="158" r="5" fill="#d7f8ff"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 text-sm text-white/80">
+            Diarrheal diseases can rapidly dehydrate the body — quick rehydration is essential.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learn -->
+  <section id="learn" class="max-w-6xl mx-auto px-4 pb-6">
+    <!-- Visual examples (Demo images) -->
+    <div class="reveal show mb-6">
+      <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h2 class="text-xl font-bold">What it looks like (Demo)</h2>
+          <div class="text-white/70 text-sm">Images are illustrative only</div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <figure class="group relative overflow-hidden rounded-xl border border-white/10">
+            <img src="https://images.unsplash.com/photo-1557827983-0120e0d8710f?q=80&w=1200&auto=format&fit=crop" alt="Clean water being poured (illustrative)" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-48 object-cover group-hover:scale-[1.03] transition" />
+            <figcaption class="absolute bottom-0 left-0 right-0 bg-black/40 text-white text-xs p-2">Safe drinking water</figcaption>
+          </figure>
+          <figure class="group relative overflow-hidden rounded-xl border border-white/10">
+            <img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb09?q=80&w=1200&auto=format&fit=crop" alt="Handwashing with soap (illustrative)" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-48 object-cover group-hover:scale-[1.03] transition" />
+            <figcaption class="absolute bottom-0 left-0 right-0 bg-black/40 text-white text-xs p-2">Handwashing with soap</figcaption>
+          </figure>
+          <figure class="group relative overflow-hidden rounded-xl border border-white/10">
+            <img src="https://images.unsplash.com/photo-1600762341319-d1d3e78f47ce?q=80&w=1200&auto=format&fit=crop" alt="Oral rehydration solution (illustrative)" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';" class="w-full h-48 object-cover group-hover:scale-[1.03] transition" />
+            <figcaption class="absolute bottom-0 left-0 right-0 bg-black/40 text-white text-xs p-2">Oral rehydration solution (ORS)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="reveal show bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-2">
+      <div class="flex flex-wrap gap-2">
+        <button data-tab="causes" class="tab-btn no-select px-4 py-2 rounded-xl bg-white text-brand-900 font-semibold shadow-soft">Causes</button>
+        <button data-tab="symptoms" class="tab-btn no-select px-4 py-2 rounded-xl hover:bg-white/10">Symptoms</button>
+        <button data-tab="impact" class="tab-btn no-select px-4 py-2 rounded-xl hover:bg-white/10">Impact</button>
+        <button data-tab="cure" class="tab-btn no-select px-4 py-2 rounded-xl hover:bg-white/10">Cure</button>
+        <button data-tab="prevention" class="tab-btn no-select px-4 py-2 rounded-xl hover:bg-white/10">Prevention</button>
+      </div>
+
+      <!-- Search -->
+      <div class="mt-3 relative">
+        <input id="searchBox" type="text" placeholder="Search within this section..."
+               class="w-full bg-brand-900/40 text-white placeholder-white/60 border border-white/15 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:border-transparent" />
+        <div class="absolute right-3 top-1/2 -translate-y-1/2 text-white/60">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panels -->
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <!-- Causes -->
+      <div data-panel="causes" class="panel reveal show md:col-span-2">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent-400/20 text-accent-200">🦠</span>
+              <h3 class="font-bold text-xl">Contaminated food and water</h3>
+            </header>
+            <p class="text-white/90">Germs like rotavirus, E. coli, and others spread through unsafe water and food handling.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-400/20 text-indigo-200">🚰</span>
+              <h3 class="font-bold text-xl">Poor sanitation and hygiene</h3>
+            </header>
+            <p class="text-white/90">Lack of clean toilets, handwashing, and safe storage increases the risk of infection.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Symptoms -->
+      <div data-panel="symptoms" class="panel hidden md:col-span-2 reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-400/20 text-rose-200">💧</span>
+              <h3 class="font-bold text-xl">Frequent watery stools</h3>
+            </header>
+            <p class="text-white/90">Sometimes with mucus or blood; may be accompanied by urgency.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-yellow-400/20 text-yellow-200">🤢</span>
+              <h3 class="font-bold text-xl">Cramps, bloating, nausea</h3>
+            </header>
+            <p class="text-white/90">Vomiting and fever are more common in bacterial infections.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-200">🥤</span>
+              <h3 class="font-bold text-xl">Signs of dehydration</h3>
+            </header>
+            <p class="text-white/90">Dry mouth, sunken eyes, reduced urine, dizziness, or extreme thirst.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Impact -->
+      <div data-panel="impact" class="panel hidden md:col-span-2 reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-400/20 text-sky-200">⚖️</span>
+              <h3 class="font-bold text-xl">Severe dehydration & imbalance</h3>
+            </header>
+            <p class="text-white/90">Loss of fluids and salts can affect the heart, kidneys, and brain.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-200">📉</span>
+              <h3 class="font-bold text-xl">Malnutrition and growth issues</h3>
+            </header>
+            <p class="text-white/90">Repeated illness can cause weight loss and stunted growth.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5 md:col-span-2">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-400/20 text-red-200">🚨</span>
+              <h3 class="font-bold text-xl">Higher risk in under‑5s</h3>
+            </header>
+            <p class="text-white/90">Diarrheal diseases are a major cause of child illness and death without prompt treatment.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Cure -->
+      <div data-panel="cure" class="panel hidden md:col-span-2 reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent-400/20 text-accent-200">🧪</span>
+              <h3 class="font-bold text-xl">ORS (Oral Rehydration Salts)</h3>
+            </header>
+            <p class="text-white/90">Restores fluids and salts. Small, frequent sips are best if vomiting.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-400/20 text-blue-200">🧴</span>
+              <h3 class="font-bold text-xl">Zinc for children</h3>
+            </header>
+            <p class="text-white/90">Helps reduce the duration and severity of diarrhea when prescribed.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200">💊</span>
+              <h3 class="font-bold text-xl">Antibiotics (bacterial only)</h3>
+            </header>
+            <p class="text-white/90">Used only when a bacterial cause is confirmed or strongly suspected.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-400/20 text-indigo-200">💧</span>
+              <h3 class="font-bold text-xl">IV fluids if severe</h3>
+            </header>
+            <p class="text-white/90">Needed for severe dehydration or when drinking isn’t possible.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Prevention -->
+      <div data-panel="prevention" class="panel hidden md:col-span-2 reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-400/20 text-teal-200">🚰</span>
+              <h3 class="font-bold text-xl">Safe water & sanitation</h3>
+            </header>
+            <p class="text-white/90">Use clean drinking water and proper waste disposal.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-200">🧼</span>
+              <h3 class="font-bold text-xl">Handwashing with soap</h3>
+            </header>
+            <p class="text-white/90">Before eating/preparing food and after using the toilet.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5 md:col-span-2">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-purple-400/20 text-purple-200">💉</span>
+              <h3 class="font-bold text-xl">Rotavirus vaccination</h3>
+            </header>
+            <p class="text-white/90">Protects infants from a common viral cause of severe diarrhea.</p>
+          </article>
+          <article class="rounded-2xl bg-white/10 border border-white/10 p-5 md:col-span-2">
+            <header class="flex items-center gap-3 mb-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/20 text-amber-200">🍽️</span>
+              <h3 class="font-bold text-xl">Proper food hygiene</h3>
+            </header>
+            <p class="text-white/90">Cook food thoroughly, keep it covered, and store safely.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Care at Home -->
+  <section id="care" class="max-w-6xl mx-auto px-4 pb-12">
+    <div class="reveal show bg-white/10 border border-white/10 rounded-2xl p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h2 class="text-2xl font-extrabold">Home Remedies / Supportive Care</h2>
+        <div class="flex items-center gap-2">
+          <span class="text-white/70 text-sm">Checklist</span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input id="toggleChecklist" type="checkbox" class="sr-only">
+            <span class="relative w-12 h-6 bg-white/20 rounded-full transition">
+              <span class="dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <p class="mt-2 text-white/90">
+        These tips support comfort and recovery. They don’t replace professional care.
+      </p>
+
+      <div id="careList" class="mt-5 grid md:grid-cols-2 gap-4">
+        <label class="group flex items-start gap-3 bg-brand-900/30 rounded-xl p-4 border border-white/10 hover:border-white/20">
+          <input type="checkbox" class="mt-1 accent-accent-500 w-5 h-5">
+          <div>
+            <div class="font-semibold">Homemade ORS, coconut water, rice water</div>
+            <div class="text-white/80">Offer small sips often to rehydrate.</div>
+          </div>
+        </label>
+
+        <label class="group flex items-start gap-3 bg-brand-900/30 rounded-xl p-4 border border-white/10 hover:border-white/20">
+          <input type="checkbox" class="mt-1 accent-accent-500 w-5 h-5">
+          <div>
+            <div class="font-semibold">Continue breastfeeding (infants)</div>
+            <div class="text-white/80">Breast milk helps hydration and recovery.</div>
+          </div>
+        </label>
+
+        <label class="group flex items-start gap-3 bg-brand-900/30 rounded-xl p-4 border border-white/10 hover:border-white/20">
+          <input type="checkbox" class="mt-1 accent-accent-500 w-5 h-5">
+          <div>
+            <div class="font-semibold">Bland, easy foods</div>
+            <div class="text-white/80">Bananas, rice, toast, khichdi as tolerated.</div>
+          </div>
+        </label>
+
+        <label class="group flex items-start gap-3 bg-brand-900/30 rounded-xl p-4 border border-white/10 hover:border-white/20">
+          <input type="checkbox" class="mt-1 accent-accent-500 w-5 h-5">
+          <div>
+            <div class="font-semibold">Follow medical advice</div>
+            <div class="text-white/80">Use zinc or other medicines only as prescribed.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button id="resetChecklist" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Clear checks</button>
+        <button id="printCare" class="no-select focus-ring bg-white text-brand-900 font-semibold px-4 py-2 rounded-lg hover:bg-brand-100 active:scale-[.98] transition">Print this list</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- More information links -->
+  <section id="more" class="max-w-6xl mx-auto px-4 pb-12">
+    <div class="reveal show bg-white/10 border border-white/10 rounded-2xl p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap mb-3">
+        <h2 class="text-2xl font-extrabold">More information</h2>
+        <div class="text-white/70 text-sm">Trusted external resources</div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a class="group block rounded-xl p-4 border border-white/10 hover:border-white/20 bg-brand-900/30" href="https://www.who.int/health-topics/diarrhoeal-disease" target="_blank" rel="noopener noreferrer">
+          <div class="font-semibold flex items-center justify-between">WHO — Diarrhoeal disease <span class="text-accent-300 group-hover:translate-x-1 transition">→</span></div>
+          <p class="text-white/80 text-sm mt-1">Overview, risks, and prevention.</p>
+        </a>
+        <a class="group block rounded-xl p-4 border border-white/10 hover:border-white/20 bg-brand-900/30" href="https://www.unicef.org/wash" target="_blank" rel="noopener noreferrer">
+          <div class="font-semibold flex items-center justify-between">UNICEF — WASH <span class="text-accent-300 group-hover:translate-x-1 transition">→</span></div>
+          <p class="text-white/80 text-sm mt-1">Water, sanitation, and hygiene resources.</p>
+        </a>
+        <a class="group block rounded-xl p-4 border border-white/10 hover:border-white/20 bg-brand-900/30" href="https://www.cdc.gov/diarrhea/index.html" target="_blank" rel="noopener noreferrer">
+          <div class="font-semibold flex items-center justify-between">CDC — Diarrhea <span class="text-accent-300 group-hover:translate-x-1 transition">→</span></div>
+          <p class="text-white/80 text-sm mt-1">Causes, treatment, and prevention.</p>
+        </a>
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        <button id="openAllLinks" class="no-select focus-ring bg-white text-brand-900 font-semibold px-4 py-2 rounded-lg hover:bg-brand-100 active:scale-[.98] transition">Open all in new tabs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faq" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="reveal show text-2xl font-extrabold mb-4">Common Questions</h2>
+    <div class="space-y-3">
+      <details class="reveal bg-white/10 border border-white/10 rounded-xl p-4">
+        <summary class="cursor-pointer font-semibold">Can I give milk during diarrhea?</summary>
+        <div class="mt-2 text-white/90">Breastfeeding should continue. For older children, follow local advice; focus on fluids and easy‑to‑digest foods.</div>
+      </details>
+      <details class="reveal bg-white/10 border border-white/10 rounded-xl p-4">
+        <summary class="cursor-pointer font-semibold">When should I go to a clinic?</summary>
+        <div class="mt-2 text-white/90">If there’s blood in stools, persistent vomiting, high fever, or signs of dehydration.</div>
+      </details>
+      <details class="reveal bg-white/10 border border-white/10 rounded-xl p-4">
+        <summary class="cursor-pointer font-semibold">How do I make simple ORS at home?</summary>
+        <div class="mt-2 text-white/90">Use safe water, then add the correct packaged ORS powder as directed. If unavailable, ask your clinic for a safe home recipe for your region.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-white/80">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p>This page is educational and not medical advice. For diagnosis or treatment, see a qualified healthcare professional.</p>
+        <div class="flex items-center gap-2">
+          <button id="backToTop" class="no-select focus-ring px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-400 text-white font-semibold active:scale-[.98] transition">Back to top</button>
+          <button id="copySectionLink" class="no-select focus-ring px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 active:scale-[.98] transition">Copy section link</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    // Print
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+    document.getElementById('printCare')?.addEventListener('click', () => window.print());
+
+    // Share (copy URL)
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast('Link copied to clipboard');
+      } catch {
+        alert('Link: ' + url);
+      }
+    });
+
+    // Tabs
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    function setActiveTab(name) {
+      tabButtons.forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-brand-900', active);
+        btn.classList.toggle('font-semibold', active);
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('hidden', panel.dataset.panel !== name);
+        if (panel.dataset.panel === name) revealNow(panel);
+      });
+      history.replaceState(null, '', `#${name}`);
+      const box = document.getElementById('searchBox'); if (box) { box.value = ''; filterCards(''); }
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
+    const validTabs = ['causes','symptoms','impact','cure','prevention'];
+    const initialHash = location.hash.replace('#','');
+    if (validTabs.includes(initialHash)) setActiveTab(initialHash);
+
+    // Search filter
+    const searchBox = document.getElementById('searchBox');
+    function filterCards(query) {
+      const current = document.querySelector('.panel:not(.hidden)');
+      if (!current) return;
+      const cards = Array.from(current.querySelectorAll('article'));
+      const q = query.trim().toLowerCase();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+    searchBox?.addEventListener('input', e => filterCards(e.target.value));
+
+    // Quick red flags
+    const quickHelpBtn = document.getElementById('quickHelpBtn');
+    const quickHelp = document.getElementById('quickHelp');
+    quickHelpBtn?.addEventListener('click', () => {
+      quickHelp.classList.toggle('hidden');
+      if (!quickHelp.classList.contains('hidden')) {
+        quickHelp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    function revealNow(el) {
+      el.classList.add('show');
+      el.querySelectorAll('.reveal').forEach(c => c.classList.add('show'));
+    }
+
+    // Checklist toggles
+    const toggleChecklist = document.getElementById('toggleChecklist');
+    const careList = document.getElementById('careList');
+    const resetChecklist = document.getElementById('resetChecklist');
+    toggleChecklist?.addEventListener('change', (e) => {
+      const on = e.target.checked;
+      const dot = e.target.parentElement.querySelector('.dot');
+      dot.style.transform = on ? 'translateX(24px)' : 'translateX(0)';
+      careList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = on);
+    });
+    resetChecklist?.addEventListener('click', () => {
+      careList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      toggleChecklist.checked = false;
+      const dot = toggleChecklist.parentElement.querySelector('.dot');
+      dot.style.transform = 'translateX(0)';
+    });
+
+    // Back to top
+    document.getElementById('backToTop')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Copy section link
+    document.getElementById('copySectionLink')?.addEventListener('click', async () => {
+      const visiblePanel = document.querySelector('.panel:not(.hidden)');
+      let anchor = '#about';
+      if (visiblePanel) anchor = '#' + visiblePanel.dataset.panel;
+      const url = location.origin + location.pathname + anchor;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast('Section link copied');
+      } catch {
+        alert('Link: ' + url);
+      }
+    });
+
+    // Open all trusted links
+    document.getElementById('openAllLinks')?.addEventListener('click', () => {
+      const links = Array.from(document.querySelectorAll('#more a[href]'));
+      links.forEach(a => window.open(a.href, '_blank', 'noopener'));
+    });
+
+    // Toast
+    function toast(message) {
+      let t = document.getElementById('toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 bg-white text-brand-900 px-4 py-2 rounded-xl shadow-soft';
+        document.body.appendChild(t);
+      }
+      t.textContent = message;
+      t.style.opacity = '0';
+      t.style.transition = 'opacity .2s ease, transform .2s ease';
+      t.style.transform = 'translate(-50%, 6px)';
+      requestAnimationFrame(() => {
+        t.style.opacity = '1';
+        t.style.transform = 'translate(-50%, 0)';
+      });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translate(-50%, 6px)';
+      }, 1800);
+    }
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d83eb3217f80be',t:'MTc1NzYwNTAzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

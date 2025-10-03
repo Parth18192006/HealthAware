@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birth Complications Awareness – Gentle Guidance & Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes softPulse {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(-2px); opacity: 0.9; }
+    }
+    .floaty { animation: softPulse 4s ease-in-out infinite; }
+    .soft-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .pattern {
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45) 0 2px, transparent 3px),
+                        radial-gradient(circle at 80% 40%, rgba(255,255,255,0.35) 0 2px, transparent 3px),
+                        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.3) 0 2px, transparent 3px);
+      background-size: 24px 24px, 28px 28px, 32px 32px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-100 via-amber-100 to-sky-100 text-slate-800 antialiased selection:bg-rose-300 selection:text-slate-900">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/60 border-b border-white/50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-rose-200 soft-shadow">
+          <!-- Heart + baby icon -->
+          <svg viewBox="0 0 24 24" width="22" height="22" class="text-rose-600">
+            <path fill="currentColor" d="M12 21s-6.716-4.297-9.193-8.18C1.094 10.63 2.132 7.5 5.2 7.5c2.013 0 3.03 1.5 3.8 2.6.77-1.1 1.787-2.6 3.8-2.6 3.067 0 4.105 3.13 2.393 5.32C18.716 16.703 12 21 12 21z"/>
+            <circle cx="9.5" cy="12.5" r="1" fill="white"/>
+            <circle cx="14.5" cy="12.5" r="1" fill="white"/>
+          </svg>
+        </span>
+        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-rose-800">Birth Complications Awareness</h1>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a href="#tools" class="text-sm font-semibold text-rose-800 bg-white/80 hover:bg-white px-3 py-2 rounded-md border border-rose-200 soft-shadow transition">Use the Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden pattern">
+    <div class="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-10 lg:py-16 grid lg:grid-cols-2 gap-8 items-center">
+      <!-- Text -->
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 bg-rose-200/60 text-rose-900 px-3 py-1 rounded-full border border-rose-300 mb-4">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          Gentle, serious, and reassuring
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-rose-900">
+          Safer Births Start with Awareness
+        </h2>
+        <p class="mt-4 text-slate-700 text-lg leading-relaxed">
+          Understanding risks and acting early can prevent many birth complications. You’re not alone—these tools support you and your family with calm, clear guidance.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#risk" class="bg-rose-600 hover:bg-rose-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-rose-300">Pregnancy Risk Self‑Test</a>
+          <a href="#kick" class="bg-white/80 hover:bg-white text-rose-800 px-5 py-3 rounded-md border border-rose-200 font-semibold transition focus:outline-none focus:ring-2 focus:ring-rose-300">Fetal Kick Counter</a>
+          <a href="#checklist" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-sky-300">Emergency Bag List</a>
+        </div>
+        <p class="text-xs text-slate-600 mt-4">Information only. Not a diagnosis. Always follow advice from your healthcare professional.</p>
+      </div>
+
+      <!-- Illustration: Mother & Baby (SVG) -->
+      <div class="relative">
+        <div class="relative mx-auto w-full max-w-md aspect-[4/5] rounded-3xl bg-gradient-to-b from-white/70 to-white/50 border border-white soft-shadow overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(244,114,182,0.25),transparent_60%)]"></div>
+          <svg viewBox="0 0 420 520" class="w-full h-full">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FCE7F3"/>
+                <stop offset="100%" stop-color="#FFE4E6"/>
+              </linearGradient>
+              <linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#BFDBFE"/>
+                <stop offset="100%" stop-color="#A7F3D0"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft background circle -->
+            <circle cx="210" cy="260" r="190" fill="url(#wrap)" opacity="0.35"/>
+            <!-- Mother silhouette -->
+            <path d="M110,170 C120,120 180,90 230,110 C270,125 300,170 310,220 C320,270 300,330 270,360 C250,380 220,395 200,400 C180,405 150,400 140,380 C120,345 140,305 160,285 C180,265 210,260 230,230 C245,208 240,175 220,160 C195,140 150,150 130,180"
+                  fill="url(#skin)" stroke="#F9A8D4" stroke-opacity="0.4" stroke-width="3"/>
+            <!-- Baby shape cradled -->
+            <path d="M210,300 C235,300 260,320 260,345 C260,370 240,390 215,390 C190,390 170,370 170,345 C170,320 185,305 210,300 Z"
+                  fill="#FDE68A" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="3"/>
+            <!-- Heart between mother and baby -->
+            <g class="floaty">
+              <path d="M210,270 c12-16 36-16 48,2 10,15 2,34-10,42 -12,8-26,8-38,0 -12-8-20-27-10-42 6-9 16-12 10-2z"
+                    fill="#F472B6" opacity="0.6"/>
+            </g>
+            <!-- Gentle stars -->
+            <g fill="#FDF2F8" opacity="0.8">
+              <circle cx="70" cy="90" r="2"/><circle cx="360" cy="120" r="2"/><circle cx="90" cy="440" r="2"/>
+              <circle cx="330" cy="420" r="2"/><circle cx="200" cy="60" r="2"/>
+            </g>
+          </svg>
+          <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-white/70 to-transparent">
+            <p class="text-center text-sm font-semibold text-rose-800">Calm, caring support for growing families</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTIONS -->
+  <main class="max-w-6xl mx-auto px-4 pb-20 space-y-10" id="info">
+    <!-- 1 What are Birth Complications -->
+    <section class="rounded-3xl bg-white/70 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-rose-200 border border-rose-300 flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" class="text-rose-700">
+            <path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-rose-900 mb-2">1. What are Birth Complications?</h3>
+          <p class="text-slate-700">
+            Birth complications are unexpected problems during pregnancy, labor, or shortly after birth. Common examples include obstructed labor, preeclampsia (high blood pressure), severe bleeding (hemorrhage), and infections. Many can be prevented or managed with early care.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Causes -->
+    <section class="rounded-3xl bg-white/70 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-200 border border-amber-300 flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" class="text-amber-700">
+            <path fill="currentColor" d="M12 3l9 7-9 11L3 10l9-7zm0 4.2L6.5 10 12 16l5.5-6L12 7.2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-rose-900 mb-2">2. Causes</h3>
+          <p class="text-slate-700">
+            Risk can be higher with very young or older maternal age, limited prenatal checkups, malnutrition or anemia, chronic conditions (like hypertension or diabetes), multiple pregnancy, and previous complications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Prevention -->
+    <section class="rounded-3xl bg-white/70 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-200 border border-emerald-300 flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" class="text-emerald-700">
+            <path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-rose-900 mb-2">3. Prevention</h3>
+          <p class="text-slate-700">
+            Attend regular antenatal checkups, take recommended supplements (iron, folate), eat balanced meals, plan for a skilled birth attendant, and know your nearest emergency facility. Avoid smoking and alcohol.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Emergency Actions -->
+    <section class="rounded-3xl bg-white/70 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-sky-200 border border-sky-300 flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" class="text-sky-700">
+            <path fill="currentColor" d="M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-rose-900 mb-2">4. Emergency Actions</h3>
+          <p class="text-slate-700">
+            Go to a hospital urgently for severe headache/vision changes, heavy bleeding, severe abdominal pain, seizures, high fever, fluid leaking, or reduced baby movements. Trust your instincts—seek help early.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLS -->
+    <section id="tools" class="space-y-10">
+      <!-- Pregnancy Risk Self-Assessment -->
+      <div id="risk" class="rounded-3xl bg-white/80 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <h3 class="text-2xl font-bold text-rose-900">Pregnancy Risk Self‑Assessment</h3>
+          <span class="text-xs text-slate-600">For guidance only. Not a diagnosis.</span>
+        </div>
+        <p class="mt-2 text-slate-700">Answer a few quick questions to get a simple risk level and tips.</p>
+
+        <form id="riskForm" class="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm text-slate-700 mb-2">Your age</label>
+            <input type="number" id="age" min="10" max="60" placeholder="e.g., 28" class="w-full bg-white border border-rose-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-300 text-slate-800">
+          </div>
+
+          <div class="md:col-span-2 lg:col-span-2">
+            <label class="block text-sm text-slate-700 mb-2">Medical history (select any)</label>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="preeclampsia" class="w-5 h-5 accent-rose-600"> Preeclampsia/High BP
+              </label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="diabetes" class="w-5 h-5 accent-rose-600"> Diabetes
+              </label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="csection" class="w-5 h-5 accent-rose-600"> Previous C‑section
+              </label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="multiple" class="w-5 h-5 accent-rose-600"> Twins/Multiple pregnancy
+              </label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="anemia" class="w-5 h-5 accent-rose-600"> Anemia/Malnutrition
+              </label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3 hover:border-rose-300 transition">
+                <input type="checkbox" value="previousComp" class="w-5 h-5 accent-rose-600"> Previous complications
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-700 mb-2">Prenatal care frequency</label>
+            <select id="prenatal" class="w-full bg-white border border-rose-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-300 text-slate-800">
+              <option value="none">No visits yet</option>
+              <option value="rare">Less than monthly</option>
+              <option value="monthly">Monthly</option>
+              <option value="often">Every 2 weeks (later stages)</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="mt-5 flex gap-3 flex-wrap">
+          <button id="calcRisk" class="bg-rose-600 hover:bg-rose-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-rose-300">Calculate</button>
+          <button id="clearRisk" class="bg-white hover:bg-rose-50 text-rose-800 px-5 py-3 rounded-md font-semibold border border-rose-200 transition focus:outline-none focus:ring-2 focus:ring-rose-200">Clear</button>
+        </div>
+
+        <div id="riskResult" class="mt-6 hidden rounded-2xl p-5 border">
+          <div class="flex items-center gap-3">
+            <div id="riskBadge" class="w-10 h-10 rounded-full flex items-center justify-center"></div>
+            <div>
+              <p id="riskTitle" class="text-lg font-bold"></p>
+              <p id="riskAdvice" class="text-slate-700"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fetal Kick Counter Tool -->
+      <div id="kick" class="rounded-3xl bg-white/80 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <h3 class="text-2xl font-bold text-rose-900">Fetal Kick Counter</h3>
+          <span class="text-xs text-slate-600">Common goal: feel 10 movements within 2 hours.</span>
+        </div>
+        <p class="mt-2 text-slate-700">Track movements for today. You can save your count and review your recent history.</p>
+
+        <div class="mt-5 grid md:grid-cols-[1fr_auto] gap-4 items-end">
+          <div>
+            <label class="block text-sm text-slate-700 mb-2">Date</label>
+            <input id="kickDate" type="date" class="w-full bg-white border border-rose-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-300 text-slate-800">
+          </div>
+          <div class="flex gap-3">
+            <button id="startKick" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-300">Start/Resume</button>
+            <button id="resetKick" class="bg-white hover:bg-rose-50 text-rose-800 px-4 py-3 rounded-md font-semibold border border-rose-200 transition focus:outline-none focus:ring-2 focus:ring-rose-200">Reset</button>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-white border border-rose-200 p-6">
+          <div class="grid sm:grid-cols-3 gap-6 text-center">
+            <div>
+              <p class="text-sm text-slate-600">Kicks counted</p>
+              <p id="kickCount" class="text-4xl font-extrabold text-rose-700">0</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-600">Elapsed time</p>
+              <p id="kickTime" class="text-4xl font-extrabold text-rose-700">00:00:00</p>
+            </div>
+            <div>
+              <p class="text-sm text-slate-600">Goal</p>
+              <p class="text-4xl font-extrabold text-rose-700">10</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <button id="addKick" class="bg-rose-600 hover:bg-rose-500 text-white px-6 py-4 rounded-full font-semibold transition focus:outline-none focus:ring-2 focus:ring-rose-300">+ Add Kick</button>
+            <button id="saveKick" class="bg-sky-600 hover:bg-sky-500 text-white px-6 py-4 rounded-full font-semibold transition focus:outline-none focus:ring-2 focus:ring-sky-300">Save Today</button>
+            <button id="exportKick" class="bg-white hover:bg-rose-50 text-rose-800 px-6 py-4 rounded-full font-semibold border border-rose-200 transition focus:outline-none focus:ring-2 focus:ring-rose-200">Download CSV</button>
+          </div>
+
+          <div id="kickNote" class="mt-4 text-center text-sm text-slate-700"></div>
+        </div>
+
+        <div class="mt-6">
+          <p class="font-semibold text-slate-800 mb-2">Recent history (last 7 days)</p>
+          <div id="kickHistory" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Emergency Checklist Generator -->
+      <div id="checklist" class="rounded-3xl bg-white/80 backdrop-blur border border-white soft-shadow p-6 lg:p-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <h3 class="text-2xl font-bold text-rose-900">Emergency Checklist Generator</h3>
+          <span class="text-xs text-slate-600">Create a printable “Birth Emergency Bag” list.</span>
+        </div>
+        <p class="mt-2 text-slate-700">Select items and add your own. Then print or download.</p>
+
+        <div class="mt-4 grid lg:grid-cols-3 gap-6">
+          <!-- Essentials -->
+          <div>
+            <p class="font-semibold mb-2 text-slate-800">Documents</p>
+            <div id="listDocs" class="space-y-2">
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> ID/Passport</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Insurance details</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Birth plan & notes</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Hospital registration</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Contacts & directions</label>
+            </div>
+          </div>
+          <!-- Comfort & Baby -->
+          <div>
+            <p class="font-semibold mb-2 text-slate-800">Comfort & Baby</p>
+            <div id="listComfort" class="space-y-2">
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Phone + charger</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Comfortable clothes</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Snacks & water</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Baby clothes & blanket</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Nappies/Diapers</label>
+            </div>
+          </div>
+          <!-- Medicines -->
+          <div>
+            <p class="font-semibold mb-2 text-slate-800">Medicines & Care</p>
+            <div id="listMeds" class="space-y-2">
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" checked class="w-5 h-5 accent-rose-600"> Prescribed medications</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Prenatal vitamins</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Sanitary pads</label>
+              <label class="flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3"><input type="checkbox" class="w-5 h-5 accent-rose-600"> Baby car seat (for discharge)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label class="block text-sm text-slate-700 mb-2">Add a custom item</label>
+          <div class="flex gap-2">
+            <input id="customItem" type="text" placeholder="e.g., Favorite pillow" class="flex-1 bg-white border border-rose-200 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-300 text-slate-800">
+            <button id="addItem" class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-rose-300">Add</button>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button id="generateList" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-sky-300">Generate Preview</button>
+          <button id="printList" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-md font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-300">Print</button>
+          <button id="downloadList" class="bg-white hover:bg-rose-50 text-rose-800 px-5 py-3 rounded-md font-semibold border border-rose-200 transition focus:outline-none focus:ring-2 focus:ring-rose-200">Download TXT</button>
+        </div>
+
+        <div id="listPreview" class="mt-6 hidden rounded-2xl p-5 border border-rose-200 bg-white">
+          <p class="font-bold mb-3">Birth Emergency Bag – Preview</p>
+          <ul id="previewItems" class="list-disc pl-6 space-y-1"></ul>
+          <p class="mt-4 text-xs text-slate-600">Tip: Keep the bag near your door. Add hospital route and emergency contacts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compassionate Callout -->
+  <section class="bg-gradient-to-r from-rose-200 to-amber-200">
+    <div class="max-w-6xl mx-auto px-4 py-10">
+      <div class="rounded-3xl bg-white/70 border border-white soft-shadow p-6 lg:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h4 class="text-2xl font-extrabold text-rose-900">You and your baby matter.</h4>
+          <p class="mt-2 text-slate-700">If something feels wrong, seek care. Early action is the kindest choice.</p>
+        </div>
+        <button class="bg-rose-600 hover:bg-rose-500 text-white font-semibold px-6 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-rose-300" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button>
+      </div>
+      <p class="mt-4 text-xs text-slate-600">This page is for information and support. It’s not a substitute for professional medical advice.</p>
+    </div>
+  </section>
+
+  <script>
+    // Utility
+    function badgeStyles(level) {
+      return {
+        low:   { border: 'border-emerald-300', bg: 'bg-emerald-50', dot: 'bg-emerald-500', title: 'Low Risk' },
+        mid:   { border: 'border-amber-300',   bg: 'bg-amber-50',   dot: 'bg-amber-500',   title: 'Medium Risk' },
+        high:  { border: 'border-rose-300',    bg: 'bg-rose-50',    dot: 'bg-rose-500',    title: 'High Risk' }
+      }[level || 'mid'];
+    }
+    function setResult(container, badge, titleEl, adviceEl, level, customTitle, advice) {
+      const s = badgeStyles(level);
+      container.className = "mt-6 rounded-2xl p-5 border " + s.border + " " + s.bg;
+      badge.className = "w-10 h-10 rounded-full flex items-center justify-center " + s.dot + " text-white";
+      titleEl.textContent = customTitle || s.title;
+      adviceEl.textContent = advice || '';
+      badge.innerHTML = '';
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width','20'); svg.setAttribute('height','20');
+      const path = document.createElementNS(svgNS, 'path'); path.setAttribute('fill','currentColor');
+      if (level === 'low') path.setAttribute('d','M9 16.2 4.8 12l-1.4 1.4L9 19l12-12-1.4-1.4z');
+      if (level === 'mid') path.setAttribute('d','M1 21h22L12 2 1 21zm12-3h-2v2h2v-2zm0-8h-2v6h2V10z');
+      if (level === 'high') path.setAttribute('d','M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z');
+      svg.appendChild(path); badge.appendChild(svg);
+      container.classList.remove('hidden');
+    }
+
+    // Risk Assessment
+    const riskForm = document.getElementById('riskForm');
+    const calcRisk = document.getElementById('calcRisk');
+    const clearRisk = document.getElementById('clearRisk');
+    const riskResult = document.getElementById('riskResult');
+    const riskBadge = document.getElementById('riskBadge');
+    const riskTitle = document.getElementById('riskTitle');
+    const riskAdvice = document.getElementById('riskAdvice');
+    const ageEl = document.getElementById('age');
+    const prenatalEl = document.getElementById('prenatal');
+
+    function evaluateRisk() {
+      const age = parseInt(ageEl.value, 10);
+      const checks = Array.from(riskForm.querySelectorAll('input[type="checkbox"]:checked')).map(i => i.value);
+      const prenatal = prenatalEl.value;
+
+      // Simple scoring model (informational only)
+      let score = 0;
+      if (isNaN(age)) score += 1; // unknown
+      else if (age < 18 || age > 35) score += 2;
+      if (checks.includes('preeclampsia')) score += 3;
+      if (checks.includes('diabetes')) score += 2;
+      if (checks.includes('csection')) score += 1;
+      if (checks.includes('multiple')) score += 2;
+      if (checks.includes('anemia')) score += 2;
+      if (checks.includes('previousComp')) score += 2;
+
+      if (prenatal === 'none') score += 3;
+      else if (prenatal === 'rare') score += 2;
+      else if (prenatal === 'monthly') score += 1;
+
+      let level = 'low';
+      let title = 'Low Risk';
+      let advice = 'Keep attending regular checkups, eat well, rest, and follow your care plan.';
+
+      if (score >= 6 && score < 10) {
+        level = 'mid'; title = 'Medium Risk';
+        advice = 'Plan extra checkups and discuss your history with your provider. Prepare an emergency bag and contacts.';
+      } else if (score >= 10) {
+        level = 'high'; title = 'High Risk';
+        advice = 'Arrange a prompt appointment. Ask about a tailored birth plan and warning signs. Have transport ready.';
+      }
+
+      setResult(riskResult, riskBadge, riskTitle, riskAdvice, level, title, advice);
+      riskResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    calcRisk.addEventListener('click', (e) => { e.preventDefault(); evaluateRisk(); });
+    clearRisk.addEventListener('click', (e) => {
+      e.preventDefault();
+      riskForm.reset();
+      riskResult.classList.add('hidden');
+    });
+
+    // Fetal Kick Counter
+    const kickDate = document.getElementById('kickDate');
+    const startKick = document.getElementById('startKick');
+    const resetKick = document.getElementById('resetKick');
+    const addKick = document.getElementById('addKick');
+    const saveKick = document.getElementById('saveKick');
+    const exportKick = document.getElementById('exportKick');
+    const kickCountEl = document.getElementById('kickCount');
+    const kickTimeEl = document.getElementById('kickTime');
+    const kickHistory = document.getElementById('kickHistory');
+    const kickNote = document.getElementById('kickNote');
+
+    // Defaults
+    (function initKick() {
+      const today = new Date();
+      kickDate.value = today.toISOString().slice(0,10);
+      loadSession();
+      renderHistory();
+    })();
+
+    let timer = null;
+    let startTime = null;
+    let count = 0;
+
+    function formatHHMMSS(ms) {
+      const total = Math.floor(ms / 1000);
+      const h = String(Math.floor(total / 3600)).padStart(2,'0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2,'0');
+      const s = String(total % 60).padStart(2,'0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateTimer() {
+      if (!startTime) { kickTimeEl.textContent = '00:00:00'; return; }
+      kickTimeEl.textContent = formatHHMMSS(Date.now() - startTime);
+      if (count >= 10) {
+        kickNote.textContent = 'Great! Goal reached. If you notice fewer movements than usual, contact your provider.';
+      } else {
+        kickNote.textContent = 'Keep counting until you feel 10 movements or reach 2 hours.';
+      }
+    }
+
+    function startSession() {
+      if (!startTime) startTime = Date.now();
+      if (timer) clearInterval(timer);
+      timer = setInterval(updateTimer, 500);
+      updateTimer();
+    }
+
+    function resetSession() {
+      if (timer) clearInterval(timer);
+      timer = null; startTime = null; count = 0;
+      kickCountEl.textContent = '0';
+      kickTimeEl.textContent = '00:00:00';
+      kickNote.textContent = '';
+      saveTemp();
+    }
+
+    function keyFor(dateStr) { return `kick_${dateStr}`; }
+
+    function saveTemp() {
+      const d = kickDate.value;
+      localStorage.setItem(keyFor(d) + '_temp', JSON.stringify({ startTime, count }));
+    }
+
+    function loadSession() {
+      const d = kickDate.value;
+      const data = localStorage.getItem(keyFor(d) + '_temp');
+      if (data) {
+        try {
+          const obj = JSON.parse(data);
+          count = obj.count || 0;
+          startTime = obj.startTime || null;
+          kickCountEl.textContent = String(count);
+          if (startTime) startSession(); else updateTimer();
+        } catch { resetSession(); }
+      } else {
+        resetSession();
+      }
+    }
+
+    kickDate.addEventListener('change', () => { loadSession(); });
+
+    startKick.addEventListener('click', (e) => { e.preventDefault(); startSession(); saveTemp(); });
+    resetKick.addEventListener('click', (e) => { e.preventDefault(); resetSession(); });
+
+    addKick.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!startTime) startSession();
+      count += 1;
+      kickCountEl.textContent = String(count);
+      updateTimer();
+      saveTemp();
+    });
+
+    saveKick.addEventListener('click', (e) => {
+      e.preventDefault();
+      const d = kickDate.value;
+      const elapsed = startTime ? (Date.now() - startTime) : 0;
+      const record = { date: d, count, seconds: Math.floor(elapsed / 1000) };
+      localStorage.setItem(keyFor(d), JSON.stringify(record));
+      localStorage.removeItem(keyFor(d) + '_temp');
+      renderHistory();
+      kickNote.textContent = 'Saved. You can check it in your history below.';
+    });
+
+    function renderHistory() {
+      kickHistory.innerHTML = '';
+      const today = new Date(kickDate.value || new Date());
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+        const ds = d.toISOString().slice(0,10);
+        const data = localStorage.getItem(keyFor(ds));
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-white border border-rose-200 p-4';
+        if (data) {
+          const rec = JSON.parse(data);
+          const time = formatHHMMSS(rec.seconds * 1000);
+          const statusColor = rec.count >= 10 ? 'text-emerald-700' : 'text-amber-700';
+          const statusText = rec.count >= 10 ? 'Goal met' : 'Below goal';
+          card.innerHTML = `<p class="font-semibold">${ds}</p>
+                            <p class="text-slate-700">Kicks: <span class="font-bold">${rec.count}</span> • Time: ${time}</p>
+                            <p class="${statusColor} text-sm">${statusText}</p>`;
+        } else {
+          card.innerHTML = `<p class="font-semibold">${ds}</p>
+                            <p class="text-slate-600 text-sm">No record</p>`;
+        }
+        kickHistory.appendChild(card);
+      }
+    }
+
+    exportKick.addEventListener('click', (e) => {
+      e.preventDefault();
+      const rows = [['Date','Kicks','Time (HH:MM:SS)']];
+      // Collect last 30 days for export
+      const base = new Date();
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+        const ds = d.toISOString().slice(0,10);
+        const data = localStorage.getItem(keyFor(ds));
+        if (data) {
+          const rec = JSON.parse(data);
+          const time = formatHHMMSS(rec.seconds * 1000);
+          rows.push([ds, rec.count, time]);
+        }
+      }
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'fetal_kick_history.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Emergency Checklist
+    const customItem = document.getElementById('customItem');
+    const addItem = document.getElementById('addItem');
+    const generateList = document.getElementById('generateList');
+    const printList = document.getElementById('printList');
+    const downloadList = document.getElementById('downloadList');
+    const listPreview = document.getElementById('listPreview');
+    const previewItems = document.getElementById('previewItems');
+
+    function appendCustomItem() {
+      const text = customItem.value.trim();
+      if (!text) return;
+      const label = document.createElement('label');
+      label.className = 'flex items-center gap-3 bg-white border border-rose-200 rounded-lg px-4 py-3';
+      label.innerHTML = `<input type="checkbox" checked class="w-5 h-5 accent-rose-600"> ${text}`;
+      // Add to Comfort by default
+      document.getElementById('listComfort').appendChild(label);
+      customItem.value = '';
+    }
+
+    addItem.addEventListener('click', (e) => { e.preventDefault(); appendCustomItem(); });
+
+    function getAllSelectedItems() {
+      const containers = ['listDocs','listComfort','listMeds'].map(id => document.getElementById(id));
+      const items = [];
+      containers.forEach(c => {
+        c.querySelectorAll('label').forEach(label => {
+          const input = label.querySelector('input[type="checkbox"]');
+          const text = label.textContent.trim();
+          if (input.checked) items.push(text);
+        });
+      });
+      return items;
+    }
+
+    generateList.addEventListener('click', (e) => {
+      e.preventDefault();
+      const items = getAllSelectedItems();
+      previewItems.innerHTML = '';
+      items.forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        previewItems.appendChild(li);
+      });
+      listPreview.classList.remove('hidden');
+      listPreview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    printList.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (listPreview.classList.contains('hidden')) { generateList.click(); }
+      window.print();
+    });
+
+    downloadList.addEventListener('click', (e) => {
+      e.preventDefault();
+      const items = getAllSelectedItems();
+      const content = `Birth Emergency Bag Checklist\n\n` + items.map((t,i)=> `${i+1}. ${t}`).join('\n');
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'birth_emergency_bag.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd6e41856e29f5',t:'MTc1NzY1OTQwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

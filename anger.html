@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anger Management - Understanding & Controlling Your Emotions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .breathing-circle { 
+            animation: breathe 4s ease-in-out infinite; 
+            transform-origin: center;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-16 text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl font-bold mb-4">Anger Management</h1>
+                <p class="text-xl opacity-90 max-w-2xl mx-auto">Learn to understand, control, and channel your anger in healthy ways</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-8 py-4">
+                <a href="#what-is" class="nav-link text-gray-700 hover:text-red-600 font-medium transition-colors">What Is Anger?</a>
+                <a href="#how-it-feels" class="nav-link text-gray-700 hover:text-red-600 font-medium transition-colors">How It Feels</a>
+                <a href="#managing-anger" class="nav-link text-gray-700 hover:text-red-600 font-medium transition-colors">Managing Anger</a>
+                <a href="#techniques" class="nav-link text-gray-700 hover:text-red-600 font-medium transition-colors">Techniques</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- What Is Anger Section -->
+    <section id="what-is" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Is Anger?</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-red-100 p-8 rounded-2xl">
+                        <div class="text-6xl mb-4 text-center">🔥</div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Natural Human Emotion</h3>
+                        <p class="text-gray-600 text-center">Anger is a normal, healthy emotion that signals when something is wrong or threatening.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">⚡ Physical Response</h4>
+                        <p class="text-gray-600">Your body's fight-or-flight response activates, releasing stress hormones like adrenaline.</p>
+                    </div>
+                    
+                    <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🧠 Mental Response</h4>
+                        <p class="text-gray-600">Your thinking becomes focused on the perceived threat or injustice that triggered the anger.</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500">
+                        <h4 class="font-semibold text-gray-800 mb-2">🎯 Purpose</h4>
+                        <p class="text-gray-600">Anger motivates us to take action, set boundaries, and protect ourselves or others.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-blue-50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-semibold text-center text-gray-800 mb-4">When Anger Becomes a Problem</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl mb-2">⏰</div>
+                        <h4 class="font-semibold text-gray-800">Too Frequent</h4>
+                        <p class="text-gray-600 text-sm">Getting angry multiple times daily</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">💥</div>
+                        <h4 class="font-semibold text-gray-800">Too Intense</h4>
+                        <p class="text-gray-600 text-sm">Explosive reactions to minor issues</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">⏳</div>
+                        <h4 class="font-semibold text-gray-800">Too Long</h4>
+                        <p class="text-gray-600 text-sm">Staying angry for hours or days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Feels Section -->
+    <section id="how-it-feels" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How Anger Feels</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Recognizing the signs of anger helps you manage it before it escalates.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">💓</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Physical Signs</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Increased heart rate</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Muscle tension</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Clenched fists or jaw</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Hot or flushed feeling</li>
+                        <li class="flex items-center"><span class="text-red-500 mr-2">•</span> Rapid breathing</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">🧠</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Mental Signs</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Racing thoughts</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Difficulty concentrating</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Replaying the situation</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> Planning revenge</li>
+                        <li class="flex items-center"><span class="text-orange-500 mr-2">•</span> All-or-nothing thinking</li>
+                    </ul>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="text-4xl mb-4 text-center">😤</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Emotional Signs</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Feeling irritated or frustrated</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Sense of injustice</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Feeling disrespected</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Wanting to lash out</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">•</span> Feeling out of control</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Managing Anger Section -->
+    <section id="managing-anger" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How to Manage Anger</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Effective strategies to help you control and channel your anger constructively.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="strategy-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border border-blue-200">
+                    <div class="text-3xl mb-4">🫁</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Deep Breathing</h3>
+                    <p class="text-gray-600 text-sm mb-4">Slow, deep breaths activate your body's relaxation response and calm your nervous system.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Breathe in for 4 counts, hold for 4, exhale for 6. Repeat 5 times.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border border-green-200">
+                    <div class="text-3xl mb-4">⏸️</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Take a Time-Out</h3>
+                    <p class="text-gray-600 text-sm mb-4">Remove yourself from the situation before you react. Give yourself space to cool down.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> Say "I need a moment" and step away for 10-20 minutes.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border border-purple-200">
+                    <div class="text-3xl mb-4">🤔</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Challenge Your Thoughts</h3>
+                    <p class="text-gray-600 text-sm mb-4">Question whether your angry thoughts are realistic and helpful.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ask:</strong> "Is this worth getting upset over? Will this matter in 5 years?"
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-2xl border border-yellow-200">
+                    <div class="text-3xl mb-4">🏃</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Physical Exercise</h3>
+                    <p class="text-gray-600 text-sm mb-4">Burn off angry energy through physical activity like walking, running, or hitting a punching bag.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Try:</strong> A brisk 10-minute walk or some jumping jacks.
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl border border-pink-200">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Use "I" Statements</h3>
+                    <p class="text-gray-600 text-sm mb-4">Express your feelings without blaming others. Focus on your experience.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Say:</strong> "I feel frustrated when..." instead of "You always..."
+                    </div>
+                </div>
+
+                <div class="strategy-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border border-indigo-200">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Focus on Solutions</h3>
+                    <p class="text-gray-600 text-sm mb-4">Channel your anger into problem-solving rather than dwelling on the problem.</p>
+                    <div class="bg-white p-3 rounded-lg text-xs text-gray-500">
+                        <strong>Ask:</strong> "What can I do to fix this situation?"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Breathing Exercise -->
+    <section class="py-16 bg-gradient-to-r from-blue-100 to-green-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Calm Down Breathing Exercise</h2>
+                <p class="text-gray-600 mb-8">Follow the breathing circle to help calm your anger and reduce stress.</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex justify-center mb-8">
+                        <div class="breathing-circle w-32 h-32 bg-gradient-to-r from-blue-400 to-green-400 rounded-full flex items-center justify-center">
+                            <span class="text-white font-semibold text-lg">Breathe</span>
+                        </div>
+                    </div>
+                    
+                    <div id="breathing-instructions" class="text-lg text-gray-700 mb-6">
+                        <p>Click "Start" to begin the breathing exercise</p>
+                    </div>
+                    
+                    <button id="breathing-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                        Start Breathing Exercise
+                    </button>
+                    
+                    <div class="mt-6 text-sm text-gray-500">
+                        <p>Inhale for 4 seconds, hold for 4 seconds, exhale for 6 seconds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anger Triggers Assessment -->
+    <section id="techniques" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Identify Your Anger Triggers</h2>
+                <p class="text-gray-600 mb-8">Understanding what triggers your anger is the first step to managing it.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Common Triggers</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Being interrupted or ignored</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Feeling disrespected</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Traffic or delays</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Unfairness or injustice</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Criticism or blame</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" class="trigger-checkbox w-5 h-5 text-red-600 rounded">
+                                <span class="text-gray-700">Feeling overwhelmed</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Your Action Plan</h3>
+                        <div id="action-plan" class="text-gray-600">
+                            <p class="mb-4">Select your triggers to see personalized strategies:</p>
+                            <div id="strategies-list" class="space-y-3 text-sm">
+                                <p class="text-gray-500 italic">Choose triggers above to see specific coping strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Techniques -->
+    <section class="py-16 bg-red-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Emergency Anger Techniques</h2>
+                <p class="text-gray-600">When you feel anger escalating quickly, try these immediate techniques:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl mb-3">🛑</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">STOP</h3>
+                    <p class="text-sm text-gray-600">Pause whatever you're doing immediately</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl mb-3">🫁</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">BREATHE</h3>
+                    <p class="text-sm text-gray-600">Take 5 deep, slow breaths</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl mb-3">🚶</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">WALK AWAY</h3>
+                    <p class="text-sm text-gray-600">Remove yourself from the situation</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl mb-3">💭</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">THINK</h3>
+                    <p class="text-sm text-gray-600">Consider the consequences before acting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-semibold mb-4">You Have the Power to Control Your Anger</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-6">
+                Remember that anger is a normal emotion, but how you express it is a choice. With practice and patience, 
+                you can learn to manage your anger in healthy, constructive ways.
+            </p>
+            <div class="text-4xl mb-4">🧘‍♂️</div>
+            <p class="text-sm text-gray-400">
+                If anger is significantly impacting your life or relationships, consider seeking help from a mental health professional.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Breathing exercise functionality
+        let breathingActive = false;
+        let breathingInterval;
+        
+        document.getElementById('breathing-btn').addEventListener('click', function() {
+            const btn = this;
+            const instructions = document.getElementById('breathing-instructions');
+            
+            if (!breathingActive) {
+                breathingActive = true;
+                btn.textContent = 'Stop Exercise';
+                btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                btn.classList.add('bg-red-600', 'hover:bg-red-700');
+                
+                let phase = 0; // 0: inhale, 1: hold, 2: exhale
+                let count = 0;
+                const phases = ['Inhale...', 'Hold...', 'Exhale...'];
+                const durations = [4, 4, 6];
+                
+                breathingInterval = setInterval(() => {
+                    if (count === 0) {
+                        instructions.innerHTML = `<p class="text-2xl font-semibold text-blue-600">${phases[phase]}</p>`;
+                    }
+                    
+                    count++;
+                    
+                    if (count >= durations[phase]) {
+                        count = 0;
+                        phase = (phase + 1) % 3;
+                    }
+                }, 1000);
+                
+            } else {
+                breathingActive = false;
+                clearInterval(breathingInterval);
+                btn.textContent = 'Start Breathing Exercise';
+                btn.classList.remove('bg-red-600', 'hover:bg-red-700');
+                btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                instructions.innerHTML = '<p>Click "Start" to begin the breathing exercise</p>';
+            }
+        });
+
+        // Trigger assessment functionality
+        const triggerStrategies = {
+            'Being interrupted or ignored': 'Practice assertive communication: "Excuse me, I wasn\'t finished speaking."',
+            'Feeling disrespected': 'Set clear boundaries and communicate your needs calmly.',
+            'Traffic or delays': 'Use travel time for deep breathing or listening to calming music.',
+            'Unfairness or injustice': 'Channel anger into constructive action or advocacy.',
+            'Criticism or blame': 'Listen for valid points while protecting your self-worth.',
+            'Feeling overwhelmed': 'Break tasks into smaller steps and prioritize self-care.'
+        };
+
+        document.querySelectorAll('.trigger-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const strategiesList = document.getElementById('strategies-list');
+                const checkedTriggers = Array.from(document.querySelectorAll('.trigger-checkbox:checked'))
+                    .map(cb => cb.nextElementSibling.textContent);
+                
+                if (checkedTriggers.length === 0) {
+                    strategiesList.innerHTML = '<p class="text-gray-500 italic">Choose triggers above to see specific coping strategies.</p>';
+                } else {
+                    strategiesList.innerHTML = checkedTriggers
+                        .map(trigger => `
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 text-sm">${trigger}</h4>
+                                <p class="text-blue-700 text-xs mt-1">${triggerStrategies[trigger]}</p>
+                            </div>
+                        `).join('');
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe strategy cards for animation
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f9f84b53603e22',t:'MTc1Nzk1ODY2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

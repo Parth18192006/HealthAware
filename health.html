@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Categories - मानसिक स्वास्थ्य श्रेणियां</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .category-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .condition-btn {
+            transition: all 0.2s ease;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+        }
+        .condition-btn:hover {
+            background: rgba(255,255,255,1);
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .condition-btn:active {
+            transform: scale(0.98);
+        }
+        .modal {
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-400 via-pink-500 to-red-500">
+    <!-- Header -->
+    <div class="text-center py-8 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+            🧠 Mental Health Categories
+        </h1>
+        <p class="text-xl text-white/90 max-w-2xl mx-auto">
+            मानसिक स्वास्थ्य की विभिन्न श्रेणियां - हर condition के बारे में जानें
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 pb-12">
+        <!-- Common Mental Health Conditions -->
+        <div class="category-card rounded-2xl p-6 mb-8 shadow-2xl">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center">
+                🔹 Common Mental Health Conditions
+            </h2>
+            <p class="text-white/80 mb-6">सामान्य मानसिक स्वास्थ्य समस्याएं</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('depression')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="depression.html">😔 Depression </a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">उदासी, motivation की कमी</div>
+                </button>
+                </article>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('anxiety')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="anixety.html">😰 Anxiety Disorders</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">चिंता, घबराहट, डर</div>
+                </button>
+            </article>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('stress')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="stress.html">😤 Stress-related Issues</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">तनाव, burnout, work stress</div>
+                </button>
+                </article>
+                
+                
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('schizophrenia')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="php.html">🌀 Schizophrenia</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">Hallucinations, delusions</div>
+                </button>
+            </article>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('ptsd')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="ptsd.html">💥 PTSD</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">Trauma, flashbacks, nightmares</div>
+                </button>
+            </article>
+                
+                
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('eating')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="eating.html">🍽️ Eating Disorders</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">Anorexia, bulimia, binge eating</div>
+                </button>
+            </article>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('substance')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                               <a href="use.html">🚬 Substance Use</a>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">Alcohol, drugs addiction</div>
+                </button>
+            </article>
+            </div>
+        </div>
+
+        <!-- Lifestyle & Emotional Well-being -->
+        <div class="category-card rounded-2xl p-6 mb-8 shadow-2xl" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <h2 class="text-2xl font-bold text-white mb-2 flex items-center">
+                🔹 Lifestyle & Emotional Well-being
+            </h2>
+            <p class="text-white/80 mb-6">जीवनशैली और भावनात्मक कल्याण</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('selfesteem')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                            <a href="selfest.html">💪 Self-esteem Problems</a>
+                       
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">आत्मविश्वास की कमी<div>
+                </button>
+                 </article>
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('anger')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                            <a href="anger.html">😡 Anger Management</a>
+                        </article>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">गुस्सा control करना</div>
+                </button>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('sleep')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                            <a href="sleep.html">😴 Sleep Disorders</a>
+                        </article>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">नींद न आना, oversleeping</div>
+                </button>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('relationship')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                            <a href="relationship.html">💔 Relationship Stress</a>
+                        </article>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">रिश्तों में परेशानी, family issues</div>
+                </button>
+                
+                <button class="condition-btn p-4 rounded-xl text-left" onclick="showInfo('loneliness')">
+                    <div class="font-semibold text-gray-800">
+                        <article>
+                            <a href="loneliness.html">😞 Loneliness</a>
+                        </article>
+                    </div>
+                    <div class="text-sm text-gray-600 mt-1">अकेलापन, social isolation</div>
+                </button>
+            </div>
+        </div>
+
+        
+
+    <!-- Modal -->
+    <div id="modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="modal-content rounded-2xl p-8 max-w-2xl w-full mx-4 text-white shadow-2xl">
+            <div class="flex justify-between items-start mb-6">
+                <h3 id="modalTitle" class="text-3xl font-bold"></h3>
+                <button onclick="closeModal()" class="text-white/80 hover:text-white text-2xl font-bold">×</button>
+            </div>
+            <div id="modalContent" class="text-lg leading-relaxed"></div>
+            <div class="mt-8 text-center">
+                <button onclick="closeModal()" class="bg-white/20 hover:bg-white/30 px-8 py-3 rounded-xl font-semibold transition-all">
+                    समझ गया ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const conditionInfo = {
+            depression: {
+                title: "😔 Depression - अवसाद",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> लगातार उदासी, निराशा, और जीवन में रुचि की कमी</p>
+                    <p class="mb-4"><strong>लक्षण:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>हमेशा उदास या खाली महसूस करना</li>
+                        <li>किसी भी काम में मन न लगना</li>
+                        <li>नींद या भूख में बदलाव</li>
+                        <li>थकान और energy की कमी</li>
+                        <li>खुद को दोषी मानना</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Therapy, medication, lifestyle changes से बेहतर हो सकता है</p>
+                `
+            },
+            anxiety: {
+                title: "😰 Anxiety Disorders - चिंता विकार",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> अत्यधिक चिंता, डर, और घबराहट</p>
+                    <p class="mb-4"><strong>Types:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>General Anxiety - सामान्य चिंता</li>
+                        <li>Social Anxiety - लोगों के सामने डर</li>
+                        <li>Panic Attacks - अचानक घबराहट</li>
+                        <li>Phobias - किसी चीज़ का अत्यधिक डर</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Breathing exercises, therapy, medication effective हैं</p>
+                `
+            },
+            stress: {
+                title: "😤 Stress-related Issues - तनाव संबंधी समस्याएं",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> काम, पढ़ाई, या जीवन के दबाव से होने वाली परेशानी</p>
+                    <p class="mb-4"><strong>Types:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Work Stress - नौकरी का तनाव</li>
+                        <li>Exam Stress - परीक्षा का डर</li>
+                        <li>Burnout - थक जाना, motivation खत्म</li>
+                        <li>Financial Stress - पैसों की चिंता</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Time management, relaxation techniques, support system</p>
+                `
+            },
+            bipolar: {
+                title: "🎭 Bipolar Disorder - द्विध्रुवी विकार",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> मूड में extreme changes - कभी बहुत खुश, कभी बहुत उदास</p>
+                    <p class="mb-4"><strong>Episodes:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Manic - बहुत energy, कम नींद, risky behavior</li>
+                        <li>Depressive - उदासी, hopelessness, low energy</li>
+                        <li>Mixed - दोनों symptoms एक साथ</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Mood stabilizers, therapy, lifestyle management जरूरी</p>
+                `
+            },
+            schizophrenia: {
+                title: "🌀 Schizophrenia - स्किज़ोफ्रेनिया",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Reality को समझने में कठिनाई, hallucinations और delusions</p>
+                    <p class="mb-4"><strong>लक्षण:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Hallucinations - ऐसी आवाज़ें सुनना जो नहीं हैं</li>
+                        <li>Delusions - गलत beliefs</li>
+                        <li>Disorganized thinking - बिखरे हुए विचार</li>
+                        <li>Social withdrawal - लोगों से दूरी</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Antipsychotic medication और therapy से manage हो सकता है</p>
+                `
+            },
+            ptsd: {
+                title: "💥 PTSD - पोस्ट ट्रॉमेटिक स्ट्रेस डिसऑर्डर",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> किसी traumatic event के बाद होने वाली mental health problem</p>
+                    <p class="mb-4"><strong>लक्षण:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Flashbacks - बार-बार उस event को याद करना</li>
+                        <li>Nightmares - बुरे सपने</li>
+                        <li>Avoidance - उस जगह या situation से बचना</li>
+                        <li>Hypervigilance - हमेशा alert रहना</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Trauma-focused therapy, EMDR, medication effective हैं</p>
+                `
+            },
+            ocd: {
+                title: "🔄 OCD - ऑब्सेसिव कंपल्सिव डिसऑर्डर",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> बार-बार same thoughts आना और same actions करने की मजबूरी</p>
+                    <p class="mb-4"><strong>Examples:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>बार-बार हाथ धोना</li>
+                        <li>Door lock check करते रहना</li>
+                        <li>चीज़ों को perfect order में रखना</li>
+                        <li>Numbers या patterns की obsession</li>
+                    </ul>
+                    <p><strong>मदद:</strong> CBT (Cognitive Behavioral Therapy) और medication से control हो सकता है</p>
+                `
+            },
+            eating: {
+                title: "🍽️ Eating Disorders - खाने के विकार",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> खाने की habits में serious problems</p>
+                    <p class="mb-4"><strong>Types:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Anorexia - बहुत कम खाना, weight loss</li>
+                        <li>Bulimia - ज्यादा खाकर फिर vomit करना</li>
+                        <li>Binge Eating - control के बिना ज्यादा खाना</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Nutritional counseling, therapy, medical monitoring जरूरी</p>
+                `
+            },
+            substance: {
+                title: "🚬 Substance Use Disorders - नशे की लत",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Alcohol, drugs, या अन्य substances की addiction</p>
+                    <p class="mb-4"><strong>Signs:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Control नहीं कर पाना</li>
+                        <li>Daily life में problems</li>
+                        <li>Withdrawal symptoms</li>
+                        <li>Tolerance - ज्यादा quantity की जरूरत</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Detox, rehabilitation, support groups, therapy</p>
+                `
+            },
+            selfesteem: {
+                title: "💪 Self-esteem Problems - आत्मविश्वास की कमी",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> अपने बारे में negative thoughts, confidence की कमी</p>
+                    <p class="mb-4"><strong>Signs:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>खुद को worthless समझना</li>
+                        <li>दूसरों से comparison करना</li>
+                        <li>Criticism को handle नहीं कर पाना</li>
+                        <li>New challenges से डरना</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Self-compassion, positive affirmations, therapy, skill building</p>
+                `
+            },
+            anger: {
+                title: "😡 Anger Management - गुस्से पर काबू",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> गुस्से को control करने में कठिनाई</p>
+                    <p class="mb-4"><strong>Signs:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>छोटी बात पर बहुत गुस्सा</li>
+                        <li>Physical या verbal aggression</li>
+                        <li>Relationships में problems</li>
+                        <li>बाद में guilt feel करना</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Deep breathing, time-outs, communication skills, therapy</p>
+                `
+            },
+            sleep: {
+                title: "😴 Sleep Disorders - नींद के विकार",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> सोने में problems या sleep quality issues</p>
+                    <p class="mb-4"><strong>Types:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Insomnia - नींद न आना</li>
+                        <li>Sleep Apnea - सांस रुकना</li>
+                        <li>Hypersomnia - बहुत ज्यादा सोना</li>
+                        <li>Restless Leg Syndrome</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Sleep hygiene, relaxation techniques, medical treatment</p>
+                `
+            },
+            relationship: {
+                title: "💔 Relationship Stress - रिश्तों में तनाव",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Family, friends, या partner के साथ problems</p>
+                    <p class="mb-4"><strong>Common Issues:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Communication problems</li>
+                        <li>Trust issues</li>
+                        <li>Family conflicts</li>
+                        <li>Breakups या divorce</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Couples therapy, family counseling, communication skills</p>
+                `
+            },
+            loneliness: {
+                title: "😞 Loneliness - अकेलापन",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Social isolation, meaningful connections की कमी</p>
+                    <p class="mb-4"><strong>Effects:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Depression और anxiety बढ़ सकता है</li>
+                        <li>Physical health पर भी impact</li>
+                        <li>Self-worth में कमी</li>
+                        <li>Social skills में problem</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Social activities, support groups, therapy, volunteering</p>
+                `
+            },
+            adhd: {
+                title: "⚡ ADHD - अटेंशन डेफिसिट हाइपरएक्टिविटी डिसऑर्डर",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Attention, hyperactivity, और impulse control में problems</p>
+                    <p class="mb-4"><strong>लक्षण:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Focus करने में कठिनाई</li>
+                        <li>बैठे नहीं रह पाना</li>
+                        <li>बिना सोचे काम करना</li>
+                        <li>Organization में problem</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Medication, behavioral therapy, lifestyle modifications</p>
+                `
+            },
+            autism: {
+                title: "🧩 Autism Spectrum Disorders - ऑटिज्म स्पेक्ट्रम",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> Social communication और behavior में differences</p>
+                    <p class="mb-4"><strong>Characteristics:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Social interaction में कठिनाई</li>
+                        <li>Communication challenges</li>
+                        <li>Repetitive behaviors</li>
+                        <li>Sensory sensitivities</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Early intervention, behavioral therapy, special education support</p>
+                `
+            },
+            learning: {
+                title: "📚 Learning Disabilities - सीखने की अक्षमता",
+                content: `
+                    <p class="mb-4"><strong>क्या है:</strong> पढ़ने, लिखने, या math में specific difficulties</p>
+                    <p class="mb-4"><strong>Types:</strong></p>
+                    <ul class="list-disc list-inside mb-4 space-y-1">
+                        <li>Dyslexia - पढ़ने में कठिनाई</li>
+                        <li>Dysgraphia - लिखने में problem</li>
+                        <li>Dyscalculia - math में कठिनाई</li>
+                        <li>Processing disorders</li>
+                    </ul>
+                    <p><strong>मदद:</strong> Special education, accommodations, tutoring, assistive technology</p>
+                `
+            }
+        };
+
+        function showInfo(condition) {
+            const info = conditionInfo[condition];
+            document.getElementById('modalTitle').innerHTML = info.title;
+            document.getElementById('modalContent').innerHTML = info.content;
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d67be1e4ee47d4',t:'MTc1NzU4NjU2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

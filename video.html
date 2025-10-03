@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Video Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .video-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .play-button {
+            transition: all 0.3s ease;
+        }
+        
+        .video-card:hover .play-button {
+            transform: scale(1.1);
+        }
+        
+        .category-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .category-filter.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Health Video Library</h1>
+                    <p class="text-gray-600 mt-2">Educational videos, expert interviews, and patient stories</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Search videos..." 
+                            class="search-input w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 transition-all"
+                            id="searchInput"
+                        >
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Category Filters -->
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-3">
+                <button class="category-filter active px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium" data-category="all">
+                    All Videos
+                </button>
+                <button class="category-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium" data-category="educational">
+                    Educational
+                </button>
+                <button class="category-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium" data-category="interviews">
+                    Expert Interviews
+                </button>
+                <button class="category-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium" data-category="stories">
+                    Patient Stories
+                </button>
+            </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="videoGrid">
+            <!-- Educational Videos -->
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="educational">
+                <div class="relative bg-gradient-to-br from-blue-400 to-blue-600 h-48 flex items-center justify-center">
+                    <div class=" bg-white bg-opacity-90 rounded-full p-4">
+                        
+                        <a class="play-button" href= "https://youtu.be/bP8ATWCvqzw?si=EL7yUgYQsHIKwXmz"  target="_blank"> 
+                            play Arz keya hai
+                        </a>>
+                        <svg class="w-8 h-8 text-blue-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-blue-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Educational
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        12:45
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Understanding Heart Health</h3>
+                    <p class="text-gray-600 mb-4">Learn the basics of cardiovascular health, risk factors, and prevention strategies from leading cardiologists.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Sarah Johnson</span>
+                        <span class="text-sm text-gray-500">2.1k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="educational">
+                <div class="relative bg-gradient-to-br from-green-400 to-green-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-green-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-green-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Educational
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        8:32
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Nutrition Fundamentals</h3>
+                    <p class="text-gray-600 mb-4">Essential nutrition principles for maintaining optimal health and preventing chronic diseases.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Maria Rodriguez</span>
+                        <span class="text-sm text-gray-500">1.8k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expert Interviews -->
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="interviews">
+                <div class="relative bg-gradient-to-br from-purple-400 to-purple-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-purple-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-purple-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Interview
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        25:18
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Mental Health in Modern Times</h3>
+                    <p class="text-gray-600 mb-4">Leading psychiatrist discusses anxiety, depression, and coping strategies for today's challenges.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Michael Chen</span>
+                        <span class="text-sm text-gray-500">3.2k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="interviews">
+                <div class="relative bg-gradient-to-br from-orange-400 to-orange-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-orange-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-orange-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Interview
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        18:45
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cancer Prevention Insights</h3>
+                    <p class="text-gray-600 mb-4">Oncologist shares latest research on cancer prevention and early detection methods.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Lisa Thompson</span>
+                        <span class="text-sm text-gray-500">2.7k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Stories -->
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="stories">
+                <div class="relative bg-gradient-to-br from-pink-400 to-pink-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-pink-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-pink-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Patient Story
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        15:22
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">My Journey with Diabetes</h3>
+                    <p class="text-gray-600 mb-4">Sarah shares her inspiring story of managing Type 2 diabetes through lifestyle changes.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Sarah Williams</span>
+                        <span class="text-sm text-gray-500">4.1k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="stories">
+                <div class="relative bg-gradient-to-br from-teal-400 to-teal-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-teal-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-teal-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Patient Story
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        11:37
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Overcoming Heart Surgery</h3>
+                    <p class="text-gray-600 mb-4">John's recovery story and advice for others facing cardiac procedures.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">John Martinez</span>
+                        <span class="text-sm text-gray-500">1.9k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="educational">
+                <div class="relative bg-gradient-to-br from-indigo-400 to-indigo-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-indigo-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-indigo-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Educational
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        14:28
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Exercise for Beginners</h3>
+                    <p class="text-gray-600 mb-4">Safe and effective workout routines for people starting their fitness journey.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Amanda Foster</span>
+                        <span class="text-sm text-gray-500">2.8k views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card bg-white rounded-xl shadow-lg overflow-hidden" data-category="interviews">
+                <div class="relative bg-gradient-to-br from-red-400 to-red-600 h-48 flex items-center justify-center">
+                    <div class="play-button bg-white bg-opacity-90 rounded-full p-4">
+                        <svg class="w-8 h-8 text-red-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-red-800 bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        Interview
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-black bg-opacity-60 text-white px-2 py-1 rounded text-sm">
+                        22:15
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Women's Health Essentials</h3>
+                    <p class="text-gray-600 mb-4">Gynecologist discusses important health topics every woman should know about.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">Dr. Jennifer Lee</span>
+                        <span class="text-sm text-gray-500">3.5k views</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-12">
+            <button class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-8 py-3 rounded-lg font-medium hover:from-indigo-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+                Load More Videos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Category filtering
+        const categoryButtons = document.querySelectorAll('.category-filter');
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.dataset.category;
+                
+                videoCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            videoCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+        
+        // Video card click handlers
+        videoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3').textContent;
+                alert(`Playing: ${title}\n\nThis is a demo - in a real application, this would open the video player.`);
+            });
+        });
+        
+        // Load more button
+        document.querySelector('button:last-of-type').addEventListener('click', () => {
+            alert('Loading more videos...\n\nThis is a demo - in a real application, this would load additional videos from the server.');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98079413646589e1',t:'MTc1ODEwMTM1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

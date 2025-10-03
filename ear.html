@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ear Infections — Family Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #cfefff;
+      --sky-2: #b7e4ff;
+      --blue: #1e88e5;
+      --soft-blue: #e6f6ff;
+      --accent: #5ec4ff;
+      --success: #4ccfa4;
+      --warning: #fcbf49;
+      --danger: #f76c6c;
+      --indigo: #6c63ff;
+    }
+    body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    /* Subtle floating animation for hero SVGs */
+    @keyframes floaty { 0% { transform: translateY(0) } 50% { transform: translateY(-6px) } 100% { transform: translateY(0) } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    /* Tooltip */
+    .tooltip {
+      pointer-events: none;
+      position: fixed;
+      background: white;
+      color: #0f172a;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      box-shadow: 0 10px 30px rgba(30, 136, 229, 0.15);
+      transform: translate(-50%, -140%);
+      white-space: nowrap;
+      z-index: 50;
+      display: none;
+    }
+    /* SVG region default and active/hover styles */
+    .region { transition: all .25s ease; cursor: pointer; }
+    .region.outer { fill: #b3e5fc; }
+    .region.middle { fill: #c7d2fe; }
+    .region.inner { fill: #ffd6a5; }
+    .region:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .region.active.outer { fill: #4fc3f7; stroke: #0288d1; stroke-width: 2; }
+    .region.active.middle { fill: #a5b4fc; stroke: #4f46e5; stroke-width: 2; }
+    .region.active.inner { fill: #ffbd6b; stroke: #f59e0b; stroke-width: 2; }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[var(--sky)] to-white"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-10 md:py-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur px-3 py-2 rounded-full mb-4 shadow-sm border border-white/70">
+            <span class="text-lg">👨‍⚕️</span>
+            <span class="text-slate-700 text-sm">Family-friendly health guide</span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            Understanding Ear Infections
+          </h1>
+          <p class="mt-4 text-slate-700 md:text-lg">
+            A simple, supportive guide for families to learn the types, symptoms, causes, and home care tips. Explore the ear to see which parts are affected.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button id="scrollTabs" class="px-5 py-3 rounded-xl bg-[var(--blue)] text-white font-semibold shadow hover:bg-blue-700 transition">
+              Explore Types
+            </button>
+            <button id="scrollExplorer" class="px-5 py-3 rounded-xl bg-white text-[var(--blue)] font-semibold border border-[var(--blue)]/30 hover:bg-[var(--soft-blue)] transition">
+              Try Anatomy Explorer
+            </button>
+          </div>
+        </div>
+        <!-- Hero Illustration: Cartoon doctor checking child's ear (SVG) -->
+        <div class="relative">
+          <div class="absolute -top-6 -right-8 w-40 h-40 bg-[var(--sky-2)] rounded-full blur-2xl opacity-60"></div>
+          <svg class="w-full floaty" viewBox="0 0 600 420" role="img" aria-label="Cartoon doctor checking a child's ear">
+            <!-- Floor -->
+            <ellipse cx="320" cy="370" rx="250" ry="30" fill="#eaf6ff"/>
+            <!-- Doctor -->
+            <g transform="translate(330,70)">
+              <!-- Coat -->
+              <rect x="40" y="130" width="90" height="140" rx="20" fill="#ffffff" stroke="#cfefff" stroke-width="3"/>
+              <!-- Stethoscope -->
+              <path d="M55 150 C 30 120, 30 180, 55 190" stroke="#6c63ff" stroke-width="4" fill="none"/>
+              <!-- Head -->
+              <circle cx="85" cy="90" r="35" fill="#ffd9c8" />
+              <!-- Hair -->
+              <path d="M53 95 C55 55, 115 55, 117 95 Q85 110, 53 95" fill="#2b3a67"/>
+              <!-- Smile and eyes -->
+              <circle cx="72" cy="90" r="4" fill="#2b3a67"/>
+              <circle cx="98" cy="90" r="4" fill="#2b3a67"/>
+              <path d="M73 105 Q85 114 97 105" stroke="#e07a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Hand with otoscope -->
+              <rect x="15" y="170" width="35" height="22" rx="8" fill="#ffd9c8"/>
+              <!-- Otoscope -->
+              <rect x="0" y="165" width="25" height="30" rx="6" fill="#374151"/>
+              <polygon points="0,170 0,190 -15,180" fill="#111827"/>
+              <circle cx="-12" cy="180" r="3" fill="#9ca3af"/>
+            </g>
+            <!-- Child -->
+            <g transform="translate(170,110)">
+              <!-- Shirt -->
+              <rect x="40" y="160" width="90" height="100" rx="20" fill="#b7e4ff"/>
+              <!-- Head -->
+              <circle cx="90" cy="120" r="35" fill="#ffe1d6"/>
+              <!-- Hair -->
+              <path d="M58 120 C60 85, 120 85, 122 120 Q90 135, 58 120" fill="#6c63ff"/>
+              <!-- Eyes -->
+              <circle cx="77" cy="120" r="3.5" fill="#2b3a67"/>
+              <circle cx="101" cy="120" r="3.5" fill="#2b3a67"/>
+              <!-- Smile -->
+              <path d="M75 135 Q90 144 105 135" stroke="#e07a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Ear (facing doctor) -->
+              <ellipse cx="125" cy="122" rx="8" ry="12" fill="#ffd9c8"/>
+            </g>
+            <!-- Decorative hearts -->
+            <g class="floaty" style="animation-delay:1s">
+              <path d="M470 70 C470 60, 490 60, 490 75 C490 60, 510 60, 510 70 C510 90, 490 100, 490 100 C490 100, 470 90, 470 70 Z" fill="#5ec4ff" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 pb-20">
+    <!-- Tabs: Types of Ear Infections -->
+    <section id="types" class="mt-8 md:mt-12">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Types of Ear Infections</h2>
+        <p class="text-slate-600">Tap a type to learn more</p>
+      </div>
+
+      <div class="mt-5 bg-[var(--soft-blue)]/60 border border-[var(--sky-2)] rounded-2xl p-3">
+        <div class="grid md:grid-cols-3 gap-3">
+          <button data-type="outer" class="type-tab group flex items-center gap-3 w-full rounded-xl bg-white px-4 py-3 border border-transparent hover:border-[var(--accent)]/50 transition shadow-sm">
+            <span class="text-lg">👂</span>
+            <div class="text-left">
+              <div class="font-semibold text-slate-900">Outer Ear (Otitis Externa)</div>
+              <div class="text-sm text-slate-600 group-hover:text-slate-700">Often called “swimmer’s ear”</div>
+            </div>
+          </button>
+          <button data-type="middle" class="type-tab group flex items-center gap-3 w-full rounded-xl bg-white px-4 py-3 border border-transparent hover:border-[var(--accent)]/50 transition shadow-sm">
+            <span class="text-lg">🎧</span>
+            <div class="text-left">
+              <div class="font-semibold text-slate-900">Middle Ear (Otitis Media)</div>
+              <div class="text-sm text-slate-600 group-hover:text-slate-700">Common in colds and kids</div>
+            </div>
+          </button>
+          <button data-type="inner" class="type-tab group flex items-center gap-3 w-full rounded-xl bg-white px-4 py-3 border border-transparent hover:border-[var(--accent)]/50 transition shadow-sm">
+            <span class="text-lg">🎯</span>
+            <div class="text-left">
+              <div class="font-semibold text-slate-900">Inner Ear (Labyrinthitis)</div>
+              <div class="text-sm text-slate-600 group-hover:text-slate-700">Balance + hearing area</div>
+            </div>
+          </button>
+        </div>
+
+        <div id="typeContent" class="mt-4 bg-white rounded-2xl p-5 md:p-6 border border-[var(--sky-2)] shadow-sm">
+          <!-- Dynamic description will appear here -->
+          <div id="typeTitle" class="text-xl font-semibold text-slate-900">Outer Ear (Otitis Externa)</div>
+          <p id="typeDesc" class="mt-2 text-slate-700">
+            Irritation or infection of the ear canal and outer ear, often after swimming or moisture buildup. It can feel sore to the touch.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-sm bg-[var(--soft-blue)] text-slate-700">Tender outer ear</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-[var(--soft-blue)] text-slate-700">Itchiness</span>
+            <span class="px-3 py-1 rounded-full text-sm bg-[var(--soft-blue)] text-slate-700">Canal swelling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ear Anatomy Explorer -->
+    <section id="explorer" class="mt-12">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Ear Anatomy Explorer</h2>
+        <p class="text-slate-600">Hover or tap parts of the ear</p>
+      </div>
+
+      <div class="mt-5 grid lg:grid-cols-2 gap-8 items-center">
+        <!-- SVG Diagram -->
+        <div class="bg-[var(--soft-blue)]/60 border border-[var(--sky-2)] rounded-2xl p-4 md:p-6">
+          <div class="bg-white rounded-xl p-3 sm:p-4 border border-[var(--sky-2)]">
+            <div class="w-full">
+              <svg id="earSVG" viewBox="0 0 600 360" class="w-full h-auto" role="img" aria-label="Ear anatomy diagram">
+                <!-- Background outline ear shape (stylized) -->
+                <path d="M140,60 C200,20 300,30 340,100 C370,150 360,180 340,220 C330,240 320,270 290,290 C250,320 180,320 150,280 C120,240 110,210 100,180 C90,140 100,90 140,60"
+                      fill="#f5fbff" stroke="#cfefff" stroke-width="4"></path>
+
+                <!-- Outer ear region (auricle + canal) -->
+                <g data-type="outer" data-label="Outer Ear: Auricle & Canal" class="region outer">
+                  <!-- Auricle -->
+                  <path d="M120,70 C160,40 230,50 270,110 C290,140 285,170 265,195 C245,220 210,235 180,220 C150,205 130,185 120,150 C110,120 105,90 120,70"
+                        ></path>
+                  <!-- Canal -->
+                  <rect x="250" y="150" width="90" height="20" rx="10"></rect>
+                </g>
+
+                <!-- Middle ear region (eardrum + middle cavity) -->
+                <g data-type="middle" data-label="Middle Ear: Behind Eardrum" class="region middle">
+                  <!-- Eardrum line -->
+                  <rect x="340" y="140" width="6" height="40" rx="3" fill="#94a3b8"></rect>
+                  <!-- Middle cavity -->
+                  <rect x="346" y="130" width="80" height="60" rx="14"></rect>
+                  <!-- Ossicles hint -->
+                  <circle cx="380" cy="160" r="8" fill="#818cf8"></circle>
+                  <circle cx="400" cy="160" r="6" fill="#818cf8"></circle>
+                </g>
+
+                <!-- Inner ear region (cochlea + vestibular system) -->
+                <g data-type="inner" data-label="Inner Ear: Cochlea & Balance" class="region inner">
+                  <!-- Cochlea spiral -->
+                  <path d="M470,170
+                           a36,36 0 1,1 -24,0
+                           a24,24 0 1,1 -16,0
+                           a12,12 0 1,1 -8,0"
+                        ></path>
+                  <!-- Vestibular -->
+                  <ellipse cx="510" cy="160" rx="22" ry="14"></ellipse>
+                </g>
+
+                <!-- Labels -->
+                <g font-size="14" fill="#334155">
+                  <text x="210" y="120">Outer Ear</text>
+                  <text x="355" y="120">Middle Ear</text>
+                  <text x="470" y="120">Inner Ear</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div id="explorerInfo" class="mt-4 bg-white rounded-xl p-4 border border-[var(--sky-2)]">
+            <div class="text-sm text-slate-500">Selected area</div>
+            <div class="mt-1 font-semibold text-slate-900" id="explorerTitle">Outer Ear: Auricle & Canal</div>
+            <p class="mt-2 text-slate-700" id="explorerDesc">
+              The outer ear funnels sound and includes the ear canal. Outer ear infections often follow moisture or minor skin irritation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick guide cards -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-[var(--sky-2)] bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">👂</span>
+              <div class="font-semibold text-slate-900">Outer (Otitis Externa)</div>
+            </div>
+            <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+              <li>• Sore outer ear or canal</li>
+              <li>• Often after swimming</li>
+              <li>• Itching or discharge</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-[var(--sky-2)] bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🎧</span>
+              <div class="font-semibold text-slate-900">Middle (Otitis Media)</div>
+            </div>
+            <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+              <li>• Ear pain, fever</li>
+              <li>• Often after a cold</li>
+              <li>• Temporary hearing drop</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-[var(--sky-2)] bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">🎯</span>
+              <div class="font-semibold text-slate-900">Inner (Labyrinthitis)</div>
+            </div>
+            <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+              <li>• Dizziness or balance issues</li>
+              <li>• Ringing or fullness</li>
+              <li>• Viral triggers common</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-[var(--sky-2)] bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">ℹ️</span>
+              <div class="font-semibold text-slate-900">When to see a doctor</div>
+            </div>
+            <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+              <li>• Severe pain or fever</li>
+              <li>• Symptoms > 48 hours</li>
+              <li>• Fluid/blood discharge</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symptoms -->
+    <section class="mt-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Symptoms</h2>
+      <div class="mt-5 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">😣</span>
+            <div class="font-semibold">Ear Pain</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Sharp or dull pain that may worsen when lying down or touching the ear.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌡️</span>
+            <div class="font-semibold">Fever</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Common with middle ear infections, especially in children.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">💧</span>
+            <div class="font-semibold">Discharge</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Clear, yellow, or bloody fluid from the ear can signal infection.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🔇</span>
+            <div class="font-semibold">Hearing Loss</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Temporary muffled sound or fullness in the ear during infection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Causes -->
+    <section class="mt-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Causes</h2>
+      <div class="mt-5 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🦠</span>
+            <div class="font-semibold">Bacteria</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Common cause for outer and middle ear infections.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🤧</span>
+            <div class="font-semibold">Colds</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Fluid and pressure changes can lead to middle ear issues.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌼</span>
+            <div class="font-semibold">Allergies</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Swelling and congestion can block drainage pathways.</p>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏊</span>
+            <div class="font-semibold">Swimming</div>
+          </div>
+          <p class="mt-2 text-slate-700 text-sm">Moisture in the ear canal can trigger outer ear infections.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prevention & Home Care -->
+    <section class="mt-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Prevention & Home Care</h2>
+      <div class="mt-5 grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🧼</span>
+            <div class="font-semibold">Ear Hygiene</div>
+          </div>
+          <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+            <li>• Wipe the outer ear gently; avoid inserting cotton swabs deep inside.</li>
+            <li>• Keep ears dry; tilt head to drain water after showers/swims.</li>
+            <li>• Use ear drops only if recommended by a professional.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏅</span>
+            <div class="font-semibold">Safe Swimming</div>
+          </div>
+          <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+            <li>• Use well-fitted swim caps or ear plugs if advised.</li>
+            <li>• Dry ears thoroughly afterwards.</li>
+            <li>• Avoid swimming in polluted water.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">💉</span>
+            <div class="font-semibold">Vaccinations</div>
+          </div>
+          <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+            <li>• Stay up to date on recommended vaccines (e.g., flu).</li>
+            <li>• Vaccines can reduce infection triggers.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-white border border-[var(--sky-2)]">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏠</span>
+            <div class="font-semibold">Comfort at Home</div>
+          </div>
+          <ul class="mt-3 space-y-2 text-slate-700 text-sm">
+            <li>• Warm compress for pain relief.</li>
+            <li>• Stay hydrated and rest.</li>
+            <li>• Follow medical advice for pain relievers if needed.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-slate-600">
+        Note: This information is educational and not a substitute for professional medical advice. Seek care if symptoms are severe, persistent, or concerning.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--sky-2)] bg-gradient-to-t from-[var(--sky)]/40 to-white">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-slate-900">Family Ear Health</div>
+          <div class="text-sm text-slate-600">Supportive, simple, and safe information</div>
+        </div>
+        <button id="backToTop" class="px-4 py-2 rounded-xl bg-white border border-[var(--sky-2)] text-[var(--blue)] hover:bg-[var(--soft-blue)] transition">
+          Back to top ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tooltip element -->
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    // State and references
+    const tabs = document.querySelectorAll('.type-tab');
+    const typeTitle = document.getElementById('typeTitle');
+    const typeDesc = document.getElementById('typeDesc');
+    const explorerTitle = document.getElementById('explorerTitle');
+    const explorerDesc = document.getElementById('explorerDesc');
+    const tooltip = document.getElementById('tooltip');
+
+    // SVG regions
+    const regions = {
+      outer: document.querySelector('g[data-type="outer"]'),
+      middle: document.querySelector('g[data-type="middle"]'),
+      inner: document.querySelector('g[data-type="inner"]'),
+    };
+
+    // Content map
+    const content = {
+      outer: {
+        title: 'Outer Ear (Otitis Externa)',
+        desc: 'Irritation or infection of the ear canal and outer ear, often after swimming or moisture buildup. It may feel tender to the touch.',
+        explorerTitle: 'Outer Ear: Auricle & Canal',
+        explorerDesc: 'The outer ear gathers sound and directs it through the canal. Infections here can cause pain when pulling on the ear and itchiness.'
+      },
+      middle: {
+        title: 'Middle Ear (Otitis Media)',
+        desc: 'Infection behind the eardrum, often following a cold or congestion. Pressure and fluid can cause pain and fever.',
+        explorerTitle: 'Middle Ear: Behind Eardrum',
+        explorerDesc: 'The middle ear contains tiny bones that carry sound. Blocked drainage from colds can lead to fluid and infection here.'
+      },
+      inner: {
+        title: 'Inner Ear (Labyrinthitis)',
+        desc: 'Inflammation of the balance and hearing structures. May cause dizziness, ringing, or nausea; often viral.',
+        explorerTitle: 'Inner Ear: Cochlea & Balance',
+        explorerDesc: 'The inner ear houses the cochlea (hearing) and balance system. Irritation can affect balance and create spinning sensations.'
+      },
+    };
+
+    let activeType = 'outer';
+
+    // Helpers to update UI
+    function setActiveType(type) {
+      if (!content[type]) return;
+      activeType = type;
+
+      // Update tabs visuals
+      tabs.forEach(btn => {
+        const isActive = btn.dataset.type === type;
+        btn.classList.toggle('border-[var(--accent)]', isActive);
+        btn.classList.toggle('border', true);
+        btn.classList.toggle('bg-white', true);
+        btn.style.boxShadow = isActive ? '0 6px 20px rgba(30,136,229,0.12)' : '0 1px 4px rgba(0,0,0,0.06)';
+      });
+
+      // Update type content
+      typeTitle.textContent = content[type].title;
+      typeDesc.textContent = content[type].desc;
+
+      // Update explorer info
+      explorerTitle.textContent = content[type].explorerTitle;
+      explorerDesc.textContent = content[type].explorerDesc;
+
+      // Highlight correct region
+      Object.keys(regions).forEach(key => {
+        regions[key]?.classList.toggle('active', key === type);
+      });
+    }
+
+    // Tab interactions
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => setActiveType(btn.dataset.type));
+    });
+
+    // Region hover tooltip
+    function showTooltip(label, x, y) {
+      tooltip.textContent = label;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+      tooltip.style.display = 'block';
+    }
+    function hideTooltip() {
+      tooltip.style.display = 'none';
+    }
+
+    // Region interactions (hover + click to activate)
+    Object.values(regions).forEach(group => {
+      group.addEventListener('mousemove', (e) => {
+        const label = group.getAttribute('data-label');
+        showTooltip(label, e.clientX, e.clientY);
+      });
+      group.addEventListener('mouseleave', hideTooltip);
+      group.addEventListener('click', () => {
+        const t = group.getAttribute('data-type');
+        setActiveType(t);
+      });
+      // Keyboard access
+      group.setAttribute('tabindex', '0');
+      group.setAttribute('role', 'button');
+      group.setAttribute('aria-label', group.getAttribute('data-label'));
+      group.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActiveType(group.getAttribute('data-type'));
+        }
+      });
+    });
+
+    // Scroll helpers
+    document.getElementById('scrollTabs').addEventListener('click', () => {
+      document.getElementById('types').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('scrollExplorer').addEventListener('click', () => {
+      document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize
+    setActiveType(activeType);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd3ee270301bd7',t:'MTc1NzY1NzQ2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

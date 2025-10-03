@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Influenza Awareness — Act Now</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0b1b2b;
+      --ink:#0e2236;
+      --mid:#122a41;
+      --deep:#081321;
+      --orange:#f97316;
+      --amber:#f59e0b;
+      --mint:#10b981;
+    }
+    body{
+      background:
+        radial-gradient(1200px 480px at 80% -10%, rgba(249,115,22,.18), transparent 60%),
+        linear-gradient(180deg, var(--deep), var(--navy));
+      color:#fff;
+    }
+    .font-display{ font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+    .font-sans{ font-family:"Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; }
+    .glass{ background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); }
+    .ring-soft{ box-shadow: 0 0 0 2px rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.45); }
+    .badge{ border:1px solid rgba(255,255,255,.25); }
+    .cta-glow{ box-shadow: 0 10px 30px rgba(249,115,22,.35), 0 0 0 2px rgba(249,115,22,.25) inset; }
+    .focusable:focus-visible{ outline:3px solid var(--amber); outline-offset:3px; border-radius:.75rem; }
+    .card-hover{ transition: transform .22s ease, box-shadow .22s ease; }
+    .card-hover:hover{ transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .pulse{ animation: pulseDot 1.8s ease-in-out infinite; }
+    @keyframes pulseDot{ 0%,100%{ transform:scale(1); opacity:.9 } 50%{ transform:scale(1.25); opacity:.6 } }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0b1b2b]/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl grid place-items-center bg-gradient-to-br from-orange-500 to-amber-400">
+          <!-- Shield + check -->
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-4z" fill="#0b1b2b"/>
+            <path d="M8 12l3 3 5-6" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="font-display text-xl">Flu Action Now</p>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-sans">
+        <a href="#causes" class="hover:text-amber-300 transition focusable">Causes</a>
+        <a href="#symptoms" class="hover:text-amber-300 transition focusable">Symptoms</a>
+        <a href="#prevention" class="hover:text-amber-300 transition focusable">Prevention</a>
+        <a href="#reminder" class="ml-2 bg-orange-500 hover:bg-orange-400 text-black px-4 py-2 rounded-lg font-bold transition focusable">Vaccine Reminder</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/15 focusable" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10 bg-[#0b1b2b]/90">
+      <div class="max-w-6xl mx-auto px-5 py-3 flex flex-col gap-2">
+        <a href="#causes" class="py-2 hover:text-amber-300">Causes</a>
+        <a href="#symptoms" class="py-2 hover:text-amber-300">Symptoms</a>
+        <a href="#prevention" class="py-2 hover:text-amber-300">Prevention</a>
+        <a href="#reminder" class="py-2 text-amber-300">Vaccine Reminder</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <!-- Background accents -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -right-10 -top-10 opacity-25">
+        <!-- Virus cluster -->
+        <svg width="260" height="240" viewBox="0 0 240 220" aria-hidden="true">
+          <circle cx="110" cy="110" r="60" fill="#0e2236"/>
+          <g stroke="#f97316" stroke-width="6" stroke-linecap="round">
+            <path d="M110 30v24M110 166v24M180 110h24M16 110h24M156 64l17-17M47 173l17-17M156 156l17 17M47 47l17 17"/>
+          </g>
+          <circle cx="110" cy="110" r="36" fill="#122a41" stroke="#f59e0b" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="absolute -left-10 bottom-0 opacity-20">
+        <!-- Syringe -->
+        <svg width="300" height="180" viewBox="0 0 300 120" aria-hidden="true">
+          <rect x="140" y="40" width="120" height="20" rx="6" fill="#122a41" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="110" y="36" width="30" height="28" rx="6" fill="#0e2236" stroke="#f97316" stroke-width="3"/>
+          <path d="M100 50h10M90 50h10M80 50h10M70 50h10" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-14 relative z-10">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-3 py-1 bg-white/10 mb-5 font-sans text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-orange-400 pulse"></span>
+        Urgent: protect yourself and your community
+      </div>
+      <h1 class="font-display text-4xl md:text-6xl leading-tight">
+        Flu Season is Here – Protect Yourself
+      </h1>
+      <p class="font-sans text-white/85 text-lg md:text-xl max-w-3xl mt-4">
+        The fastest way to cut risk: get the flu vaccine, wash hands often, and stay home when sick. Act early—shield those at higher risk.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#prevention" class="focusable bg-orange-500 hover:bg-orange-400 text-black font-extrabold px-6 py-3 rounded-xl transition cta-glow">See Prevention Steps</a>
+        <a href="#reminder" class="focusable bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold px-6 py-3 rounded-xl transition">Set a Vaccine Reminder</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSES -->
+  <section id="causes" class="relative">
+    <div class="max-w-6xl mx-auto px-6 py-14 md:py-18">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl text-amber-300">Causes</h2>
+          <p class="font-sans text-white/80 mt-2 max-w-3xl">Influenza spreads mainly through droplets when people cough, sneeze, or talk—especially in crowded indoor places.</p>
+        </div>
+        <div class="hidden md:flex items-center gap-2 text-white/60">
+          <!-- small icons -->
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#122a41"/><path d="M12 3v4M12 17v4M21 12h-4M7 12H3" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="3" fill="#0e2236" stroke="#f97316" stroke-width="2"/></svg>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- person cough -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" fill="#f59e0b"/><path d="M4 20v-2a5 5 0 015-5h1l5 3v4" stroke="#f97316" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Droplets and close contact</h3>
+          </div>
+          <p class="text-white/80">Sneezing, coughing, and talking spread tiny droplets—especially indoors with poor airflow.</p>
+        </article>
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- hands -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 12l2-5a2 2 0 114 0l-1 3 2-4a2 2 0 114 0l-3 7" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Contaminated hands</h3>
+          </div>
+          <p class="text-white/80">Touching eyes, nose, or mouth after surfaces can move the virus into the body.</p>
+        </article>
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- house -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a2 2 0 01-2 2h-4v-6H9v6H5a2 2 0 01-2-2v-8z" fill="#122a41" stroke="#f97316" stroke-width="2"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Crowded indoor spaces</h3>
+          </div>
+          <p class="text-white/80">Close, prolonged contact raises the chance of exposure—ventilation matters.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYMPTOMS -->
+  <section id="symptoms" class="relative">
+    <div class="max-w-6xl mx-auto px-6 py-14 md:py-18">
+      <h2 class="font-display text-3xl md:text-4xl text-amber-300 mb-2">Symptoms</h2>
+      <p class="font-sans text-white/80 mb-6 max-w-3xl">Symptoms often begin suddenly. If you’re high risk or severely unwell, seek medical advice promptly.</p>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/15">
+              <!-- thermometer -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M10 3a2 2 0 014 0v9a4 4 0 11-4 0V3z" fill="#f59e0b"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Fever / chills</h3>
+          </div>
+          <p class="text-white/80">Hot, shivery, or sweaty episodes.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/15">
+              <!-- lungs -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M10 3v8l-4 2v6M14 3v8l4 2v6" stroke="#f97316" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Cough / sore throat</h3>
+          </div>
+          <p class="text-white/80">Dry cough, throat pain, or runny nose.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/15">
+              <!-- lightning -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="#f59e0b"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Body aches</h3>
+          </div>
+          <p class="text-white/80">Headache, muscle, and joint pain.</p>
+        </div>
+        <div class="glass ring-soft rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-white/10 border border-white/15">
+              <!-- battery low -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2" fill="#122a41" stroke="#f59e0b" stroke-width="2"/><rect x="5" y="9" width="6" height="6" rx="1" fill="#f97316"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-lg">Fatigue</h3>
+          </div>
+          <p class="text-white/80">Low energy and need for rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVENTION -->
+  <section id="prevention" class="relative">
+    <div class="max-w-6xl mx-auto px-6 py-14 md:py-18">
+      <div class="mb-6">
+        <h2 class="font-display text-3xl md:text-4xl text-amber-300">Prevention</h2>
+        <p class="font-sans text-white/80 mt-2 max-w-3xl">Three strong moves: flu vaccination, clean hands, and staying home when sick. Simple actions break chains of spread.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Vaccine -->
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- syringe -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 21l6-6M7 17l10-10 3 3-10 10-3-3zM15 5l4 4" stroke="#f97316" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Get the flu vaccine</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Best protection each season</li>
+            <li>Protects you and those around you</li>
+            <li>Set a reminder below</li>
+          </ul>
+        </article>
+        <!-- Hand hygiene -->
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- hand wash -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l2-5a2 2 0 114 0l-1 3 2-4a2 2 0 114 0l-3 7" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Clean hands</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Wash for 20 seconds with soap</li>
+            <li>Use sanitizer when needed</li>
+            <li>Avoid touching face</li>
+          </ul>
+        </article>
+        <!-- Stay home -->
+        <article class="glass ring-soft rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- home -->
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a2 2 0 01-2 2h-4v-6H9v6H5a2 2 0 01-2-2v-8z" fill="#122a41" stroke="#f97316" stroke-width="2"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Stay home when sick</h3>
+          </div>
+          <ul class="text-white/85 space-y-2">
+            <li>Rest, hydrate, and recover</li>
+            <li>Cut spread to others</li>
+            <li>Mask if you must go out</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VACCINE REMINDER (FORM) -->
+  <section id="reminder" class="relative">
+    <div class="max-w-6xl mx-auto px-6 py-14 md:py-18">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl md:text-4xl text-amber-300">Flu Vaccine Reminder</h2>
+          <p class="font-sans text-white/80 mt-2 max-w-3xl">Set a date, and we’ll save it on this device with a live countdown. You can copy the details to add to your calendar.</p>
+        </div>
+        <span class="text-xs text-white/60 hidden md:block">Demo note: Email/SMS sending isn’t active</span>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Form -->
+        <form id="reminderForm" class="lg:col-span-2 glass ring-soft rounded-2xl p-6">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-sm text-white/80 mb-1">Your name</label>
+              <input id="name" type="text" placeholder="e.g., Alex"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 font-sans placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-amber-300/70"/>
+            </div>
+            <div>
+              <label for="location" class="block text-sm text-white/80 mb-1">Where you’ll get it</label>
+              <input id="location" type="text" placeholder="Clinic or pharmacy (optional)"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 font-sans placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-amber-300/70"/>
+            </div>
+            <div>
+              <label for="date" class="block text-sm text-white/80 mb-1">Date</label>
+              <input id="date" type="date"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 font-sans focus:outline-none focus:ring-2 focus:ring-amber-300/70"/>
+            </div>
+            <div>
+              <label for="time" class="block text-sm text-white/80 mb-1">Time</label>
+              <input id="time" type="time"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 font-sans focus:outline-none focus:ring-2 focus:ring-amber-300/70"/>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-white/5 border border-white/10 p-3">
+            <div class="flex items-center gap-2">
+              <input id="notifyEmail" type="checkbox" class="accent-amber-400"/>
+              <label for="notifyEmail" class="text-sm text-white/80">Email me a reminder (Demo only — no emails sent)</label>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="submit" class="focusable bg-orange-500 hover:bg-orange-400 text-black font-extrabold px-6 py-3 rounded-xl transition cta-glow">Save Reminder</button>
+            <button type="button" id="clearReminder" class="focusable bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-6 py-3 rounded-xl transition">Clear</button>
+          </div>
+
+          <p id="formMsg" class="hidden mt-4 text-sm font-sans bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 rounded-lg px-3 py-2">Reminder saved on this device.</p>
+          <p id="formErr" class="hidden mt-3 text-sm font-sans bg-red-500/20 text-red-200 border border-red-400/30 rounded-lg px-3 py-2">Please choose a valid future date and time.</p>
+        </form>
+
+        <!-- Live reminder -->
+        <div class="glass ring-soft rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg grid place-items-center bg-orange-500/20 border border-orange-400/30">
+              <!-- bell -->
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M18 16H6l1-6a5 5 0 119 0l1 6zM10 19a2 2 0 104 0" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="font-sans font-extrabold text-xl">Your next vaccine plan</h3>
+          </div>
+
+          <div id="noReminder" class="text-white/70">
+            No reminder saved yet. Use the form to set one.
+          </div>
+
+          <div id="reminderCard" class="hidden">
+            <p class="text-white/85"><span class="opacity-80">Name:</span> <strong id="rName">—</strong></p>
+            <p class="text-white/85"><span class="opacity-80">Place:</span> <strong id="rPlace">—</strong></p>
+            <p class="text-white/85"><span class="opacity-80">When:</span> <strong id="rWhen">—</strong></p>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <p class="text-xs text-white/70">Time left</p>
+                <p id="countdown" class="font-display text-2xl mt-1">—</p>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <p class="text-xs text-white/70">Status</p>
+                <p id="rStatus" class="font-display text-2xl mt-1 text-amber-300">Scheduled</p>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button id="copyDetails" class="focusable bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-4 py-2 rounded-xl transition">Copy details</button>
+              <button id="markDone" class="focusable bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-4 py-2 rounded-xl transition">Mark as done</button>
+            </div>
+            <p id="copyMsg" class="hidden mt-3 text-xs text-emerald-200">Copied! Paste into your calendar app.</p>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-white/5 border border-white/10 p-3">
+            <p class="text-xs text-white/70">Tip: Can’t pick a time now? Choose a date, save it, and adjust later.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/70 text-sm font-sans">©️ <span id="year"></span> Flu Action Now — Fast steps. Real protection.</p>
+      <div class="flex items-center gap-4 text-sm font-sans">
+        <a href="#prevention" class="hover:text-amber-300">Prevention</a>
+        <a href="#reminder" class="hover:text-amber-300">Reminder</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reminder storage helpers
+    const storeKey = 'flu_reminder';
+    const form = document.getElementById('reminderForm');
+    const nameEl = document.getElementById('name');
+    const locEl = document.getElementById('location');
+    const dateEl = document.getElementById('date');
+    const timeEl = document.getElementById('time');
+    const msgOk = document.getElementById('formMsg');
+    const msgErr = document.getElementById('formErr');
+    const clearBtn = document.getElementById('clearReminder');
+
+    const noReminder = document.getElementById('noReminder');
+    const reminderCard = document.getElementById('reminderCard');
+    const rName = document.getElementById('rName');
+    const rPlace = document.getElementById('rPlace');
+    const rWhen = document.getElementById('rWhen');
+    const rStatus = document.getElementById('rStatus');
+    const countdownEl = document.getElementById('countdown');
+    const copyDetails = document.getElementById('copyDetails');
+    const copyMsg = document.getElementById('copyMsg');
+    const markDone = document.getElementById('markDone');
+
+    function saveReminder(data){
+      localStorage.setItem(storeKey, JSON.stringify(data));
+    }
+    function loadReminder(){
+      try { return JSON.parse(localStorage.getItem(storeKey) || 'null'); } catch { return null; }
+    }
+    function clearReminder(){
+      localStorage.removeItem(storeKey);
+    }
+
+    function fmtDateTime(dt){
+      const d = new Date(dt);
+      return d.toLocaleString([], {weekday:'short', year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+    }
+
+    let tickTimer = null;
+    function startCountdown(targetISO){
+      if(tickTimer) clearInterval(tickTimer);
+      function tick(){
+        const now = new Date();
+        const target = new Date(targetISO);
+        const diff = target - now;
+        if(isNaN(target.getTime())){
+          countdownEl.textContent = '—';
+          rStatus.textContent = 'Unknown';
+          return;
+        }
+        if(diff <= 0){
+          countdownEl.textContent = 'Due';
+          rStatus.textContent = 'Due now';
+          return;
+        }
+        const s = Math.floor(diff/1000);
+        const days = Math.floor(s/86400);
+        const hrs = Math.floor((s%86400)/3600);
+        const mins = Math.floor((s%3600)/60);
+        const secs = s%60;
+        countdownEl.textContent = `${days}d ${hrs}h ${mins}m ${secs}s`;
+        rStatus.textContent = 'Scheduled';
+      }
+      tick();
+      tickTimer = setInterval(tick, 1000);
+    }
+
+    function renderReminder(){
+      const data = loadReminder();
+      if(!data){
+        noReminder.classList.remove('hidden');
+        reminderCard.classList.add('hidden');
+        if(tickTimer) clearInterval(tickTimer);
+        return;
+      }
+      noReminder.classList.add('hidden');
+      reminderCard.classList.remove('hidden');
+      rName.textContent = data.name || '—';
+      rPlace.textContent = data.location || '—';
+      rWhen.textContent = fmtDateTime(data.when);
+      startCountdown(data.when);
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      msgOk.classList.add('hidden'); msgErr.classList.add('hidden');
+
+      const nm = nameEl.value.trim();
+      const loc = locEl.value.trim();
+      const d = dateEl.value;
+      const t = timeEl.value || '09:00';
+      const iso = new Date(`${d}T${t}`).toISOString();
+
+      const inFuture = (dt)=> {
+        const x = new Date(dt);
+        return !isNaN(x.getTime()) && x.getTime() > Date.now() + 60*1000; // at least 1 min ahead
+      };
+
+      if(!d || !inFuture(iso)){
+        msgErr.classList.remove('hidden');
+        return;
+      }
+
+      const payload = { name:nm, location:loc, when:iso, created: new Date().toISOString() };
+      saveReminder(payload);
+      msgOk.classList.remove('hidden');
+      renderReminder();
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      clearReminder();
+      msgOk.classList.add('hidden'); msgErr.classList.add('hidden');
+      nameEl.value=''; locEl.value=''; dateEl.value=''; timeEl.value='';
+      renderReminder();
+    });
+
+    copyDetails.addEventListener('click', ()=>{
+      const data = loadReminder(); if(!data) return;
+      const text = `Flu Vaccine Reminder
+Name: ${data.name || '-'}
+Place: ${data.location || '-'}
+When: ${fmtDateTime(data.when)}
+Note: Set this reminder in your calendar.`;
+      navigator.clipboard.writeText(text).then(()=>{
+        copyMsg.classList.remove('hidden');
+        setTimeout(()=> copyMsg.classList.add('hidden'), 1500);
+      });
+    });
+
+    markDone.addEventListener('click', ()=>{
+      rStatus.textContent = 'Completed';
+      countdownEl.textContent = '—';
+      if(tickTimer) clearInterval(tickTimer);
+    });
+
+    // Initialize
+    renderReminder();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d8d841e7e947d4',t:'MTc1NzYxMTMyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

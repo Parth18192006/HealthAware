@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Bites - Child Nutrition Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="text-3xl">🍎</span>
+                    <h1 class="text-2xl font-bold">Little Bites</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-yellow-300 transition-colors">Home</a>
+                    <a href="#nutrition" class="hover:text-yellow-300 transition-colors">Nutrition Guide</a>
+                    <a href="#recipes" class="hover:text-yellow-300 transition-colors">Recipes</a>
+                    <a href="#calculator" class="hover:text-yellow-300 transition-colors">Calculator</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <div id="home" class="container mx-auto px-6 py-16 text-center">
+            <h2 class="text-5xl font-bold mb-6">Nourishing Your Child's Future</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Expert guidance on child nutrition, healthy recipes, and growth tracking to help your little ones thrive</p>
+            <button onclick="scrollToSection('nutrition')" class="bg-yellow-400 text-purple-800 px-8 py-3 rounded-full font-semibold hover:bg-yellow-300 transition-colors">
+                Start Learning
+            </button>
+        </div>
+    </header>
+
+    <!-- Nutrition Guide Section -->
+    <section id="nutrition" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Essential Nutrition by Age</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Infants -->
+                <div class="card-hover bg-gradient-to-br from-pink-100 to-pink-200 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">👶</div>
+                    <h3 class="text-2xl font-bold mb-4 text-pink-800">0-12 Months</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>• Breast milk or formula primary source</li>
+                        <li>• Introduce solids at 6 months</li>
+                        <li>• Iron-rich foods important</li>
+                        <li>• Avoid honey, nuts, choking hazards</li>
+                        <li>• 4-6 feedings per day</li>
+                    </ul>
+                </div>
+
+                <!-- Toddlers -->
+                <div class="card-hover bg-gradient-to-br from-green-100 to-green-200 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">🧒</div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-800">1-3 Years</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>• 3 meals + 2 healthy snacks</li>
+                        <li>• Whole milk until age 2</li>
+                        <li>• Variety of fruits & vegetables</li>
+                        <li>• Limit juice and sugary drinks</li>
+                        <li>• Encourage self-feeding</li>
+                    </ul>
+                </div>
+
+                <!-- School Age -->
+                <div class="card-hover bg-gradient-to-br from-blue-100 to-blue-200 p-8 rounded-2xl">
+                    <div class="text-4xl mb-4">🎒</div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">4-12 Years</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>• Balanced meals with all food groups</li>
+                        <li>• Calcium for growing bones</li>
+                        <li>• Healthy lunch box ideas</li>
+                        <li>• Limit processed foods</li>
+                        <li>• Stay hydrated with water</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Healthy Recipes Section -->
+    <section id="recipes" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Kid-Friendly Recipes</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Recipe 1 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="bg-gradient-to-r from-orange-400 to-red-400 h-48 flex items-center justify-center">
+                        <span class="text-6xl">🥞</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Veggie Pancakes</h3>
+                        <p class="text-gray-600 mb-4">Fluffy pancakes packed with hidden vegetables</p>
+                        <button onclick="showRecipe('veggie-pancakes')" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recipe 2 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="bg-gradient-to-r from-green-400 to-blue-400 h-48 flex items-center justify-center">
+                        <span class="text-6xl">🥗</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Rainbow Salad</h3>
+                        <p class="text-gray-600 mb-4">Colorful salad that kids will actually eat</p>
+                        <button onclick="showRecipe('rainbow-salad')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recipe 3 -->
+                <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="bg-gradient-to-r from-purple-400 to-pink-400 h-48 flex items-center justify-center">
+                        <span class="text-6xl">🧁</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Banana Oat Muffins</h3>
+                        <p class="text-gray-600 mb-4">Naturally sweet and nutritious muffins</p>
+                        <button onclick="showRecipe('banana-muffins')" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition-colors">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Calculator -->
+    <section id="calculator" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Daily Nutrition Calculator</h2>
+            
+            <div class="max-w-2xl mx-auto bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Child's Age</label>
+                        <select id="childAge" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Select age</option>
+                            <option value="1">1 year</option>
+                            <option value="2">2 years</option>
+                            <option value="3">3 years</option>
+                            <option value="4">4 years</option>
+                            <option value="5">5 years</option>
+                            <option value="6-8">6-8 years</option>
+                            <option value="9-12">9-12 years</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Activity Level</label>
+                        <select id="activityLevel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Select activity</option>
+                            <option value="low">Low (minimal exercise)</option>
+                            <option value="moderate">Moderate (some exercise)</option>
+                            <option value="high">High (very active)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="calculateNutrition()" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                    Calculate Daily Needs
+                </button>
+                
+                <div id="nutritionResults" class="mt-6 hidden">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-800">Daily Nutritional Needs:</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-indigo-600" id="calories">0</div>
+                            <div class="text-sm text-gray-600">Calories</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="protein">0g</div>
+                            <div class="text-sm text-gray-600">Protein</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-orange-600" id="calcium">0mg</div>
+                            <div class="text-sm text-gray-600">Calcium</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-red-600" id="iron">0mg</div>
+                            <div class="text-sm text-gray-600">Iron</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="py-16 bg-gradient-to-r from-yellow-100 to-orange-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Nutrition Tips for Parents</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl text-center card-hover">
+                    <div class="text-4xl mb-4">🍽️</div>
+                    <h3 class="font-bold mb-2">Make Meals Fun</h3>
+                    <p class="text-sm text-gray-600">Use colorful plates and creative presentations</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl text-center card-hover">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="font-bold mb-2">Eat Together</h3>
+                    <p class="text-sm text-gray-600">Family meals encourage healthy eating habits</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl text-center card-hover">
+                    <div class="text-4xl mb-4">🥕</div>
+                    <h3 class="font-bold mb-2">Involve Kids</h3>
+                    <p class="text-sm text-gray-600">Let them help with cooking and food choices</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl text-center card-hover">
+                    <div class="text-4xl mb-4">⏰</div>
+                    <h3 class="font-bold mb-2">Regular Schedule</h3>
+                    <p class="text-sm text-gray-600">Consistent meal times help regulate appetite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl mx-4 max-h-96 overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="recipeTitle" class="text-2xl font-bold"></h3>
+                <button onclick="closeRecipe()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="recipeContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <span class="text-3xl">🍎</span>
+                <h3 class="text-2xl font-bold">Little Bites</h3>
+            </div>
+            <p class="text-gray-400 mb-4">Nurturing healthy eating habits for life</p>
+            <p class="text-sm text-gray-500">Always consult with your pediatrician for personalized nutrition advice</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculateNutrition() {
+            const age = document.getElementById('childAge').value;
+            const activity = document.getElementById('activityLevel').value;
+            
+            if (!age || !activity) {
+                alert('Please select both age and activity level');
+                return;
+            }
+            
+            const nutritionData = {
+                '1': { calories: 900, protein: 13, calcium: 700, iron: 7 },
+                '2': { calories: 1000, protein: 13, calcium: 700, iron: 7 },
+                '3': { calories: 1000, protein: 13, calcium: 700, iron: 7 },
+                '4': { calories: 1200, protein: 19, calcium: 1000, iron: 10 },
+                '5': { calories: 1200, protein: 19, calcium: 1000, iron: 10 },
+                '6-8': { calories: 1600, protein: 19, calcium: 1000, iron: 10 },
+                '9-12': { calories: 1800, protein: 34, calcium: 1300, iron: 8 }
+            };
+            
+            let data = nutritionData[age];
+            
+            // Adjust for activity level
+            if (activity === 'high') {
+                data.calories = Math.round(data.calories * 1.2);
+            } else if (activity === 'low') {
+                data.calories = Math.round(data.calories * 0.9);
+            }
+            
+            document.getElementById('calories').textContent = data.calories;
+            document.getElementById('protein').textContent = data.protein + 'g';
+            document.getElementById('calcium').textContent = data.calcium + 'mg';
+            document.getElementById('iron').textContent = data.iron + 'mg';
+            
+            document.getElementById('nutritionResults').classList.remove('hidden');
+        }
+
+        function showRecipe(recipeId) {
+            const recipes = {
+                'veggie-pancakes': {
+                    title: 'Veggie Pancakes',
+                    content: `
+                        <h4 class="font-bold mb-2">Ingredients:</h4>
+                        <ul class="mb-4 space-y-1">
+                            <li>• 1 cup flour</li>
+                            <li>• 1 egg</li>
+                            <li>• 1 cup milk</li>
+                            <li>• 1/2 cup grated carrots</li>
+                            <li>• 1/4 cup spinach, finely chopped</li>
+                            <li>• 1 tsp baking powder</li>
+                        </ul>
+                        <h4 class="font-bold mb-2">Instructions:</h4>
+                        <ol class="space-y-1">
+                            <li>1. Mix dry ingredients in a bowl</li>
+                            <li>2. Whisk egg and milk, add to dry ingredients</li>
+                            <li>3. Fold in vegetables</li>
+                            <li>4. Cook on medium heat until golden</li>
+                        </ol>
+                    `
+                },
+                'rainbow-salad': {
+                    title: 'Rainbow Salad',
+                    content: `
+                        <h4 class="font-bold mb-2">Ingredients:</h4>
+                        <ul class="mb-4 space-y-1">
+                            <li>• Cherry tomatoes (red)</li>
+                            <li>• Carrots, shredded (orange)</li>
+                            <li>• Corn kernels (yellow)</li>
+                            <li>• Cucumber, diced (green)</li>
+                            <li>• Purple cabbage, shredded</li>
+                            <li>• Ranch dressing</li>
+                        </ul>
+                        <h4 class="font-bold mb-2">Instructions:</h4>
+                        <ol class="space-y-1">
+                            <li>1. Arrange vegetables in rainbow order</li>
+                            <li>2. Let kids help arrange colors</li>
+                            <li>3. Serve with favorite dressing</li>
+                            <li>4. Make it fun by naming each color!</li>
+                        </ol>
+                    `
+                },
+                'banana-muffins': {
+                    title: 'Banana Oat Muffins',
+                    content: `
+                        <h4 class="font-bold mb-2">Ingredients:</h4>
+                        <ul class="mb-4 space-y-1">
+                            <li>• 2 ripe bananas, mashed</li>
+                            <li>• 1 cup oats</li>
+                            <li>• 1/2 cup flour</li>
+                            <li>• 1 egg</li>
+                            <li>• 1/4 cup honey</li>
+                            <li>• 1/2 tsp baking soda</li>
+                        </ul>
+                        <h4 class="font-bold mb-2">Instructions:</h4>
+                        <ol class="space-y-1">
+                            <li>1. Preheat oven to 350°F</li>
+                            <li>2. Mix all ingredients until combined</li>
+                            <li>3. Fill muffin cups 2/3 full</li>
+                            <li>4. Bake for 18-20 minutes</li>
+                        </ol>
+                    `
+                }
+            };
+            
+            const recipe = recipes[recipeId];
+            document.getElementById('recipeTitle').textContent = recipe.title;
+            document.getElementById('recipeContent').innerHTML = recipe.content;
+            document.getElementById('recipeModal').classList.remove('hidden');
+            document.getElementById('recipeModal').classList.add('flex');
+        }
+
+        function closeRecipe() {
+            document.getElementById('recipeModal').classList.add('hidden');
+            document.getElementById('recipeModal').classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('recipeModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRecipe();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e7fadb56963f03',t:'MTc1Nzc3MDAyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

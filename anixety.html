@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Anxiety Disorders - A Complete Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .anxiety-gradient {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-delayed {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .floating-slow {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+        }
+        
+        .shake-animation {
+            animation: shake 2s ease-in-out infinite;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+            20%, 40%, 60%, 80% { transform: translateX(2px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                opacity: 1; 
+                box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+            }
+            50% { 
+                opacity: 0.8; 
+                box-shadow: 0 0 40px rgba(79, 172, 254, 0.6);
+            }
+        }
+        
+        .breathing-animation {
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 1s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .brain-svg {
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2));
+        }
+        
+        .symbol-bounce {
+            animation: symbolBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes symbolBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .wave-animation {
+            animation: wave 4s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+        
+        .lightning-flash {
+            animation: lightning 3s ease-in-out infinite;
+        }
+        
+        @keyframes lightning {
+            0%, 90%, 100% { opacity: 0; }
+            5%, 10% { opacity: 1; }
+        }
+        
+        .rapid-heartbeat {
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 50%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-cyan-50 to-teal-50 min-h-screen">
+    
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-20 left-10 text-6xl opacity-10 floating-animation"></div>
+        <div class="absolute top-40 right-20 text-5xl opacity-10 floating-delayed"></div>
+        <div class="absolute bottom-40 left-20 text-7xl opacity-10 floating-slow"></div>
+        <div class="absolute bottom-20 right-10 text-4xl opacity-10 floating-animation"></div>
+        <div class="absolute top-60 left-1/2 text-5xl opacity-10 floating-delayed"></div>
+        <div class="absolute top-80 right-1/3 text-4xl opacity-10 floating-slow"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="anxiety-gradient text-white py-20 px-4 relative z-10">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="floating-animation mb-8 pulse-glow">
+                <svg class="brain-svg mx-auto w-32 h-32" viewBox="0 0 120 120" fill="none">
+                    <!-- Enhanced Brain SVG with anxiety elements -->
+                    <defs>
+                        <linearGradient id="anxietyBrainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#BAE6FD;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#7DD3FC;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M60 15C78 15 95 28 100 45C100 62 95 78 78 88C60 98 42 88 25 78C20 62 20 45 25 28C30 22 45 15 60 15Z" fill="url(#anxietyBrainGradient)" stroke="rgba(255,255,255,0.8)" stroke-width="3"/>
+                    <!-- Anxiety neural pathways (more chaotic) -->
+                    <path d="M35 35C50 20 70 40 85 35M30 50C55 30 75 70 90 50M35 65C60 45 80 85 85 65" stroke="rgba(79,172,254,0.8)" stroke-width="2" fill="none" class="shake-animation"/>
+                    <!-- Lightning bolts (anxiety) -->
+                    <path d="M45 30L50 40L45 45L52 55" stroke="#FCD34D" stroke-width="3" fill="none" class="lightning-flash"/>
+                    <path d="M75 35L70 45L75 50L68 60" stroke="#FCD34D" stroke-width="2" fill="none" class="lightning-flash" style="animation-delay: 1s;"/>
+                    <!-- Sparkles (hope) -->
+                    <circle cx="40" cy="70" r="2" fill="rgba(255,255,255,0.9)" class="sparkle"/>
+                    <circle cx="80" cy="75" r="1.5" fill="rgba(255,255,255,0.9)" class="sparkle" style="animation-delay: 0.7s;"/>
+                    <circle cx="60" cy="80" r="2" fill="rgba(255,255,255,0.9)" class="sparkle" style="animation-delay: 1.4s;"/>
+                </svg>
+            </div>
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 slide-in">
+                Understanding Anxiety Disorders
+            </h1>
+            <p class="text-2xl md:text-3xl mb-10 max-w-4xl mx-auto opacity-90 slide-in">
+                🌊 A comprehensive guide to recognizing, understanding, and managing anxiety 
+            </p>
+            <div class="flex justify-center space-x-6 text-5xl">
+                <span class="symbol-bounce"></span>
+                <span class="symbol-bounce" style="animation-delay: 0.2s;"></span>
+                <span class="symbol-bounce" style="animation-delay: 0.4s;"></span>
+                <span class="symbol-bounce" style="animation-delay: 0.6s;"></span>
+                <span class="symbol-bounce" style="animation-delay: 0.8s;"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+        
+        <!-- What is Anxiety Section -->
+        <div class="bg-white rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute top-4 right-4 text-6xl opacity-10 floating-animation"></div>
+            <div class="absolute bottom-4 left-4 text-4xl opacity-10 floating-delayed"></div>
+            
+            <div class="flex items-center mb-8">
+                <div class="bg-gradient-to-br from-blue-100 to-cyan-100 p-6 rounded-full mr-8 pulse-glow">
+                    <svg class="w-16 h-16 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <h2 class="text-5xl font-bold gradient-text">What is Anxiety? 😰🌪️</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                        Anxiety is a natural response to stress, but anxiety disorders involve excessive worry and fear that interferes with daily activities. It's more than just feeling nervous before a big event. ⚡💭
+                    </p>
+                    
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-3xl border-2 border-blue-100">
+                        <h3 class="text-2xl font-semibold text-blue-800 mb-6 flex items-center">
+                            <span class="text-3xl mr-3">📊</span>
+                            Key Facts:
+                        </h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-center text-lg">
+                                <span class="text-3xl mr-4">🌍</span>
+                                <span>Affects over <strong>301 million</strong> people worldwide</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-3xl mr-4">🧬</span>
+                                <span>Most common <strong>mental health disorder</strong></span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-3xl mr-4">💊</span>
+                                <span><strong>Highly treatable</strong> with therapy and medication</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-3xl mr-4">👥</span>
+                                <span>Can develop at <strong>any age</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <svg class="mx-auto w-80 h-80" viewBox="0 0 240 240" fill="none">
+                        <!-- Enhanced Brain illustration with anxiety elements -->
+                        <defs>
+                            <linearGradient id="anxietyMainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E0F2FE;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#BAE6FD;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#7DD3FC;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Main brain shape -->
+                        <ellipse cx="120" cy="110" rx="85" ry="75" fill="url(#anxietyMainGradient)" stroke="#0EA5E9" stroke-width="4"/>
+                        
+                        <!-- Chaotic brain sections (anxiety) -->
+                        <path d="M70 85C90 60 110 90 120 85C130 90 150 60 170 85" stroke="#0EA5E9" stroke-width="3" fill="none" class="shake-animation"/>
+                        <path d="M70 110C95 135 105 100 120 110C135 100 145 135 170 110" stroke="#0EA5E9" stroke-width="3" fill="none" class="shake-animation"/>
+                        <path d="M70 135C85 160 105 130 120 135C135 130 155 160 170 135" stroke="#0EA5E9" stroke-width="3" fill="none" class="shake-animation"/>
+                        
+                        <!-- Worried expression -->
+                        <circle cx="100" cy="95" r="5" fill="#0EA5E9"/>
+                        <circle cx="140" cy="95" r="5" fill="#0EA5E9"/>
+                        <path d="M95 115C105 110 115 110 125 110C135 110 145 115 145 115" stroke="#0EA5E9" stroke-width="4" fill="none"/>
+                        
+                        <!-- Sweat drops -->
+                        <ellipse cx="90" cy="105" rx="3" ry="8" fill="#60A5FA" class="floating-animation"/>
+                        <ellipse cx="150" cy="108" rx="2" ry="6" fill="#60A5FA" class="floating-delayed"/>
+                        
+                        <!-- Storm clouds (anxiety) -->
+                        <ellipse cx="60" cy="45" rx="20" ry="15" fill="#6B7280" class="shake-animation"/>
+                        <ellipse cx="180" cy="40" rx="18" ry="12" fill="#6B7280" class="shake-animation"/>
+                        <ellipse cx="45" cy="55" rx="15" ry="10" fill="#4B5563"/>
+                        <ellipse cx="195" cy="50" rx="12" ry="8" fill="#4B5563"/>
+                        
+                        <!-- Lightning (anxiety attacks) -->
+                        <path d="M55 65L60 80L55 85L65 100" stroke="#FCD34D" stroke-width="4" fill="none" class="lightning-flash"/>
+                        <path d="M185 55L190 70L185 75L195 90" stroke="#FCD34D" stroke-width="3" fill="none" class="lightning-flash" style="animation-delay: 1.5s;"/>
+                        
+                        <!-- Racing heart -->
+                        <g class="rapid-heartbeat">
+                            <path d="M120 160C115 155 105 155 100 165C95 155 85 155 80 165C85 175 100 185 120 200C140 185 155 175 160 165C155 155 145 155 140 165C135 155 125 155 120 160Z" fill="#EF4444"/>
+                        </g>
+                        
+                        <!-- Calming elements (small, representing hope) -->
+                        <circle cx="200" cy="180" r="3" fill="#10B981" class="sparkle"/>
+                        <circle cx="210" cy="170" r="2" fill="#10B981" class="sparkle" style="animation-delay: 0.5s;"/>
+                        <circle cx="190" cy="190" r="2.5" fill="#10B981" class="sparkle" style="animation-delay: 1s;"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Types of Anxiety Disorders -->
+        <div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-cyan-50 rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <div class="absolute top-6 right-6 text-7xl opacity-10 floating-animation">🎭</div>
+            <div class="absolute bottom-6 left-6 text-5xl opacity-10 floating-delayed">🔄</div>
+            
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Types of Anxiety Disorders 🎭🔄</h2>
+                <p class="text-2xl text-gray-600 flex items-center justify-center">
+                    <span class="text-3xl mr-3">🧩</span>
+                    Different forms of anxiety affect people in various ways
+                    <span class="text-3xl ml-3">🌈</span>
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Generalized Anxiety Disorder -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-animation">😰</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-yellow-100 to-orange-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">😰</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Generalized Anxiety Disorder (GAD)</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Excessive worry about everyday situations, lasting 6+ months 🌪️⏰</p>
+                </div>
+                
+                <!-- Panic Disorder -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-delayed">⚡</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-red-100 to-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Panic Disorder</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Sudden, intense episodes of fear with physical symptoms 💓🌪️</p>
+                </div>
+                
+                <!-- Social Anxiety -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-slow">👥</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-purple-100 to-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">👥</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Social Anxiety Disorder</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Intense fear of social situations and being judged 😳🎭</p>
+                </div>
+                
+                <!-- Specific Phobias -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-animation">🕷️</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-green-100 to-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">🕷️</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">Specific Phobias</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Intense fear of specific objects or situations 🕷️✈️🩸</p>
+                </div>
+                
+                <!-- OCD -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-delayed">🔄</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-blue-100 to-cyan-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">🔄</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">OCD</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Obsessive thoughts and compulsive behaviors 🔄🧼</p>
+                </div>
+                
+                <!-- PTSD -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-slow">💭</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-gray-100 to-slate-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">💭</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800">PTSD</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Anxiety following traumatic experiences 💭🌪️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How Anxiety Feels Section -->
+        <div class="bg-gradient-to-br from-orange-50 via-red-50 to-pink-50 rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <div class="absolute top-6 right-6 text-7xl opacity-10 floating-animation">💓</div>
+            <div class="absolute bottom-6 left-6 text-5xl opacity-10 floating-delayed">🌊</div>
+            
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold gradient-text mb-6">How Anxiety Feels 💓🌊</h2>
+                <p class="text-2xl text-gray-600 flex items-center justify-center">
+                    <span class="text-3xl mr-3">🔍</span>
+                    Understanding the physical, emotional, and behavioral experience
+                    <span class="text-3xl ml-3">⚡</span>
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Physical Symptoms -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-animation">💓</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-red-100 to-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl rapid-heartbeat">💓</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800 flex items-center justify-center">
+                            <span class="text-3xl mr-2">🏃‍♂️</span>
+                            Physical
+                        </h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">💓</span>
+                            Racing heart
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">💨</span>
+                            Shortness of breath
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">💦</span>
+                            Sweating
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🤢</span>
+                            Nausea or stomach upset
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🥶</span>
+                            Trembling or shaking
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🤕</span>
+                            Headaches
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Emotional Symptoms -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-delayed">😰</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-yellow-100 to-orange-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">😰</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800 flex items-center justify-center">
+                            <span class="text-3xl mr-2">💭</span>
+                            Emotional
+                        </h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😨</span>
+                            Excessive worry
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😱</span>
+                            Feeling of impending doom
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😤</span>
+                            Irritability
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😔</span>
+                            Feeling overwhelmed
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😵‍💫</span>
+                            Feeling detached
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😟</span>
+                            Constant nervousness
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Behavioral Symptoms -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover relative overflow-hidden">
+                    <div class="absolute top-4 right-4 text-4xl opacity-20 floating-slow">🏃‍♀️</div>
+                    <div class="text-center mb-6">
+                        <div class="bg-gradient-to-br from-blue-100 to-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                            <span class="text-4xl">🏃‍♀️</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800 flex items-center justify-center">
+                            <span class="text-3xl mr-2">🎭</span>
+                            Behavioral
+                        </h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🚪</span>
+                            Avoiding situations
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">😴</span>
+                            Sleep problems
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🌫️</span>
+                            Difficulty concentrating
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🔄</span>
+                            Repetitive behaviors
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">📱</span>
+                            Seeking constant reassurance
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-2xl mr-3">🏠</span>
+                            Social withdrawal
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Treatment and Management Section -->
+        <div class="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute top-6 right-6 text-7xl opacity-10 floating-animation">🌱</div>
+            <div class="absolute bottom-6 left-6 text-6xl opacity-10 floating-delayed">🌈</div>
+            
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Treatment & Management 🌱✨</h2>
+                <p class="text-2xl text-gray-600 flex items-center justify-center">
+                    <span class="text-3xl mr-3">🔬</span>
+                    Effective strategies for managing anxiety
+                    <span class="text-3xl ml-3">💚</span>
+                </p>
+            </div>
+            
+            <!-- Professional Treatment -->
+            <div class="bg-white rounded-3xl p-8 mb-10 shadow-xl relative overflow-hidden">
+                <div class="absolute top-4 right-4 text-5xl opacity-10 floating-animation">👨‍⚕️</div>
+                <div class="flex items-center mb-8">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-100 p-4 rounded-full mr-6 pulse-glow">
+                        <span class="text-4xl">👨‍⚕️</span>
+                    </div>
+                    <h3 class="text-3xl font-semibold gradient-text">Professional Treatment 🏥💊</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl">
+                        <h4 class="font-semibold text-gray-800 mb-4 text-xl flex items-center">
+                            <span class="text-2xl mr-3">🗣️</span>
+                            Therapy Options:
+                        </h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">🧠</span>
+                                Cognitive Behavioral Therapy (CBT)
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">🌊</span>
+                                Exposure Therapy
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">🧘‍♀️</span>
+                                Mindfulness-Based Therapy
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">👥</span>
+                                Group Therapy
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl">
+                        <h4 class="font-semibold text-gray-800 mb-4 text-xl flex items-center">
+                            <span class="text-2xl mr-3">💊</span>
+                            Medications:
+                        </h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">💉</span>
+                                Anti-anxiety medications
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">🧬</span>
+                                Antidepressants (SSRIs)
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">⚡</span>
+                                Beta-blockers (for physical symptoms)
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <span class="text-2xl mr-3">🩺</span>
+                                Regular monitoring
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coping Strategies -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-xl text-center card-hover relative overflow-hidden">
+                    <div class="absolute top-2 right-2 text-3xl opacity-20 floating-animation">💨</div>
+                    <div class="bg-gradient-to-br from-cyan-100 to-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow breathing-animation">
+                        <span class="text-4xl">💨</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-4 text-xl">Breathing Exercises 🌬️</h4>
+                    <p class="text-gray-600">Deep breathing techniques to calm the nervous system 🌊</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl text-center card-hover relative overflow-hidden">
+                    <div class="absolute top-2 right-2 text-3xl opacity-20 floating-delayed">🧘‍♀️</div>
+                    <div class="bg-gradient-to-br from-purple-100 to-indigo-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                        <span class="text-4xl">🧘‍♀️</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-4 text-xl">Mindfulness 🕯️</h4>
+                    <p class="text-gray-600">Present-moment awareness to reduce anxious thoughts 🌸</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl text-center card-hover relative overflow-hidden">
+                    <div class="absolute top-2 right-2 text-3xl opacity-20 floating-slow">🏃‍♀️</div>
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                        <span class="text-4xl">🏃‍♀️</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-4 text-xl">Regular Exercise 💪</h4>
+                    <p class="text-gray-600">Physical activity reduces stress hormones and anxiety 🌟</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl text-center card-hover relative overflow-hidden">
+                    <div class="absolute top-2 right-2 text-3xl opacity-20 floating-animation">🌿</div>
+                    <div class="bg-gradient-to-br from-yellow-100 to-orange-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 pulse-glow">
+                        <span class="text-4xl">🌿</span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 mb-4 text-xl">Healthy Lifestyle 🥗</h4>
+                    <p class="text-gray-600">Good sleep, nutrition, and avoiding caffeine/alcohol 😴</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breathing Exercise Interactive Section -->
+        <div class="bg-white rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <div class="absolute top-6 right-6 text-6xl opacity-10 floating-animation">💨</div>
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Try This Breathing Exercise 💨🌊</h2>
+                <p class="text-2xl text-gray-600">Follow the circle to calm your anxiety</p>
+            </div>
+            
+            <div class="flex flex-col items-center">
+                <div class="relative mb-8">
+                    <div class="w-64 h-64 rounded-full border-4 border-blue-200 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 breathing-animation flex items-center justify-center">
+                            <span class="text-4xl text-white">💨</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center max-w-2xl">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">4-7-8 Breathing Technique</h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-lg text-gray-700">
+                        <div class="bg-blue-50 p-4 rounded-2xl">
+                            <span class="text-3xl block mb-2">🫁</span>
+                            <strong>Inhale</strong> for 4 counts
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-2xl">
+                            <span class="text-3xl block mb-2">⏸️</span>
+                            <strong>Hold</strong> for 7 counts
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-2xl">
+                            <span class="text-3xl block mb-2">💨</span>
+                            <strong>Exhale</strong> for 8 counts
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Management Strategies -->
+        <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 rounded-3xl shadow-2xl p-10 mb-16 card-hover relative overflow-hidden">
+            <div class="absolute top-6 right-6 text-6xl opacity-10 floating-animation">📅</div>
+            <div class="absolute bottom-6 left-6 text-5xl opacity-10 floating-delayed">⏰</div>
+            
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Daily Management 📅✨</h2>
+                <p class="text-2xl text-gray-600 flex items-center justify-center">
+                    <span class="text-3xl mr-3">🛠️</span>
+                    Practical strategies for everyday anxiety management
+                    <span class="text-3xl ml-3">🌟</span>
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-3xl font-semibold text-gray-800 mb-8 flex items-center">
+                        <span class="text-4xl mr-4">🌅</span>
+                        Morning Routine
+                        <span class="text-3xl ml-3">☀️</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-animation">🧘‍♀️</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Start with mindfulness 🌸</h4>
+                                <p class="text-gray-600">5-10 minutes of meditation or deep breathing ✨</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-delayed">📝</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Set realistic goals 🎯</h4>
+                                <p class="text-gray-600">Plan manageable tasks for the day 💪</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-slow">☀️</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Get natural light 🌞</h4>
+                                <p class="text-gray-600">Exposure to sunlight regulates mood 🌈</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-3xl font-semibold text-gray-800 mb-8 flex items-center">
+                        <span class="text-4xl mr-4">🌙</span>
+                        Evening Routine
+                        <span class="text-3xl ml-3">✨</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center p-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-animation">📖</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Reflect and journal 💭</h4>
+                                <p class="text-gray-600">Process the day's experiences 🌸</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-6 bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-delayed">🛁</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Relaxation activities 💆‍♀️</h4>
+                                <p class="text-gray-600">Bath, gentle music, or reading 🎵</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-6 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl card-hover">
+                            <span class="text-4xl mr-6 floating-slow">😴</span>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800">Prepare for sleep 🛏️</h4>
+                                <p class="text-gray-600">Create a calming bedtime routine 🌙</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Resources -->
+        <div class="bg-gradient-to-br from-red-50 to-pink-50 border-4 border-red-200 rounded-3xl p-10 mb-16 relative overflow-hidden">
+            <div class="absolute top-4 right-4 text-6xl opacity-20 floating-animation">🚨</div>
+            <div class="absolute bottom-4 left-4 text-5xl opacity-20 floating-delayed">📞</div>
+            
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold text-red-800 mb-6 flex items-center justify-center">
+                    <span class="text-5xl mr-4">🚨</span>
+                    Having a Panic Attack?
+                    <span class="text-4xl ml-4">💙</span>
+                </h2>
+                <p class="text-2xl text-red-700">If you're experiencing severe anxiety or panic, get help now 🤝💕</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover">
+                    <span class="text-6xl mb-6 block floating-animation">📞</span>
+                    <h3 class="font-semibold text-gray-800 mb-4 text-xl">Crisis Hotline 🆘</h3>
+                    <p class="text-4xl font-bold text-red-600 mb-2">988</p>
+                    <p class="text-gray-600">24/7 Suicide & Crisis Lifeline 🌙☀️</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover">
+                    <span class="text-6xl mb-6 block floating-delayed">💬</span>
+                    <h3 class="font-semibold text-gray-800 mb-4 text-xl">Text Support 📱</h3>
+                    <p class="text-xl font-bold text-red-600 mb-2">Text HOME to 741741</p>
+                    <p class="text-gray-600">Crisis Text Line 💌</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-xl card-hover">
+                    <span class="text-6xl mb-6 block floating-slow">🏥</span>
+                    <h3 class="font-semibold text-gray-800 mb-4 text-xl">Emergency 🚑</h3>
+                    <p class="text-4xl font-bold text-red-600 mb-2">911</p>
+                    <p class="text-gray-600">Or go to nearest ER 🏃‍♂️💨</p>
+                </div>
+            </div>
+            
+            <div class="mt-10 bg-white/80 backdrop-blur-sm rounded-2xl p-6">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Quick Panic Attack Relief 🌊</h3>
+                <div class="grid md:grid-cols-4 gap-4 text-center">
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <span class="text-3xl block mb-2">👀</span>
+                        <p class="text-sm"><strong>5 things</strong> you can see</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl">
+                        <span class="text-3xl block mb-2">👂</span>
+                        <p class="text-sm"><strong>4 things</strong> you can hear</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-xl">
+                        <span class="text-3xl block mb-2">✋</span>
+                        <p class="text-sm"><strong>3 things</strong> you can touch</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl">
+                        <span class="text-3xl block mb-2">💨</span>
+                        <p class="text-sm"><strong>Deep breaths</strong> slowly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hope and Recovery -->
+        <div class="anxiety-gradient text-white rounded-3xl p-12 text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 text-8xl floating-animation">🌈</div>
+                <div class="absolute top-20 right-20 text-6xl floating-delayed">🦋</div>
+                <div class="absolute bottom-20 left-20 text-7xl floating-slow">🌸</div>
+                <div class="absolute bottom-10 right-10 text-5xl floating-animation">✨</div>
+                <div class="absolute top-1/2 left-1/4 text-6xl floating-delayed">🌿</div>
+                <div class="absolute top-1/3 right-1/4 text-5xl floating-slow">💙</div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto relative z-10">
+                <h2 class="text-5xl font-bold mb-8 flex items-center justify-center">
+                    <span class="text-6xl mr-4">🌈</span>
+                    You Can Overcome Anxiety
+                    <span class="text-5xl ml-4">💪</span>
+                </h2>
+                <p class="text-2xl mb-12 opacity-90 leading-relaxed">
+                    Anxiety is highly treatable, and millions of people have learned to manage their symptoms successfully. 
+                    With the right tools, support, and treatment, you can regain control and live a fulfilling life. 🌟💖✨
+                </p>
+                
+                <div class="flex justify-center space-x-8 text-6xl mb-12">
+                    <span class="floating-animation wave-animation"></span>
+                    <span class="floating-animation wave-animation" style="animation-delay: 0.5s;"></span>
+                    <span class="floating-animation wave-animation" style="animation-delay: 1s;"></span>
+                    <span class="floating-animation wave-animation" style="animation-delay: 1.5s;"></span>
+                    <span class="floating-animation wave-animation" style="animation-delay: 2s;"></span>
+                </div>
+                
+                <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-8 border-2 border-white/30">
+                    <h3 class="text-3xl font-semibold mb-6 flex items-center justify-center">
+                        <span class="text-4xl mr-3">🚀</span>
+                        Take the First Step Today
+                        <span class="text-4xl ml-3">🌟</span>
+                    </h3>
+                    <p class="text-xl opacity-90 leading-relaxed">
+                        Start with one small step: try a breathing exercise, reach out to a counselor, 
+                        or talk to someone you trust. You don't have to face anxiety alone.
+                        This information is for educational purposes only and should not replace professional mental health treatment.
+                        If you or someone you know is experiencing PTSD symptoms, please reach out to a qualified mental health professional 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced interactive elements and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for smooth animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards with enhanced animations
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px) scale(0.95)';
+                card.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                observer.observe(card);
+            });
+            
+            // Add enhanced hover effects for special elements
+            document.querySelectorAll('.pulse-glow').forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.filter = 'brightness(1.2)';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.filter = 'brightness(1)';
+                });
+            });
+            
+            // Add calming effect to breathing animation on click
+            document.querySelector('.breathing-animation').addEventListener('click', function() {
+                this.style.animationDuration = '6s';
+                setTimeout(() => {
+                    this.style.animationDuration = '4s';
+                }, 30000); // Return to normal after 30 seconds
+            });
+        });
+        
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d6cccf535580be',t:'MTc1NzU4OTg4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
